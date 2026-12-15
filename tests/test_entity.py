@@ -57,6 +57,40 @@ class EntityMarkup(unittest.TestCase):
                 line = next(line for line in self.llms.splitlines() if '(' + build.SITE + prefix + target + ')' in line)
                 self.assertEqual(line.count('$299'), 2, line)
 
+    def test_about_pages_reference_the_company_and_display_verified_details(self):
+        pages = {k for k, nodes in self.nodes.items() if any(n['@type'] == 'AboutPage' for n in nodes)}
+        self.assertEqual(pages, {'/about', '/es/about'})
+        for route, lang, prefix, price in [('/about', 'en', '', '$299 one-time setup and $299 per month'),
+                                           ('/es/about', 'es', '/es', '$299 de configuración inicial y $299 al mes')]:
+            with self.subTest(route=route):
+                html = self.pages[route]
+                body = html.split('<main id="main">')[1].split('</main>')[0]
+                about, = [n for n in self.nodes[route] if n['@type'] == 'AboutPage']
+                company, = [n for n in self.nodes[route] if n['@type'] == 'Organization']
+                self.assertEqual(about['url'], build.SITE + route)
+                self.assertEqual(about['@id'], about['url'] + '#about')
+                self.assertEqual(about['inLanguage'], lang)
+                self.assertEqual(about['mainEntity'], {'@id': company['@id']})
+                self.assertNotIn('foundingDate', company)
+                self.assertIn(about['name'], body)
+                self.assertIn('name="description" content="' + about['description'] + '"', html)
+                self.assertIn('<loc>' + about['url'] + '</loc>', self.sitemap)
+                self.assertIn('](' + about['url'] + ')', self.llms)
+                for fact in ('Trey Jordan', '2022', 'Kaico LLC', 'Tulsa, Oklahoma', 'Blue Sands Trucking',
+                             'Google Calendar', price):
+                    self.assertIn(fact, body)
+                for href in [*company['sameAs'], 'mailto:' + company['email'], 'tel:' + company['telephone'],
+                             'https://cal.com/kaicovoice/demo', prefix + '/proof', prefix + '/pricing',
+                             prefix + '/services/phone', prefix + '/start']:
+                    self.assertIn('href="' + href + '"', body)
+                for code, target in [('en', '/about'), ('es', '/es/about'), ('x-default', '/about')]:
+                    self.assertIn(f'hreflang="{code}" href="{build.SITE}{target}"', html)
+        for path, html in self.pages.items():
+            prefix = '/es' if path == '/es' or path.startswith('/es/') else ''
+            self.assertIn(f'href="{prefix}/about"', html.split('<footer>')[1], path)
+            if path in ('/', '/es'):
+                self.assertIn(f'<a href="{prefix}/about">Trey Jordan</a>', html.split('<main id="main">')[1])
+
     def test_breadcrumbs_follow_visible_valid_paths(self):
         for route, html in self.pages.items():
             with self.subTest(route=route):
