@@ -21,7 +21,7 @@ LLMS_SECTIONS = (
     ("English: overview", (
         ("/", "Website, Google listing, phone and job-system services for trade businesses."),
         ("/about", "Trey Jordan started the business in 2022 and runs Kaico Voice, Kaico LLC’s service for the trades, from Tulsa, Oklahoma. Find contact details and examples of the work."),
-        ("/pricing", "Standalone Kaico Voice AI receptionist: $299 one-time setup and $299 per month. Cancellation requires 30 days’ written notice."),
+        ("/pricing", "Standalone Kaico Voice AI receptionist: $299 one-time setup and $299 per month. Confirm call limits and any usage fees in writing. Cancellation requires 30 days’ written notice."),
         ("/proof", "Examples of completed client work and how Kaico checks reported numbers."),
         ("/start", "Request a review of your website, listing, phone or job workflow."),
         ("/tulsa", "Answering service in Tulsa, Oklahoma for trade businesses: founder-operated, delivered remotely, with setup steps and pricing."),
@@ -53,7 +53,7 @@ LLMS_SECTIONS = (
     ("Español: información general", (
         ("/es", "Servicios de sitios web, perfil de Google, teléfono y sistema de trabajos para oficios."),
         ("/es/about", "Trey Jordan inició el negocio en 2022 y dirige Kaico Voice, el servicio de Kaico LLC para empresas de oficios, desde Tulsa, Oklahoma. Contacto y ejemplos de proyectos."),
-        ("/es/pricing", "Recepcionista con IA de Kaico Voice por separado: $299 de configuración inicial y $299 al mes. Para cancelar, avisa por escrito con 30 días de anticipación."),
+        ("/es/pricing", "Recepcionista con IA de Kaico Voice por separado: $299 de configuración inicial y $299 al mes. Confirma por escrito los límites y posibles cargos por uso. Para cancelar, avisa por escrito con 30 días de anticipación."),
         ("/es/proof", "Ejemplos de trabajo realizado y cómo Kaico verifica las cifras publicadas."),
         ("/es/start", "Solicita una revisión de tu sitio, perfil, teléfono o proceso de trabajos."),
         ("/es/tulsa", "Atención telefónica en Tulsa, Oklahoma para negocios de oficios: dirigida por su fundador, entregada a distancia, con pasos de configuración y precios."),
@@ -175,6 +175,7 @@ def page_schema(root, meta, lang):
 
 def faq_from_body(body):
     """Use only simple, fully visible FAQ entries on opted-in pages."""
+    body = re.sub(r'<!--.*?-->', '', body, flags=re.DOTALL)
     pairs = re.findall(r'<details>\s*<summary>([^<]+)</summary>\s*<p>([^<]+)</p>\s*</details>', body)
     if not pairs or len(pairs) != body.count("<details>"):
         raise ValueError("FAQ markup changed. Check the visible questions and answers.")

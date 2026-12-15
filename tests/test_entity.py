@@ -57,6 +57,27 @@ class EntityMarkup(unittest.TestCase):
                 line = next(line for line in self.llms.splitlines() if '(' + build.SITE + prefix + target + ')' in line)
                 self.assertEqual(line.count('$299'), 2, line)
 
+    def test_call_capacity_and_price_are_consistent(self):
+        for route, html in self.pages.items():
+            with self.subTest(route=route):
+                self.assertNotRegex(html, r'(?i)first ring|primer timbr(?:e|azo)|every call is picked up')
+        for prefix, question, fees in [
+                ('', 'Does $299 a month include unlimited calls?', 'usage fees'),
+                ('/es', '¿El plan de $299 al mes incluye llamadas ilimitadas?', 'cargos por uso')]:
+            route = prefix + '/pricing'
+            faq, = [n for n in self.nodes[route] if n['@type'] == 'FAQPage']
+            self.assertEqual(len(faq['mainEntity']), 4)
+            item, = [e for e in faq['mainEntity'] if e['name'] == question]
+            answer = item['acceptedAnswer']['text']
+            self.assertIn(fees, answer)
+            self.assertEqual(answer.count('$299'), 2)
+            self.assertIn('<summary>' + question + '</summary><p>' + answer + '</p>', self.pages[route])
+            for path in (route, prefix + '/industries/plumbing'):
+                summary = next(l for l in self.llms.splitlines() if '(' + build.SITE + path + ')' in l)
+                self.assertIn(fees, summary)
+                self.assertIn(fees, self.pages[path].split('<main id="main">')[1].split('</header>')[0]
+                              if path.endswith('/plumbing') else self.pages[path].split('price-headline')[1])
+
     def test_about_pages_reference_the_company_and_display_verified_details(self):
         pages = {k for k, nodes in self.nodes.items() if any(n['@type'] == 'AboutPage' for n in nodes)}
         self.assertEqual(pages, {'/about', '/es/about'})

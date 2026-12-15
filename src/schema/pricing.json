@@ -12,6 +12,14 @@
     },
     {
       "@type": "Question",
+      "name": "Does $299 a month include unlimited calls?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Kaico Voice charges $299 for setup and $299 per month. The price does not guarantee unlimited minutes, simultaneous calls or a specific pickup time. Share your monthly call count and busiest hour so we can confirm capacity and any usage fees in writing."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "What is the founding offer?",
       "acceptedAnswer": {
         "@type": "Answer",
