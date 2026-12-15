@@ -3,6 +3,7 @@
   "@graph": [
     {
       "@type": "Service",
+      "@id": "https://www.kaicovoice.com/services/front-door#service",
       "serviceType": "Done-for-you marketing for contractors",
       "name": "Front Door: contractor marketing services, done for you",
       "provider": {"@id": "https://www.kaicovoice.com/#organization"},
@@ -66,7 +67,7 @@
           "name": "What does \"we run it\" mean day to day?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You do not log in to anything unless you want to. We keep the site current, post to the listing and answer reviews in your voice, keep the phone trained on your hours and services, and watch the scheduler. You get a text when a job books, an email to approve when a customer needs a reply, and one report a month."
+            "text": "You do not log in to anything unless you want to. We keep the site current, post to the listing and answer reviews in your voice, keep the phone trained on your hours and services, and watch the scheduler. You get a booking alert, an email to approve when a customer needs a reply, and one report a month."
           }
         },
         {

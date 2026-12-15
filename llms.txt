@@ -63,3 +63,19 @@
 ## Español: herramientas
 - [Verificador de cobertura fuera de horario | Kaico Voice](https://www.kaicovoice.com/es/tools/after-hours-coverage-checker): Verificador gratuito: ingresa las horas en que tu negocio contesta y ve las horas, noches y fines de semana sin cobertura.
 
+## English: industries
+- [Electrician Answering Service & Call Intake | Kaico Voice](https://www.kaicovoice.com/industries/electrical): Electrician answering service for after-hours calls, service requests and estimate visits. Google Calendar booking. $299/month plus $299 setup.
+- [HVAC Answering Service & After-Hours Calls | Kaico Voice](https://www.kaicovoice.com/industries/hvac): HVAC answering service with Google Calendar booking and transfers to your team. $299/month plus $299 setup. Hear the English demo and confirm the fit.
+- [Plumbing Answering Service & After-Hours Calls | Kaico Voice](https://www.kaicovoice.com/industries/plumbing): Plumbing answering service with Google Calendar booking and transfers to your team. $299/month plus $299 setup. Test routine calls and urgent handoffs.
+- [Water Damage Restoration Marketing | Kaico Voice](https://www.kaicovoice.com/industries/restoration): Water damage restoration marketing that starts with the phone: 24/7 answering, a referral-ready front door and a Google listing with emergency hours.
+- [Roofing Answering Service, AI Receptionist | Kaico Voice](https://www.kaicovoice.com/industries/roofing): Roofing answering service that picks up when the hail does: storm calls answered 24/7, booked to your calendar, and shared with your team. Hear it live.
+- [Heavy-Duty Truck Repair Shops, AI Receptionist | Kaico Voice](https://www.kaicovoice.com/industries/truck-repair): For heavy-duty and fleet repair shops: a phone that answers when the bays are full, a site that books, and the job system to run the work.
+
+## Español: sectores
+- [Atención telefónica para electricistas | Kaico Voice](https://www.kaicovoice.com/es/industries/electrical): Atención para electricistas fuera de horario: recibe solicitudes y reserva citas disponibles en Google Calendar. $299 al mes más $299 de configuración.
+- [Atención telefónica para HVAC | Kaico Voice](https://www.kaicovoice.com/es/industries/hvac): Atención telefónica para HVAC con reservas en Google Calendar y transferencias a tu equipo. $299 al mes más $299 de configuración. Demo en inglés.
+- [Atención telefónica para plomeros | Kaico Voice](https://www.kaicovoice.com/es/industries/plumbing): Atención telefónica para plomeros con citas en Google Calendar y transferencias a tu equipo. $299 al mes más $299 de configuración. Demo en inglés.
+- [Marketing para restauración de daños por agua | Kaico Voice](https://www.kaicovoice.com/es/industries/restoration): Marketing para restauración de daños por agua: atención 24/7, sitio para referidos y perfil de Google con horario de emergencia.
+- [Servicio de atención telefónica para techadores | Kaico Voice](https://www.kaicovoice.com/es/industries/roofing): Atención telefónica para techadores: responde llamadas 24/7, agenda inspecciones y comparte detalles con tu equipo. Escúchala en vivo.
+- [Talleres de reparación de camiones pesados | Kaico Voice](https://www.kaicovoice.com/es/industries/truck-repair): Para talleres de camiones pesados y flotas: un teléfono que responde, un sitio que agenda y un sistema para gestionar trabajos.
+

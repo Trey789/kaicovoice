@@ -3,6 +3,7 @@
   "@graph": [
     {
       "@type": "Service",
+      "@id": "https://www.kaicovoice.com/services/google-business-profile#service",
       "serviceType": "Google Business Profile optimization",
       "name": "Google Business Profile optimization for contractors",
       "provider": {"@id": "https://www.kaicovoice.com/#organization"},
@@ -40,7 +41,7 @@
           "name": "Can you get me reviews?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We ask for them after paid jobs, in your voice, and route unhappy customers to you first. We never buy reviews and never write them. Google removes fake ones and can suspend the listing that carried them."
+            "text": "We can help you invite customers to leave an honest review after a paid job. The same invitation goes to eligible customers whether they were happy or disappointed. You can follow up on concerns separately. We never buy or write reviews."
           }
         },
         {

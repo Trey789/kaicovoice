@@ -3,6 +3,7 @@
   "@graph": [
     {
       "@type": "Service",
+      "@id": "https://www.kaicovoice.com/services/websites#service",
       "serviceType": "Contractor website design",
       "name": "Contractor website design",
       "provider": {"@id": "https://www.kaicovoice.com/#organization"},
@@ -51,6 +52,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "We set the launch date at kickoff, once we have your content and your logins. We do not promise a timeline on a web page for work we have not scoped yet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you take photos and video for my website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For some website projects in Tulsa County, Trey visits your business to photograph your work and record video. Tell us what you want to show so we can confirm the scope before we quote."
           }
         },
         {

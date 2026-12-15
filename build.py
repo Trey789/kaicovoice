@@ -3,6 +3,8 @@
 Zero dependencies. `python3 build.py` writes the site and exits 1 on any check failure.
 Spec: vault schema/specs/2026-09-07-kaicovoice-site-design.md, section 7."""
 import datetime
+from html import unescape
+import json
 import pathlib
 import re
 import subprocess
@@ -102,24 +104,71 @@ def parse(path):
     return meta, text[m.end():]
 
 
-def lastmod(root, path):
+def output_path(route):
+    return "index.html" if route == "/" else route.strip("/") + ".html"
+
+
+def lastmod(root, page):
+    """Date the deployed HTML, including changes from shared templates and JSON-LD."""
+    path = output_path(page["canonical"])
     try:
-        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(path)],
-                             capture_output=True, text=True, cwd=root).stdout.strip()
-        if out:
-            return out
-    except Exception:
+        previous = subprocess.run(["git", "show", "HEAD:" + path], capture_output=True, cwd=root)
+        if previous.returncode == 0:
+            if previous.stdout != page["html"].encode("utf-8"):
+                return datetime.date.today().isoformat()
+            out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", path],
+                                 capture_output=True, text=True, cwd=root).stdout.strip()
+            if out:
+                return out
+    except OSError:
         pass
-    return datetime.date.fromtimestamp(path.stat().st_mtime).isoformat()
+    return datetime.date.fromtimestamp(page["src"].stat().st_mtime).isoformat()
+
+
+def json_ld(data):
+    payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+    return f'<script type="application/ld+json">{payload}</script>\n'
+
+
+def breadcrumbs(body, route):
+    """Use visible links plus the current label. Services and Tools have no hub URL."""
+    trail = re.search(r'<p class="breadcrumbs">(.*?)</p>', body, re.S)
+    if not trail:
+        return ""
+    text = trail.group(1)
+    parents = re.findall(r'<a href="(/[^"]*)">([^<]+)</a>', text)
+    label = text.rsplit(" / ", 1)[-1].strip()
+    if not parents or not label or "<" in label:
+        return ""
+    items = [{"@type": "ListItem", "position": pos, "name": unescape(name), "item": SITE + path}
+             for pos, (path, name) in enumerate([*parents, (route, label)], 1)]
+    return json_ld({"@context": "https://schema.org", "@type": "BreadcrumbList",
+                    "itemListElement": items})
+
+
+def page_schema(root, meta, lang):
+    if not meta.get("schema"):
+        return ""
+    raw = read(root / "src" / meta["schema"])
+    if lang == "en":
+        return f'<script type="application/ld+json">{raw}</script>\n'
+    # Keep shared identities, never copy English offers or FAQ answers into Spanish.
+    source = json.loads(raw)
+    for node in source.get("@graph", [source]):
+        if node.get("@type") == "Service":
+            return json_ld({"@context": "https://schema.org", "@type": "Service",
+                            "@id": node["@id"], "provider": node["provider"],
+                            "name": unescape(meta["title"].split(" | ")[0]),
+                            "description": unescape(meta["description"]),
+                            "url": SITE + meta["canonical"]})
+    return ""
 
 
 def render(root, meta, body, partials, lang="en"):
     c = meta["canonical"]
     org = "organization.es.json" if lang == "es" else "organization.json"
     schema = f'<script type="application/ld+json">{read(root / "src" / "schema" / org)}</script>\n'
-    # ponytail: Spanish pages omit English page-specific schema; localize it when Spanish SEO needs it.
-    if meta.get("schema") and lang == "en":
-        schema += f'<script type="application/ld+json">{read(root / "src" / meta["schema"])}</script>\n'
+    schema += page_schema(root, meta, lang) + breadcrumbs(body, c)
     noindex = meta.get("noindex", "false").lower() == "true"
     nav = re.sub(rf'(<a href="{re.escape(c)}")', r'\1 aria-current="page"', partials["nav"])
     html = partials["head"] + nav + body + partials["footer"]
@@ -218,7 +267,7 @@ def build(root=ROOT, write=True):
     indexable = [p for p in pages if p["meta"].get("noindex", "false").lower() != "true"]
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sitemap += [f"  <url><loc>{SITE}{p['canonical']}</loc><lastmod>{lastmod(root, p['src'])}</lastmod></url>"
+    sitemap += [f"  <url><loc>{SITE}{p['canonical']}</loc><lastmod>{lastmod(root, p)}</lastmod></url>"
                 for p in indexable]
     sitemap.append("</urlset>")
     llms = ["# Kaico Voice",
@@ -230,13 +279,18 @@ def build(root=ROOT, write=True):
                  for path, summary in entries if path in by_canonical]
         if links:
             llms += [f"## {heading}", *links, ""]
+    for heading, prefix in (("English: industries", "/industries/"), ("Español: sectores", "/es/industries/")):
+        links = [f"- [{p['meta']['title']}]({SITE}{path}): {p['meta']['description']}"
+                 for path, p in by_canonical.items() if path.startswith(prefix)]
+        if links:
+            llms += [f"## {heading}", *links, ""]
     out = {p["canonical"]: p["html"] for p in pages}
     out["sitemap.xml"] = "\n".join(sitemap) + "\n"
     out["llms.txt"] = "\n".join(llms) + "\n"
     if errs or not write:
         return errs, out
     for p in pages:
-        op = root / ("index.html" if p["canonical"] == "/" else p["canonical"].strip("/") + ".html")
+        op = root / output_path(p["canonical"])
         op.parent.mkdir(parents=True, exist_ok=True)
         op.write_text(p["html"], encoding="utf-8")
     (root / "sitemap.xml").write_text(out["sitemap.xml"], encoding="utf-8")
