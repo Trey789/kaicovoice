@@ -34,7 +34,28 @@ class EntityMarkup(unittest.TestCase):
                         self.assertIn(item['name'], self.pages[route])
                         self.assertIn(item['description'], self.pages[route])
                         self.assertNotIn('offers', item)
-                        self.assertFalse(any(n['@type'] == 'FAQPage' for n in self.nodes[route]))
+                        for faq in (n for n in self.nodes[route] if n['@type'] == 'FAQPage'):
+                            self.assertTrue(all(q['name'].startswith('¿') for q in faq['mainEntity']))
+
+    def test_phone_pricing_and_demo_are_explicit_in_both_languages(self):
+        for prefix, price, demo in [('', '$299 one-time setup and $299 per month', 'English demo'),
+                                    ('/es', '$299 de configuración inicial y $299 al mes', 'demo en inglés')]:
+            for path in ('/industries/plumbing', '/services/phone'):
+                route = prefix + path
+                with self.subTest(route=route):
+                    body = self.pages[route].split('<main id="main">')[1]
+                    hero = body.split('</header>')[0]
+                    self.assertTrue('Kaico Voice' in hero and price in hero)
+                    self.assertIn('Google Calendar', hero)
+                    self.assertIn(demo, body)
+                    faqs = [n for n in self.nodes[route] if n['@type'] == 'FAQPage']
+                    self.assertEqual(len(faqs), 1)
+                    self.assertEqual(len(faqs[0]['mainEntity']), body.count('<details>'))
+                    self.assertTrue(any(price in q['acceptedAnswer']['text'] for q in faqs[0]['mainEntity']))
+                    self.assertNotRegex(body, r'Pricing Proof Call|500 minutes|500 minutos|Microsoft 365')
+            for target in ('/pricing', '/services/phone', '/industries/plumbing'):
+                line = next(line for line in self.llms.splitlines() if '(' + build.SITE + prefix + target + ')' in line)
+                self.assertEqual(line.count('$299'), 2, line)
 
     def test_breadcrumbs_follow_visible_valid_paths(self):
         for route, html in self.pages.items():
