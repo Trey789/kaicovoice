@@ -20,6 +20,7 @@ STATIC = {"/robots.txt", "/sitemap.xml", "/llms.txt"}
 LLMS_SECTIONS = (
     ("English: overview", (
         ("/", "Website, Google listing, phone and job-system services for trade businesses."),
+        ("/about", "Trey Jordan started the business in 2022 and runs Kaico Voice, Kaico LLC’s service for the trades, from Tulsa, Oklahoma. Find contact details and examples of the work."),
         ("/pricing", "Standalone Kaico Voice AI receptionist: $299 one-time setup and $299 per month. Cancellation requires 30 days’ written notice."),
         ("/proof", "Examples of completed client work and how Kaico checks reported numbers."),
         ("/start", "Request a review of your website, listing, phone or job workflow."),
@@ -51,6 +52,7 @@ LLMS_SECTIONS = (
     )),
     ("Español: información general", (
         ("/es", "Servicios de sitios web, perfil de Google, teléfono y sistema de trabajos para oficios."),
+        ("/es/about", "Trey Jordan inició el negocio en 2022 y dirige Kaico Voice, el servicio de Kaico LLC para empresas de oficios, desde Tulsa, Oklahoma. Contacto y ejemplos de proyectos."),
         ("/es/pricing", "Recepcionista con IA de Kaico Voice por separado: $299 de configuración inicial y $299 al mes. Para cancelar, avisa por escrito con 30 días de anticipación."),
         ("/es/proof", "Ejemplos de trabajo realizado y cómo Kaico verifica las cifras publicadas."),
         ("/es/start", "Solicita una revisión de tu sitio, perfil, teléfono o proceso de trabajos."),
@@ -147,6 +149,13 @@ def breadcrumbs(body, route):
 
 
 def page_schema(root, meta, lang):
+    if meta.get("about") == "true":
+        url = SITE + meta["canonical"]
+        return json_ld({"@context": "https://schema.org", "@type": "AboutPage",
+                        "@id": url + "#about", "url": url, "inLanguage": lang,
+                        "name": unescape(meta["title"].split(" | ")[0]),
+                        "description": unescape(meta["description"]),
+                        "mainEntity": {"@id": SITE + "/#organization"}})
     if not meta.get("schema"):
         return ""
     raw = read(root / "src" / meta["schema"])
@@ -284,8 +293,8 @@ def build(root=ROOT, write=True):
                 for p in indexable]
     sitemap.append("</urlset>")
     llms = ["# Kaico Voice",
-            "> Website, Google Business Profile, phone and job-system services for trade businesses. "
-            "English and Spanish site guides below.", ""]
+            "> Kaico Voice is Kaico LLC’s service for trade businesses. Founder Trey Jordan runs it from Tulsa, Oklahoma. "
+            "Services include websites, Google Business Profile management, phone answering and job systems.", ""]
     by_canonical = {p["canonical"]: p for p in indexable}
     for heading, entries in LLMS_SECTIONS:
         links = [f"- [{by_canonical[path]['meta']['title']}]({SITE}{path}): {summary}"
