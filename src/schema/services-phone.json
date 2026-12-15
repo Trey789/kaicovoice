@@ -40,11 +40,28 @@
             "billingDuration": "P1M"
           }
         }
-      ]
+      ],
+      "description": "The Kaico Voice AI receptionist costs $299 one-time setup and $299 per month. It books open Google Calendar slots and tries your chosen number for urgent calls."
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does the Kaico Voice AI receptionist cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The standalone plan costs $299 one-time setup and $299 per month. It runs month to month. Cancellation requires 30 days’ written notice. The client agreement explains refunds for full prepaid months that go unused."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many minutes and simultaneous calls are included?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kaico Voice does not publish a fixed minute allowance. Tell us your monthly call volume and busiest hour so we can confirm capacity and any usage fees in writing before you buy."
+          }
+        },
         {
           "@type": "Question",
           "name": "Is it a real person?",
@@ -58,7 +75,7 @@
           "name": "What happens to a call it cannot handle?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It transfers to your cell or any number you pick, and records the details for your team to follow up. You decide which questions trigger a transfer."
+            "text": "You decide when the AI should try a transfer and which number it calls. Your team provides the person who answers. Before launch, we test what happens if nobody picks up. Kaico does not staff a human answering desk or dispatch emergency crews."
           }
         },
         {
@@ -66,7 +83,7 @@
           "name": "Does it cover after hours and weekends?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Nights, weekends and holidays work the same as business hours: the receptionist uses your approved answering workflow, books the job into your Google Calendar, transfers urgent calls to your cell and sends you a text or email summary of the call. You decide which calls count as urgent."
+            "text": "Yes. The AI answers nights, weekends and holidays. It checks available Google Calendar slots against your rules, tries your chosen contact for urgent calls and sends your team a summary by text or email."
           }
         },
         {
@@ -74,7 +91,7 @@
           "name": "Can I hear it first?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The demo line is live right now: (918) 359-2644. No signup."
+            "text": "Yes. Call the Kaico Voice English demo at (918) 359-2644 to try a routine booking or ask how an urgent call would reach your team. No signup is required."
           }
         },
         {
@@ -82,7 +99,7 @@
           "name": "How fast is it live?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Your receptionist is answering calls within 7 business days once we have your hours, services and call-forwarding details. You give us those on a 20-minute call; we build, connect your calendar, and point your number. Texting and website work are separate."
+            "text": "Your receptionist goes live within 7 business days after we receive your hours, services and call-forwarding details. We build the script, connect Google Calendar and test call routing. Texting and website work have separate timelines."
           }
         }
       ]

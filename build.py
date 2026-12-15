@@ -20,14 +20,14 @@ STATIC = {"/robots.txt", "/sitemap.xml", "/llms.txt"}
 LLMS_SECTIONS = (
     ("English: overview", (
         ("/", "Website, Google listing, phone and job-system services for trade businesses."),
-        ("/pricing", "Published one-time and monthly options, with terms and scope details."),
-        ("/proof", "Examples of completed work and how Kaico checks reported numbers."),
+        ("/pricing", "Standalone Kaico Voice AI receptionist: $299 one-time setup and $299 per month. Cancellation requires 30 days’ written notice."),
+        ("/proof", "Examples of completed client work and how Kaico checks reported numbers."),
         ("/start", "Request a review of your website, listing, phone or job workflow."),
         ("/tulsa", "Answering service in Tulsa, Oklahoma for trade businesses: founder-operated, delivered remotely, with setup steps and pricing."),
     )),
     ("English: services", (
         ("/services/front-door", "Monthly website, listing, phone, scheduling and job-system service."),
-        ("/services/phone", "Phone answering and calendar booking for trade businesses."),
+        ("/services/phone", "Kaico Voice AI receptionist: $299 one-time setup and $299 per month. Books available Google Calendar appointments and attempts transfers to your team. Confirm usage and capacity in writing. Call (918) 359-2644 for the English demo."),
         ("/services/websites", "Website builds with contact and quote-request paths."),
         ("/services/job-system", "Jobs, quotes, invoices and customer email workflow."),
         ("/services/google-business-profile", "Google Business Profile setup and ongoing care."),
@@ -37,7 +37,7 @@ LLMS_SECTIONS = (
     ("English: guides", (
         ("/guides", "Hub for the three guides on answering service and AI receptionist cost, with links to the coverage checker and pricing."),
         ("/guides/answering-service-cost", "Answering service pricing models explained, and what Kaico charges."),
-        ("/guides/ai-receptionist-cost", "What drives AI receptionist cost and what $299 a month includes."),
+        ("/guides/ai-receptionist-cost", "What the $299 one-time setup and $299 monthly AI receptionist plan cover."),
         ("/guides/ai-receptionist-vs-answering-service", "Human answering service and AI receptionist compared, and who should pick which."),
     )),
     ("English: policies", (
@@ -51,14 +51,14 @@ LLMS_SECTIONS = (
     )),
     ("Español: información general", (
         ("/es", "Servicios de sitios web, perfil de Google, teléfono y sistema de trabajos para oficios."),
-        ("/es/pricing", "Opciones publicadas de pago único y mensual, con detalles de condiciones y alcance."),
+        ("/es/pricing", "Recepcionista con IA de Kaico Voice por separado: $299 de configuración inicial y $299 al mes. Para cancelar, avisa por escrito con 30 días de anticipación."),
         ("/es/proof", "Ejemplos de trabajo realizado y cómo Kaico verifica las cifras publicadas."),
         ("/es/start", "Solicita una revisión de tu sitio, perfil, teléfono o proceso de trabajos."),
         ("/es/tulsa", "Atención telefónica en Tulsa, Oklahoma para negocios de oficios: dirigida por su fundador, entregada a distancia, con pasos de configuración y precios."),
     )),
     ("Español: servicios", (
         ("/es/services/front-door", "Servicio mensual de sitio web, perfil, teléfono, reservas y sistema de trabajos."),
-        ("/es/services/phone", "Atención telefónica y reservas en calendario para negocios de oficios."),
+        ("/es/services/phone", "Recepcionista con IA de Kaico Voice: $299 de configuración inicial y $299 al mes. Reserva citas disponibles en Google Calendar e intenta pasar urgencias a tu equipo. Confirma el uso y la capacidad por escrito. Llama al (918) 359-2644 para la demo en inglés."),
         ("/es/services/websites", "Creación de sitios web con opciones de contacto y solicitud de cotización."),
         ("/es/services/job-system", "Gestión de trabajos, cotizaciones, facturas y correos a clientes."),
         ("/es/services/google-business-profile", "Configuración y mantenimiento del Perfil de Negocio de Google."),
@@ -68,7 +68,7 @@ LLMS_SECTIONS = (
     ("Español: guías", (
         ("/es/guides", "Índice de las tres guías sobre el costo de un servicio de contestación y de una recepcionista con IA, con enlaces al verificador de cobertura y a los precios."),
         ("/es/guides/answering-service-cost", "Modelos de precios de los servicios de contestación y lo que cobra Kaico."),
-        ("/es/guides/ai-receptionist-cost", "Qué determina el costo de una recepcionista con IA y qué incluyen los $299 al mes."),
+        ("/es/guides/ai-receptionist-cost", "Qué incluyen los $299 de configuración inicial y los $299 mensuales de la recepcionista con IA."),
         ("/es/guides/ai-receptionist-vs-answering-service", "Servicio de contestación humano y recepcionista con IA, comparados, y cuál elegir."),
     )),
     ("Español: políticas", (
@@ -164,11 +164,24 @@ def page_schema(root, meta, lang):
     return ""
 
 
+def faq_from_body(body):
+    """Use only simple, fully visible FAQ entries on opted-in pages."""
+    pairs = re.findall(r'<details>\s*<summary>([^<]+)</summary>\s*<p>([^<]+)</p>\s*</details>', body)
+    if not pairs or len(pairs) != body.count("<details>"):
+        raise ValueError("FAQ markup changed. Check the visible questions and answers.")
+    return json_ld({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": unescape(q),
+         "acceptedAnswer": {"@type": "Answer", "text": unescape(a)}}
+        for q, a in pairs]})
+
+
 def render(root, meta, body, partials, lang="en"):
     c = meta["canonical"]
     org = "organization.es.json" if lang == "es" else "organization.json"
     schema = f'<script type="application/ld+json">{read(root / "src" / "schema" / org)}</script>\n'
     schema += page_schema(root, meta, lang) + breadcrumbs(body, c)
+    if meta.get("faq_from_body") == "true":
+        schema += faq_from_body(body)
     noindex = meta.get("noindex", "false").lower() == "true"
     nav = re.sub(rf'(<a href="{re.escape(c)}")', r'\1 aria-current="page"', partials["nav"])
     html = partials["head"] + nav + body + partials["footer"]
