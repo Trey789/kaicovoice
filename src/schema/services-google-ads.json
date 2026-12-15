@@ -3,6 +3,7 @@
   "@graph": [
     {
       "@type": "Service",
+      "@id": "https://www.kaicovoice.com/services/google-ads#service",
       "serviceType": "Google Ads management",
       "name": "Google Ads management for contractors",
       "provider": {"@id": "https://www.kaicovoice.com/#organization"},

@@ -1,6 +1,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Service",
+  "@id": "https://www.kaicovoice.com/services/business-consulting#service",
   "name": "Business consulting in Tulsa",
   "serviceType": "Business process review and improvement planning",
   "description": "A focused review of one business process with a workflow map and prioritized improvement plan. Implementation may be scoped and quoted separately.",

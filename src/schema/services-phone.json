@@ -3,6 +3,7 @@
   "@graph": [
     {
       "@type": "Service",
+      "@id": "https://www.kaicovoice.com/services/phone#service",
       "serviceType": "After-hours answering service",
       "name": "After-hours answering service for the trades",
       "provider": {"@id": "https://www.kaicovoice.com/#organization"},

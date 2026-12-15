@@ -3,6 +3,7 @@
   "@graph": [
     {
       "@type": "Service",
+      "@id": "https://www.kaicovoice.com/services/job-system#service",
       "serviceType": "Job management system for contractors",
       "name": "Kaico job system for trade shops",
       "provider": {"@id": "https://www.kaicovoice.com/#organization"},
