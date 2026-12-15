@@ -50,6 +50,9 @@ class SharedBusinessSchema(unittest.TestCase):
                 self.assertEqual(len(business), 1)
                 company = business[0]
                 self.assertEqual(company['@type'], 'Organization')
+                self.assertEqual(company.get('sameAs'), [
+                    'https://www.trustpilot.com/review/kaicovoice.com',
+                ])
                 self.assertTrue(company.get('@id', '').startswith('https://www.kaicovoice.com/'))
                 for node in nodes:
                     if node.get('@type') == 'Service':
