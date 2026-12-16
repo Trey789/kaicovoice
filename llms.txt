@@ -16,13 +16,13 @@
 - [Job System for Trade Shops | Kaico Voice](https://www.kaicovoice.com/services/job-system): Jobs, quotes, invoices and customer email workflow.
 - [Google Business Profile Optimization | Kaico Voice](https://www.kaicovoice.com/services/google-business-profile): Google Business Profile setup and ongoing care.
 - [Google Ads Management for Contractors | Kaico Voice](https://www.kaicovoice.com/services/google-ads): Managed search and call advertising; ad spend is separate.
-- [Business Consulting in Tulsa | Kaico Voice](https://www.kaicovoice.com/services/business-consulting): Process review, workflow map and prioritized plan.
+- [AI Automation and Business Consulting in Tulsa | Kaico Voice](https://www.kaicovoice.com/services/business-consulting): Business and AI automation consulting in Tulsa. A workflow map for one process, with implementation quoted separately.
 
 ## English: guides
 - [Answering Service and AI Receptionist Guides | Kaico Voice](https://www.kaicovoice.com/guides): Hub for the three guides on answering service and AI receptionist cost, with links to the coverage checker and pricing.
 - [Answering Service Cost Calculator & Pricing | Kaico Voice](https://www.kaicovoice.com/guides/answering-service-cost): Compare per-minute and per-call live answering rates with Kaico Voice’s AI base fees. Free monthly and first-year cost calculator.
 - [AI Receptionist Cost: What You Pay | Kaico Voice](https://www.kaicovoice.com/guides/ai-receptionist-cost): What the $299 one-time setup and $299 monthly AI receptionist plan cover.
-- [AI Receptionist vs Answering Service | Kaico Voice](https://www.kaicovoice.com/guides/ai-receptionist-vs-answering-service): Human answering service and AI receptionist compared, and who should pick which.
+- [AI Receptionist vs Live Answering Service | Kaico Voice](https://www.kaicovoice.com/guides/ai-receptionist-vs-answering-service): Compare live answering with an AI receptionist for HVAC and plumbing. Includes booking charges and a five-test worksheet.
 
 ## English: policies
 - [Client Services Agreement | Kaico Voice](https://www.kaicovoice.com/client-agreement): Payment, ownership, cancellation and service terms.
@@ -48,13 +48,13 @@
 - [Sistema de trabajos para negocios de oficios | Kaico Voice](https://www.kaicovoice.com/es/services/job-system): Gestión de trabajos, cotizaciones, facturas y correos a clientes.
 - [Optimización del Perfil de Negocio de Google | Kaico Voice](https://www.kaicovoice.com/es/services/google-business-profile): Configuración y mantenimiento del Perfil de Negocio de Google.
 - [Administración de Google Ads para contratistas | Kaico Voice](https://www.kaicovoice.com/es/services/google-ads): Gestión de anuncios de búsqueda y llamadas; inversión publicitaria aparte.
-- [Consultoría de negocios en Tulsa | Kaico Voice](https://www.kaicovoice.com/es/services/business-consulting): Revisión de procesos, mapa de trabajo y plan priorizado.
+- [Consultoría de automatización en Tulsa | Kaico Voice](https://www.kaicovoice.com/es/services/business-consulting): Consultoría de automatización en Tulsa. Mapa de un proceso y plan de mejoras con implementación por separado.
 
 ## Español: guías
 - [Guías de contestación y recepcionista con IA | Kaico Voice](https://www.kaicovoice.com/es/guides): Índice de las tres guías sobre el costo de un servicio de contestación y de una recepcionista con IA, con enlaces al verificador de cobertura y a los precios.
 - [Calculadora de atención telefónica y costos | Kaico Voice](https://www.kaicovoice.com/es/guides/answering-service-cost): Calculadora de costos mensuales y anuales de atención telefónica. Tarifas por minuto, por llamada y base de Kaico Voice.
 - [Costo de una recepcionista con IA | Kaico Voice](https://www.kaicovoice.com/es/guides/ai-receptionist-cost): Qué incluyen los $299 de configuración inicial y los $299 mensuales de la recepcionista con IA.
-- [¿Recepcionista con IA o servicio humano? | Kaico Voice](https://www.kaicovoice.com/es/guides/ai-receptionist-vs-answering-service): Servicio de contestación humano y recepcionista con IA, comparados, y cuál elegir.
+- [Recepcionista con IA o atención humana | Kaico Voice](https://www.kaicovoice.com/es/guides/ai-receptionist-vs-answering-service): Atención humana o recepcionista con IA para climatización y plomería. Compara precios y descarga cinco pruebas.
 
 ## Español: políticas
 - [Acuerdo de servicios al cliente | Kaico Voice](https://www.kaicovoice.com/es/client-agreement): Condiciones de pago, propiedad, cancelación y servicio.

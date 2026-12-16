@@ -33,13 +33,13 @@ LLMS_SECTIONS = (
         ("/services/job-system", "Jobs, quotes, invoices and customer email workflow."),
         ("/services/google-business-profile", "Google Business Profile setup and ongoing care."),
         ("/services/google-ads", "Managed search and call advertising; ad spend is separate."),
-        ("/services/business-consulting", "Process review, workflow map and prioritized plan."),
+        ("/services/business-consulting", "Business and AI automation consulting in Tulsa. A workflow map for one process, with implementation quoted separately."),
     )),
     ("English: guides", (
         ("/guides", "Hub for the three guides on answering service and AI receptionist cost, with links to the coverage checker and pricing."),
         ("/guides/answering-service-cost", "Compare per-minute and per-call live answering rates with Kaico Voice’s AI base fees. Free monthly and first-year cost calculator."),
         ("/guides/ai-receptionist-cost", "What the $299 one-time setup and $299 monthly AI receptionist plan cover."),
-        ("/guides/ai-receptionist-vs-answering-service", "Human answering service and AI receptionist compared, and who should pick which."),
+        ("/guides/ai-receptionist-vs-answering-service", "Compare live answering with an AI receptionist for HVAC and plumbing. Includes booking charges and a five-test worksheet."),
     )),
     ("English: policies", (
         ("/client-agreement", "Payment, ownership, cancellation and service terms."),
@@ -65,13 +65,13 @@ LLMS_SECTIONS = (
         ("/es/services/job-system", "Gestión de trabajos, cotizaciones, facturas y correos a clientes."),
         ("/es/services/google-business-profile", "Configuración y mantenimiento del Perfil de Negocio de Google."),
         ("/es/services/google-ads", "Gestión de anuncios de búsqueda y llamadas; inversión publicitaria aparte."),
-        ("/es/services/business-consulting", "Revisión de procesos, mapa de trabajo y plan priorizado."),
+        ("/es/services/business-consulting", "Consultoría de automatización en Tulsa. Mapa de un proceso y plan de mejoras con implementación por separado."),
     )),
     ("Español: guías", (
         ("/es/guides", "Índice de las tres guías sobre el costo de un servicio de contestación y de una recepcionista con IA, con enlaces al verificador de cobertura y a los precios."),
         ("/es/guides/answering-service-cost", "Calculadora de costos mensuales y anuales de atención telefónica. Tarifas por minuto, por llamada y base de Kaico Voice."),
         ("/es/guides/ai-receptionist-cost", "Qué incluyen los $299 de configuración inicial y los $299 mensuales de la recepcionista con IA."),
-        ("/es/guides/ai-receptionist-vs-answering-service", "Servicio de contestación humano y recepcionista con IA, comparados, y cuál elegir."),
+        ("/es/guides/ai-receptionist-vs-answering-service", "Atención humana o recepcionista con IA para climatización y plomería. Compara precios y descarga cinco pruebas."),
     )),
     ("Español: políticas", (
         ("/es/client-agreement", "Condiciones de pago, propiedad, cancelación y servicio."),
