@@ -4,8 +4,8 @@
     {
       "@type": "Service",
       "@id": "https://www.kaicovoice.com/services/front-door#service",
-      "serviceType": "Done-for-you marketing for contractors",
-      "name": "Front Door: contractor marketing services, done for you",
+      "serviceType": "Website care, Google Business Profile management and AI call answering for contractors",
+      "name": "Kaico Voice Front Door",
       "provider": {"@id": "https://www.kaicovoice.com/#organization"},
       "areaServed": {
         "@type": "Country",

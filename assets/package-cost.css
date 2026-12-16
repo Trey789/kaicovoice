@@ -1,0 +1,24 @@
+#package-cost {scroll-margin-top: 110px; padding-top: 24px}
+#package-cost a {color: var(--signal); text-underline-offset: 4px}
+#package-cost p {max-width: 72ch}
+#package-cost .quote-box {margin-block: 26px; padding: clamp(18px, 4vw, 36px); background: var(--surface); border: 1px solid var(--line); border-radius: 18px}
+#package-cost .quote-fields, #package-cost .quote-figures {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px}
+#package-cost label {font-weight: 600; line-height: 1.4; display: flex; flex-direction: column; gap: 8px; min-width: 0}
+#package-cost label:first-child {grid-column: 1 / -1}
+#package-cost :is(input, select) {margin-top: auto; padding: 12px 14px; min-height: 48px; width: 100%; box-sizing: border-box; background: var(--bg); color: var(--ink); font: inherit; font-weight: 400; border: 1px solid #58616d; border-radius: 9px; color-scheme: dark}
+#package-cost [aria-invalid=true] {border-color: #ffab8f}
+#package-cost .quote-figures {margin: 24px 0 12px; border-top: 1px solid var(--line); padding-top: 22px}
+#package-cost .quote-figures span {display: block; color: var(--muted); font-size: 16px}
+#package-cost .quote-figures b {display: block; margin-top: 3px; color: var(--ink); font: 700 clamp(26px, 3.1vw, 38px)/1.2 'Bricolage Grotesque', sans-serif; font-variant-numeric: tabular-nums; overflow-wrap: anywhere}
+#package-cost p[data-amount] {color: var(--signal); font-weight: 600; margin: 14px 0 10px}
+#package-cost button {padding: 10px 0; min-height: 44px; cursor: pointer; color: var(--ink); background: none; font: inherit; border: none; text-decoration: underline; text-underline-offset: 4px}
+@media(max-width: 640px) {
+  #package-cost .quote-fields, #package-cost .quote-figures {grid-template-columns: minmax(0, 1fr); gap: 14px}
+  #package-cost :is(input, select) {font-size: 16px; padding: 12px 8px; scroll-margin-block: 125px 160px}
+  #package-cost .quote-figures {gap: 8px; margin-top: 16px; padding-top: 14px}
+  #package-cost .quote-figures > div {display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px}
+  #package-cost .quote-figures b {font-size: 22px; max-width: 100%; margin: 0}
+  #package-cost .quote-figures span {font-size: 15px}
+  #package-cost p[data-amount] {margin: 10px 0 0; line-height: 1.4}
+  body:has(#package-cost) > nav {background: var(--bg)}
+}
