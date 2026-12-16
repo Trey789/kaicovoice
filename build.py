@@ -27,7 +27,7 @@ LLMS_SECTIONS = (
         ("/tulsa", "Answering service in Tulsa, Oklahoma for trade businesses: founder-operated, delivered remotely, with setup steps and pricing."),
     )),
     ("English: services", (
-        ("/services/front-door", "Monthly website, listing, phone, scheduling and job-system service."),
+        ("/services/front-door", "Contractor marketing packages with website care, Google Business Profile management and phone answering. Compare first-year fees and separate website build costs."),
         ("/services/phone", "Kaico Voice AI receptionist: $299 one-time setup and $299 per month. Books available Google Calendar appointments and attempts transfers to your team. Confirm usage and capacity in writing. Call (918) 359-2644 for the English demo."),
         ("/services/websites", "Website builds with contact and quote-request paths."),
         ("/services/job-system", "Jobs, quotes, invoices and customer email workflow."),
@@ -37,7 +37,7 @@ LLMS_SECTIONS = (
     )),
     ("English: guides", (
         ("/guides", "Hub for the three guides on answering service and AI receptionist cost, with links to the coverage checker and pricing."),
-        ("/guides/answering-service-cost", "Answering service pricing models explained, and what Kaico charges."),
+        ("/guides/answering-service-cost", "Compare per-minute and per-call live answering rates with Kaico Voice’s AI base fees. Free monthly and first-year cost calculator."),
         ("/guides/ai-receptionist-cost", "What the $299 one-time setup and $299 monthly AI receptionist plan cover."),
         ("/guides/ai-receptionist-vs-answering-service", "Human answering service and AI receptionist compared, and who should pick which."),
     )),
@@ -69,7 +69,7 @@ LLMS_SECTIONS = (
     )),
     ("Español: guías", (
         ("/es/guides", "Índice de las tres guías sobre el costo de un servicio de contestación y de una recepcionista con IA, con enlaces al verificador de cobertura y a los precios."),
-        ("/es/guides/answering-service-cost", "Modelos de precios de los servicios de contestación y lo que cobra Kaico."),
+        ("/es/guides/answering-service-cost", "Calculadora de costos mensuales y anuales de atención telefónica. Tarifas por minuto, por llamada y base de Kaico Voice."),
         ("/es/guides/ai-receptionist-cost", "Qué incluyen los $299 de configuración inicial y los $299 mensuales de la recepcionista con IA."),
         ("/es/guides/ai-receptionist-vs-answering-service", "Servicio de contestación humano y recepcionista con IA, comparados, y cuál elegir."),
     )),
