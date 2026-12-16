@@ -478,7 +478,7 @@ nav{view-transition-name:site-nav}
   "name": "Kaico Voice",
   "legalName": "Kaico LLC",
   "url": "https://www.kaicovoice.com/",
-  "sameAs": ["https://www.trustpilot.com/review/kaicovoice.com", "https://www.g2.com/products/kaico-voice/reviews"],
+  "sameAs": ["https://www.trustpilot.com/review/kaicovoice.com", "https://www.g2.com/products/kaico-voice/reviews", "https://www.yelp.com/biz/kaico-voice-tulsa"],
   "telephone": "+19183592644",
   "email": "trey.kaico@gmail.com",
   "description": "Kaico crea y gestiona la presencia digital de negocios de servicios: sitio web, perfil de Google y atención telefónica.",
@@ -632,6 +632,7 @@ nav{view-transition-name:site-nav}
   </div>
 </nav>
 <link rel="stylesheet" href="/assets/call-test.css">
+<link rel="stylesheet" href="/assets/transfer-cost.css">
 <main id="main">
 <header class="hero">
   <div class="container">
@@ -669,7 +670,7 @@ nav{view-transition-name:site-nav}
       </div>
     </div>
     <p><strong>¿Cuánto cuestan 30 llamadas con reserva?</strong> Si se aplica el cargo de $1.50 a las 30 llamadas, el ejemplo de Smith.ai suma $345 ($300 + $45). Las tarifas base de Kaico suman $598 el primer mes y $299 cada mes siguiente. Los $99 de Jobber se suman al precio del plan. Pregunta qué cuenta como interacción y pide una cotización para el mismo mes con tus requisitos.</p>
-    <p><a href="/es/guides/answering-service-cost#calculator">Calcula el costo anual con tus cotizaciones</a></p>
+    <p><a href="/es/guides/answering-service-cost#calculator">Calcula el costo anual con tus cotizaciones</a> · <a href="#transfer-cost">Compara cargos por transferencia</a></p>
   </div>
 </section>
 
@@ -736,6 +737,31 @@ nav{view-transition-name:site-nav}
   </div>
 </section>
 <script type="module" src="/assets/call-test.js"></script>
+
+<section id="transfer-cost" aria-labelledby="transfer-title">
+  <div class="container-narrow">
+    <h2 id="transfer-title">¿Pagas si el técnico <span class="em">no contesta?</span></h2>
+    <p class="lead">Pregunta cuándo empieza el cobro. El servicio puede cobrar por cada intento, por cada transferencia atendida o por el tiempo en línea. Si el primer técnico no contesta y el segundo sí, se cuentan dos intentos y una conexión.</p>
+    <p>Imagina que una empresa de plomería intenta 10 transferencias y logra seis conexiones. El plan A cuesta $180 más $3 por intento, un total de <strong>$210</strong>. El plan B cuesta $190 más $2.50 por conexión, un total de <strong>$205</strong>. Si contestan las 10, el plan A sale $5 más barato. Son cotizaciones ficticias.</p>
+    <p>Compara el mismo mes de llamadas. Incluye el consumo y los demás cargos mensuales en cada importe inicial. Agrega solo los cargos por transferencia que se facturen aparte. Si el plan cobra el tiempo de espera por minuto, usa la <a href="/es/guides/answering-service-cost#calculator">calculadora por minuto</a> sin contar ese tiempo dos veces.</p>
+    <div class="tc-sheet" data-transfer-comparison lang="es" hidden>
+      <div class="tc-row"><label for="tc-attempts">Intentos de transferencia este mes<input class="gs-input" id="tc-attempts" type="number" data-tc="attempts" inputmode="numeric" value="10" step="1" min="0" max="100000" required></label><label for="tc-missed">Intentos sin respuesta<input class="gs-input" id="tc-missed" type="number" data-tc="missed" inputmode="numeric" value="4" step="1" min="0" max="100000" required></label></div>
+      <div class="tc-row"><label for="tc-baseA">A · Costo mensual sin transferencias ($)<input class="gs-input" id="tc-baseA" type="number" data-tc="baseA" inputmode="decimal" value="180" step="0.01" min="0" max="100000" required></label><label for="tc-rateA">A · Cargo por intento ($)<input class="gs-input" id="tc-rateA" type="number" data-tc="rateA" inputmode="decimal" value="3" step="0.01" min="0" max="100000" required></label></div>
+      <div class="tc-row"><label for="tc-baseB">B · Costo mensual sin transferencias ($)<input class="gs-input" id="tc-baseB" type="number" data-tc="baseB" inputmode="decimal" value="190" step="0.01" min="0" max="100000" required></label><label for="tc-rateB">B · Cargo por conexión ($)<input class="gs-input" id="tc-rateB" type="number" data-tc="rateB" inputmode="decimal" value="2.50" step="0.01" min="0" max="100000" required></label></div>
+      <p role="alert" data-tc="error" hidden></p>
+      <div class="tc-summary" data-tc="results" aria-live="polite" aria-atomic="true">
+        <div class="tc-total"><span>A · Todos los intentos</span><small data-tc="mathA"></small><strong data-tc="totalA"></strong></div>
+        <div class="tc-track" aria-hidden="true"><span data-tc="barA"></span></div>
+        <div class="tc-total"><span>B · Solo transferencias atendidas</span><small data-tc="mathB"></small><strong data-tc="totalB"></strong></div>
+        <div class="tc-track" aria-hidden="true"><span data-tc="barB"></span></div>
+        <p data-tc="gap"></p>
+      </div>
+      <button type="button" data-tc="reset">Restablecer ejemplo</button>
+    </div>
+    <p>En una demostración para plomería o climatización, deja que el primer número de prueba suene sin contestar. Pide que contesten en el segundo. Revisa el registro de llamadas, el mensaje que recibió el técnico y los cargos de ambos intentos. Una transferencia por sí sola no confirma el envío de una cuadrilla.</p>
+  </div>
+</section>
+<script type="module" src="/assets/transfer-cost.js"></script>
 
 <section>
   <div class="container-narrow">

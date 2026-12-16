@@ -5,6 +5,7 @@ canonical: /guides/ai-receptionist-vs-answering-service
 faq_from_body: true
 -->
 <link rel="stylesheet" href="/assets/call-test.css">
+<link rel="stylesheet" href="/assets/transfer-cost.css">
 <main id="main">
 <header class="hero">
   <div class="container">
@@ -42,7 +43,7 @@ faq_from_body: true
       </div>
     </div>
     <p><strong>What would 30 calls cost with booking?</strong> If all 30 calls carry the $1.50 booking charge, the Smith.ai example comes to $345 ($300 + $45). Kaico’s base charges are $598 in month one and $299 in subsequent months. Jobber’s $99 add-on sits on top of the underlying plan. Ask each provider which interactions count and request quotes for the same month of calls.</p>
-    <p><a href="/guides/answering-service-cost#calculator">Calculate the annual cost of each quote</a></p>
+    <p><a href="/guides/answering-service-cost#calculator">Calculate the annual cost of each quote</a> · <a href="#transfer-cost">Compare transfer charges</a></p>
   </div>
 </section>
 
@@ -109,6 +110,31 @@ faq_from_body: true
   </div>
 </section>
 <script type="module" src="/assets/call-test.js"></script>
+
+<section id="transfer-cost" aria-labelledby="transfer-title">
+  <div class="container-narrow">
+    <h2 id="transfer-title">Do you pay if the technician <span class="em">misses the transfer?</span></h2>
+    <p class="lead">Ask when the charge starts. A service might bill for every attempt, only for calls someone answers, or for time on the line. If the first technician misses a call and the second picks up, that’s two attempts and one connection.</p>
+    <p>Suppose a plumbing shop tries 10 transfers and reaches someone six times. Plan A costs $180 plus $3 per attempt, or <strong>$210</strong>. Plan B costs $190 plus $2.50 per connection, or <strong>$205</strong>. If all 10 connect, A costs $5 less instead. These are fictional quotes.</p>
+    <p>Compare the same month of calls. Include usage and other monthly charges in each starting figure. Enter only separate transfer fees. For plans that count hold time as minutes, use the <a href="/guides/answering-service-cost#calculator">minute calculator</a> and avoid counting that time twice.</p>
+    <div class="tc-sheet" data-transfer-comparison lang="en" hidden>
+      <div class="tc-row"><label for="tc-attempts">Transfer attempts this month<input class="gs-input" id="tc-attempts" type="number" data-tc="attempts" inputmode="numeric" value="10" step="1" min="0" max="100000" required></label><label for="tc-missed">Attempts nobody answered<input class="gs-input" id="tc-missed" type="number" data-tc="missed" inputmode="numeric" value="4" step="1" min="0" max="100000" required></label></div>
+      <div class="tc-row"><label for="tc-baseA">A · Monthly cost before transfers ($)<input class="gs-input" id="tc-baseA" type="number" data-tc="baseA" inputmode="decimal" value="180" step="0.01" min="0" max="100000" required></label><label for="tc-rateA">A · Fee per attempt ($)<input class="gs-input" id="tc-rateA" type="number" data-tc="rateA" inputmode="decimal" value="3" step="0.01" min="0" max="100000" required></label></div>
+      <div class="tc-row"><label for="tc-baseB">B · Monthly cost before transfers ($)<input class="gs-input" id="tc-baseB" type="number" data-tc="baseB" inputmode="decimal" value="190" step="0.01" min="0" max="100000" required></label><label for="tc-rateB">B · Fee per connection ($)<input class="gs-input" id="tc-rateB" type="number" data-tc="rateB" inputmode="decimal" value="2.50" step="0.01" min="0" max="100000" required></label></div>
+      <p role="alert" data-tc="error" hidden></p>
+      <div class="tc-summary" data-tc="results" aria-live="polite" aria-atomic="true">
+        <div class="tc-total"><span>A · All attempts</span><small data-tc="mathA"></small><strong data-tc="totalA"></strong></div>
+        <div class="tc-track" aria-hidden="true"><span data-tc="barA"></span></div>
+        <div class="tc-total"><span>B · Answered only</span><small data-tc="mathB"></small><strong data-tc="totalB"></strong></div>
+        <div class="tc-track" aria-hidden="true"><span data-tc="barB"></span></div>
+        <p data-tc="gap"></p>
+      </div>
+      <button type="button" data-tc="reset">Restore example</button>
+    </div>
+    <p>For a plumbing or HVAC demo, let the first test number ring out. Have the backup answer. Ask the provider to show the call log, the message the technician received and the charges for both attempts. A transfer alone doesn’t confirm a crew is on the way.</p>
+  </div>
+</section>
+<script type="module" src="/assets/transfer-cost.js"></script>
 
 <section>
   <div class="container-narrow">
