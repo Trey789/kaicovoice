@@ -43,7 +43,7 @@
           "name": "Do I have to use your job system?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. It is included because most shops need it, not because you are locked in. If you already run Jobber, Housecall Pro or ServiceTitan, keep it. Front Door feeds it: the site, the listing and the phone send the work in, and your software takes it from there."
+            "text": "No. You can keep Jobber, Housecall Pro or ServiceTitan. We document where a new request should go and who creates the job. Confirm any direct software connection and its cost before signing."
           }
         },
         {
@@ -51,7 +51,7 @@
           "name": "What if I already use Jobber?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Keep it. We do not ask anyone to switch software. The phone books to the calendar you already use, the form and the listing send leads where you already look, and our job system stays out of the way."
+            "text": "Keep Jobber. The documented booking connection is Google Calendar. Ask us to demonstrate how a new appointment reaches your dispatcher and whether someone must enter the job in Jobber."
           }
         },
         {
