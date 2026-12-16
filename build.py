@@ -27,7 +27,7 @@ LLMS_SECTIONS = (
         ("/tulsa", "Answering service in Tulsa, Oklahoma for trade businesses: founder-operated, delivered remotely, with setup steps and pricing."),
     )),
     ("English: services", (
-        ("/services/front-door", "Contractor marketing packages with website care, Google Business Profile management and phone answering. Compare first-year fees and separate website build costs."),
+        ("/services/front-door", "Contractor marketing packages with website care, Google Business Profile management and phone answering. Compare first-year costs with or without a new website using the quote calculator."),
         ("/services/phone", "Kaico Voice AI receptionist: $299 one-time setup and $299 per month. Books available Google Calendar appointments and attempts transfers to your team. Confirm usage and capacity in writing. Call (918) 359-2644 for the English demo."),
         ("/services/websites", "Website builds with contact and quote-request paths."),
         ("/services/job-system", "Jobs, quotes, invoices and customer email workflow."),
@@ -59,7 +59,7 @@ LLMS_SECTIONS = (
         ("/es/tulsa", "Atención telefónica en Tulsa, Oklahoma para negocios de oficios: dirigida por su fundador, entregada a distancia, con pasos de configuración y precios."),
     )),
     ("Español: servicios", (
-        ("/es/services/front-door", "Servicio mensual de sitio web, perfil, teléfono, reservas y sistema de trabajos."),
+        ("/es/services/front-door", "Mantenimiento web, perfil de Google y atención telefónica. Calcula el costo del primer año con o sin sitio nuevo."),
         ("/es/services/phone", "Recepcionista con IA de Kaico Voice: $299 de configuración inicial y $299 al mes. Reserva citas disponibles en Google Calendar e intenta pasar urgencias a tu equipo. Confirma el uso y la capacidad por escrito. Llama al (918) 359-2644 para la demo en inglés."),
         ("/es/services/websites", "Creación de sitios web con opciones de contacto y solicitud de cotización."),
         ("/es/services/job-system", "Gestión de trabajos, cotizaciones, facturas y correos a clientes."),

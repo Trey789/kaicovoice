@@ -7,7 +7,7 @@
       "name": "Is this an AI receptionist for restoration companies?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Kaico Voice is an AI receptionist built for water and fire restoration companies. It answers 24/7 with your company name, captures the address, the source and the carrier, transfers an active loss to your on-call cell, books everything else into your Google Calendar and sends you a text or email summary after each call. It tells callers it is an AI, and you can hear it yourself at (918) 359-2644."
+        "text": "Yes. Kaico Voice answers around the clock for water and fire restoration contractors. It identifies itself as an AI, collects the address and callback details and can offer approved non-urgent appointments in Google Calendar."
       }
     },
     {
@@ -23,7 +23,7 @@
       "name": "Can the phone route to my on-call tech?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. You set the rule: active water, sewage or fire damage transfers to the on-call number immediately, with the address and the source already captured. Everything else books onto the calendar or becomes a message for your team to return."
+        "text": "Yes. The AI can try the on-call number you provide. Your team must answer and confirm any dispatch. Before launch, test what the caller hears and who follows up if the transfer fails."
       }
     },
     {
@@ -31,7 +31,7 @@
       "name": "Do you do the Google Ads too?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, inside Front Door + Growth at $1,750 a month; you pay the ad spend. For restoration we recommend a spend only after the scoping audit, because the referral network usually pays back faster than the click. See Google Ads for contractors."
+        "text": "Yes. Front Door + Growth includes Google Ads management at $1,750 a month. You pay the ad spend separately. The regular $900 Front Door plan excludes ad management."
       }
     },
     {
