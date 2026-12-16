@@ -84,7 +84,7 @@
           "name": "Is it a real person?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. It is an AI, and callers are told so. It sounds natural, books the job and transfers urgent calls to your cell. Call (918) 359-2644 and judge it yourself."
+            "text": "No. Kaico Voice identifies itself as AI. It can book available appointments in Google Calendar and try your on-call number. A transfer depends on someone answering. Call (918) 359-2644 for the English demo."
           }
         }
       ]
