@@ -1,0 +1,26 @@
+#transfer-cost {scroll-margin-top:110px;padding-block:28px}
+#transfer-cost p {max-width:74ch;margin:16px 0}
+#transfer-cost a {color:var(--signal);text-underline-offset:4px}
+#transfer-cost [hidden] {display:none}
+#transfer-cost .tc-sheet {margin:26px 0;padding:clamp(16px,3vw,32px);border:1px solid var(--line);background:var(--surface);border-radius:16px}
+#transfer-cost .tc-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 26px;margin-bottom:18px}
+#transfer-cost label {display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-width:0;font-size:16px;line-height:1.35;font-weight:600}
+#transfer-cost input {width:100%;min-width:0;min-height:48px;color-scheme:dark;font-size:16px;scroll-margin-block:120px}
+#transfer-cost [aria-invalid=true] {border-color:#ffa9a9}
+#transfer-cost [role=alert] {color:#ffa9a9}
+#transfer-cost .tc-summary {border-top:1px solid var(--line);padding-top:22px;font-variant-numeric:tabular-nums}
+#transfer-cost .tc-total {display:flex;justify-content:space-between;gap:4px 15px;flex-wrap:wrap;align-items:baseline}
+#transfer-cost .tc-total strong {font-size:1.25rem;overflow-wrap:anywhere}
+#transfer-cost .tc-total small {font-size:15px;color:var(--muted)}
+#transfer-cost .tc-track {height:7px;background:var(--line);border-radius:6px;margin:10px 0 19px;overflow:hidden}
+#transfer-cost .tc-track span {display:block;height:100%;background:var(--muted)}
+#transfer-cost [data-tc=gap] {font-size:1.25rem;font-weight:700;color:var(--signal);line-height:1.4;margin:10px 0}
+#transfer-cost button {font:inherit;min-height:44px;cursor:pointer;color:var(--ink);background:none;border:none;text-decoration:underline;text-underline-offset:4px;padding:10px 0}
+@media (max-width:600px) {
+  #transfer-cost .tc-row {grid-template-columns:minmax(0,1fr);gap:12px}
+  #transfer-cost .tc-total small {width:100%}
+}
+@media (max-width:720px) {
+  body:has(#transfer-cost) > nav {background:var(--bg)}
+  #transfer-cost :is(input,button) {scroll-margin-block:128px 150px}
+}

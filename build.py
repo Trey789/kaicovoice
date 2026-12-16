@@ -39,7 +39,7 @@ LLMS_SECTIONS = (
         ("/guides", "Hub for the three guides on answering service and AI receptionist cost, with links to the coverage checker and pricing."),
         ("/guides/answering-service-cost", "Compare per-minute and per-call live answering rates with Kaico Voice’s AI base fees. Free monthly and first-year cost calculator."),
         ("/guides/ai-receptionist-cost", "What the $299 one-time setup and $299 monthly AI receptionist plan cover."),
-        ("/guides/ai-receptionist-vs-answering-service", "Compare live answering with an AI receptionist for HVAC and plumbing. Includes booking charges and a five-test worksheet."),
+        ("/guides/ai-receptionist-vs-answering-service", "Compare live answering with an AI receptionist for HVAC and plumbing. Compare transfer fees per attempt or connection and download a five-call worksheet."),
     )),
     ("English: policies", (
         ("/client-agreement", "Payment, ownership, cancellation and service terms."),
@@ -71,7 +71,7 @@ LLMS_SECTIONS = (
         ("/es/guides", "Índice de las tres guías sobre el costo de un servicio de contestación y de una recepcionista con IA, con enlaces al verificador de cobertura y a los precios."),
         ("/es/guides/answering-service-cost", "Calculadora de costos mensuales y anuales de atención telefónica. Tarifas por minuto, por llamada y base de Kaico Voice."),
         ("/es/guides/ai-receptionist-cost", "Qué incluyen los $299 de configuración inicial y los $299 mensuales de la recepcionista con IA."),
-        ("/es/guides/ai-receptionist-vs-answering-service", "Atención humana o recepcionista con IA para climatización y plomería. Compara precios y descarga cinco pruebas."),
+        ("/es/guides/ai-receptionist-vs-answering-service", "Atención humana o recepcionista con IA para climatización y plomería. Compara cargos por intento o conexión y descarga cinco pruebas."),
     )),
     ("Español: políticas", (
         ("/es/client-agreement", "Condiciones de pago, propiedad, cancelación y servicio."),
