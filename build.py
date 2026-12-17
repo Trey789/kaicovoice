@@ -195,6 +195,10 @@ def render(root, meta, body, partials, lang="en"):
     noindex = meta.get("noindex", "false").lower() == "true"
     nav = re.sub(rf'(<a href="{re.escape(c)}")', r'\1 aria-current="page"', partials["nav"])
     html = partials["head"] + nav + body + partials["footer"]
+    # Focused offers keep the global navigation and footer without the WebGL
+    # background or the extra mobile action. Standard pages render as before.
+    focused = meta.get("layout") == "focused"
+    html = re.sub(r"{{#standard}}(.*?){{/standard}}", "" if focused else r"\1", html, flags=re.S)
     english = c[3:] or "/" if lang == "es" else c
     spanish = c if lang == "es" else "/es" + ("" if c == "/" else c)
     alternates = "\n".join(
@@ -204,6 +208,8 @@ def render(root, meta, body, partials, lang="en"):
               f'<a href="{english}" lang="en" hreflang="en"' + (' aria-current="page"' if lang == "en" else '') + '>EN</a>'
               f'<a href="{spanish}" lang="es" hreflang="es"' + (' aria-current="page"' if lang == "es" else '') + '>ES</a></div>')
     fills = {
+        "{{page_css}}": (f'<link rel="stylesheet" href="/assets/{meta["stylesheet"]}.css" />\n'
+                         if meta.get("stylesheet") else ""),
         "{{title}}": meta["title"],
         "{{description}}": meta["description"],
         "{{canonical}}": SITE + c,
