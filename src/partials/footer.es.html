@@ -8,11 +8,11 @@
     <p class="load-badge">Privacidad actualizada el 21 de noviembre: las consultas incluyen datos de campaña y de la página de entrada. <a href="/es/privacy">Consulta cómo los usamos</a>.</p>
   </div>
 </footer>
-<div class="sticky-cta">
+{{#standard}}<div class="sticky-cta">
   <a href="/es#start" class="btn btn-signal btn-start">Iniciar mi proyecto</a>
   <a href="tel:+19183592644" class="btn btn-ghost">Llamar</a>
 </div>
-
+{{/standard}}
 <script>
 (function () {
   if (window.location.pathname === '/es/services/business-consulting') {
@@ -200,6 +200,6 @@
   });
 })();
 </script>
-<script type="module" src="/assets/ghost-fibers.js"></script>
+{{#standard}}<script type="module" src="/assets/ghost-fibers.js"></script>{{/standard}}
 </body>
 </html>

@@ -8,11 +8,11 @@
     <p class="load-badge">Privacy updated November 21: campaign and entry-page details accompany enquiries. <a href="/privacy">Read how we use them</a>.</p>
   </div>
 </footer>
-<div class="sticky-cta">
+{{#standard}}<div class="sticky-cta">
   <a href="/#start" class="btn btn-signal btn-start">Start my project</a>
   <a href="tel:+19183592644" class="btn btn-ghost">Call</a>
 </div>
-
+{{/standard}}
 <script>
 (function () {
   if (window.location.pathname === '/services/business-consulting') {
@@ -200,6 +200,6 @@
   });
 })();
 </script>
-<script type="module" src="/assets/ghost-fibers.js"></script>
+{{#standard}}<script type="module" src="/assets/ghost-fibers.js"></script>{{/standard}}
 </body>
 </html>
