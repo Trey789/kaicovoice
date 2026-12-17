@@ -143,20 +143,20 @@
 
   // One list drives the cards, the review screen and the CRM text. k = answer key.
   var CARDS = [
-    { title: "Let's plan your website", sub: 'Thanks for working with Kaico Voice. Six short cards, about 12 minutes. Skip anything you are not sure about; we will cover it on a call. Please do not type passwords or card numbers here.', qs: [
+    { title: "Let's plan your website", sub: 'Thanks for working with Kaico Voice. Six short cards, about 12 minutes. Skip optional questions you are not sure about; we will cover it on a call. Please do not type passwords or card numbers here.', qs: [
       { k: 'name', label: 'Your name', type: 'text', req: true, ac: 'name' },
       { k: 'business', label: 'Business name', type: 'text', req: true, ac: 'organization' },
       { k: 'phone', label: 'Phone', type: 'tel', req: true, ac: 'tel' },
       { k: 'email', label: 'Email', type: 'email', req: true, ac: 'email' },
       { k: 'trade', label: 'What kind of business is it (trade)', type: 'text', req: true, ph: 'Example: HVAC, plumbing, roofing' }] },
     { title: 'Your business', sub: 'The basics we put on every page.', qs: [
-      { k: 'areas', label: 'Cities or areas you serve', type: 'text', ph: 'Example: Tulsa, Broken Arrow, Owasso' },
+      { k: 'areas', label: 'Cities or areas you serve', type: 'text', req: true, ph: 'Example: Tulsa, Broken Arrow, Owasso' },
       { k: 'address', label: 'Business address', type: 'text', ac: 'street-address' },
       { k: 'show_address', label: 'Show your address on the website', type: 'one', opts: ['Yes, show it', 'No, I go to my customers', 'Not sure'] },
       { k: 'hours', label: 'Business hours', type: 'hours' },
       { k: 'license', label: 'License numbers to show (if any)', type: 'text' }] },
     { title: 'Your services', sub: 'What you do, and what you want more of.', qs: [
-      { k: 'services', label: 'Main services you offer (most important first)', type: 'long', ph: 'One per line. Add a starting price if you want it shown.' },
+      { k: 'services', label: 'Main services you offer (most important first)', type: 'long', req: true, ph: 'One per line. Add a starting price if you want it shown.' },
       { k: 'more_of', label: 'Services you want more of', type: 'long' },
       { k: 'prices', label: 'Do you want prices shown on the site', type: 'one', opts: ['Yes', 'Starting at prices only', 'No', 'Not sure'] },
       { k: 'highlights', label: 'What should the site highlight', type: 'many', opts: ['Free estimates', 'Financing', '24/7 or emergency service', 'Licensed and insured', 'Warranty or guarantee', 'Family owned', 'Veteran owned', 'Senior or military discounts'] }] },
@@ -373,6 +373,13 @@
     };
   }
   function send() {
+    if (document.getElementById('next').disabled) return;
+    // A saved draft can resume on Review without visiting newly required cards.
+    for (var i = 0; i < CARDS.length; i++) {
+      if (CARDS[i].qs.some(function (q) { return q.req && !text(q); })) {
+        state.fromReview = true; go(i, 'push'); valid(); return;
+      }
+    }
     var btn = document.getElementById('next'), box = document.getElementById('sendErr');
     // One id per draft, so a retry after a network hiccup is stored once.
     if (!state.id) { state.id = 'kvsp_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10); save(); }
