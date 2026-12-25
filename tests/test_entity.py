@@ -76,8 +76,8 @@ class EntityMarkup(unittest.TestCase):
     def test_about_pages_reference_the_company_and_display_verified_details(self):
         pages = {k for k, nodes in self.nodes.items() if any(n['@type'] == 'AboutPage' for n in nodes)}
         self.assertEqual(pages, {'/about', '/es/about'})
-        for route, lang, prefix, price in [('/about', 'en', '', '$299 one-time setup and $299 per month'),
-                                           ('/es/about', 'es', '/es', '$299 de configuración inicial y $299 al mes')]:
+        for route, lang, prefix, price in [('/about', 'en', '', '$499 a month plus $1,500 for the site'),
+                                           ('/es/about', 'es', '/es', '$499 al mes más $1,500 por el sitio')]:
             with self.subTest(route=route):
                 html = self.pages[route]
                 body = html.split('<main id="main">')[1].split('</main>')[0]
@@ -97,7 +97,7 @@ class EntityMarkup(unittest.TestCase):
                     self.assertIn(fact, body)
                 for href in [*company['sameAs'], 'mailto:' + company['email'], 'tel:' + company['telephone'],
                              'https://cal.com/kaicovoice/demo', prefix + '/proof', prefix + '/pricing',
-                             prefix + '/services/phone', prefix + '/start']:
+                             prefix + '/services/front-door', prefix + '/start']:
                     self.assertIn('href="' + href + '"', body)
                 for code, target in [('en', '/about'), ('es', '/es/about'), ('x-default', '/about')]:
                     self.assertIn(f'hreflang="{code}" href="{build.SITE}{target}"', html)

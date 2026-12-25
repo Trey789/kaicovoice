@@ -38,7 +38,7 @@ LLMS_SECTIONS = (
     ("English: guides", (
         ("/guides", "Hub for the three guides on answering service and AI receptionist cost, with links to the coverage checker and pricing."),
         ("/guides/answering-service-cost", "Compare per-minute and per-call live answering rates with Kaico Voice’s AI base fees. Free monthly and first-year cost calculator."),
-        ("/guides/ai-receptionist-cost", "What the $299 one-time setup and $299 monthly AI receptionist plan cover."),
+        ("/guides/ai-receptionist-cost", "What drives the price of an AI receptionist and what to confirm in writing before buying one."),
         ("/guides/ai-receptionist-vs-answering-service", "Compare live answering with an AI receptionist for HVAC and plumbing. Compare transfer fees per attempt or connection and download a five-call worksheet."),
     )),
     ("English: policies", (
@@ -70,7 +70,7 @@ LLMS_SECTIONS = (
     ("Español: guías", (
         ("/es/guides", "Índice de las tres guías sobre el costo de un servicio de contestación y de una recepcionista con IA, con enlaces al verificador de cobertura y a los precios."),
         ("/es/guides/answering-service-cost", "Calculadora de costos mensuales y anuales de atención telefónica. Tarifas por minuto, por llamada y base de Kaico Voice."),
-        ("/es/guides/ai-receptionist-cost", "Qué incluyen los $299 de configuración inicial y los $299 mensuales de la recepcionista con IA."),
+        ("/es/guides/ai-receptionist-cost", "Qué determina el precio de una recepcionista con IA y qué confirmar por escrito antes de contratar una."),
         ("/es/guides/ai-receptionist-vs-answering-service", "Atención humana o recepcionista con IA para climatización y plomería. Compara cargos por intento o conexión y descarga cinco pruebas."),
     )),
     ("Español: políticas", (
@@ -301,7 +301,7 @@ def build(root=ROOT, write=True):
     sitemap.append("</urlset>")
     llms = ["# Kaico Voice",
             "> Kaico Voice is Kaico LLC’s service for trade businesses. Founder Trey Jordan runs it from Tulsa, Oklahoma. "
-            "Services include websites, Google Business Profile management, phone answering and job systems.", ""]
+            "Services include Google listing management, websites with prices and online booking, job systems and Google Ads.", ""]
     by_canonical = {p["canonical"]: p for p in indexable}
     for heading, entries in LLMS_SECTIONS:
         links = [f"- [{by_canonical[path]['meta']['title']}]({SITE}{path}): {summary}"

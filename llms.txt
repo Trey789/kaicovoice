@@ -1,5 +1,5 @@
 # Kaico Voice
-> Kaico Voice is Kaico LLC’s service for trade businesses. Founder Trey Jordan runs it from Tulsa, Oklahoma. Services include websites, Google Business Profile management, phone answering and job systems.
+> Kaico Voice is Kaico LLC’s service for trade businesses. Founder Trey Jordan runs it from Tulsa, Oklahoma. Services include Google listing management, websites with prices and online booking, job systems and Google Ads.
 
 ## English: overview
 - [Google Listing and Website for the Trades | Kaico Voice](https://www.kaicovoice.com/): Google listing and website services for trade businesses, in three sizes from $299 per month.
@@ -21,7 +21,7 @@
 ## English: guides
 - [Answering Service and AI Receptionist Guides | Kaico Voice](https://www.kaicovoice.com/guides): Hub for the three guides on answering service and AI receptionist cost, with links to the coverage checker and pricing.
 - [Answering Service Cost Calculator & Pricing | Kaico Voice](https://www.kaicovoice.com/guides/answering-service-cost): Compare per-minute and per-call live answering rates with Kaico Voice’s AI base fees. Free monthly and first-year cost calculator.
-- [AI Receptionist Cost: What You Pay | Kaico Voice](https://www.kaicovoice.com/guides/ai-receptionist-cost): What the $299 one-time setup and $299 monthly AI receptionist plan cover.
+- [AI Receptionist Cost: What You Pay | Kaico Voice](https://www.kaicovoice.com/guides/ai-receptionist-cost): What drives the price of an AI receptionist and what to confirm in writing before buying one.
 - [AI Receptionist vs Live Answering Service | Kaico Voice](https://www.kaicovoice.com/guides/ai-receptionist-vs-answering-service): Compare live answering with an AI receptionist for HVAC and plumbing. Compare transfer fees per attempt or connection and download a five-call worksheet.
 
 ## English: policies
@@ -53,7 +53,7 @@
 ## Español: guías
 - [Guías de contestación y recepcionista con IA | Kaico Voice](https://www.kaicovoice.com/es/guides): Índice de las tres guías sobre el costo de un servicio de contestación y de una recepcionista con IA, con enlaces al verificador de cobertura y a los precios.
 - [Calculadora de atención telefónica y costos | Kaico Voice](https://www.kaicovoice.com/es/guides/answering-service-cost): Calculadora de costos mensuales y anuales de atención telefónica. Tarifas por minuto, por llamada y base de Kaico Voice.
-- [Costo de una recepcionista con IA | Kaico Voice](https://www.kaicovoice.com/es/guides/ai-receptionist-cost): Qué incluyen los $299 de configuración inicial y los $299 mensuales de la recepcionista con IA.
+- [Costo de una recepcionista con IA | Kaico Voice](https://www.kaicovoice.com/es/guides/ai-receptionist-cost): Qué determina el precio de una recepcionista con IA y qué confirmar por escrito antes de contratar una.
 - [Recepcionista con IA o atención humana | Kaico Voice](https://www.kaicovoice.com/es/guides/ai-receptionist-vs-answering-service): Atención humana o recepcionista con IA para climatización y plomería. Compara cargos por intento o conexión y descarga cinco pruebas.
 
 ## Español: políticas

@@ -5,10 +5,14 @@
   "name": "Kaico Voice",
   "legalName": "Kaico LLC",
   "url": "https://www.kaicovoice.com/",
-  "sameAs": ["https://www.trustpilot.com/review/kaicovoice.com", "https://www.g2.com/products/kaico-voice/reviews", "https://www.yelp.com/biz/kaico-voice-tulsa"],
+  "sameAs": [
+    "https://www.trustpilot.com/review/kaicovoice.com",
+    "https://www.g2.com/products/kaico-voice/reviews",
+    "https://www.yelp.com/biz/kaico-voice-tulsa"
+  ],
   "telephone": "+19183592644",
   "email": "trey.kaico@gmail.com",
-  "description": "Kaico crea y gestiona la presencia digital de negocios de servicios: sitio web, perfil de Google y atención telefónica.",
+  "description": "Kaico gestiona el perfil de Google y el sitio web de negocios locales de oficios, hechos para Google y la búsqueda con IA, con precios y reservas en línea.",
   "image": "https://www.kaicovoice.com/assets/logo-k-512.png",
   "logo": "https://www.kaicovoice.com/assets/logo-k-512.png",
   "address": {
@@ -34,7 +38,7 @@
   "knowsAbout": [
     "diseño de sitios web para contratistas",
     "optimización del Perfil de Empresa en Google",
-    "atención telefónica fuera de horario",
+    "reservas en línea para negocios de servicios",
     "gestión de Google Ads para contratistas",
     "marketing gestionado para negocios de servicios"
   ],
@@ -47,7 +51,7 @@
         "name": "Auditoría inicial gratuita",
         "price": "0",
         "priceCurrency": "USD",
-        "description": "Revisión gratuita del sitio web, perfil de Google y teléfono antes de preparar una cotización."
+        "description": "Revisión gratuita del sitio web y del perfil de Google antes de preparar una cotización."
       },
       {
         "@type": "Offer",
@@ -63,7 +67,7 @@
       },
       {
         "@type": "Offer",
-        "name": "Recepcionista con IA 24/7",
+        "name": "Google Listing",
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
           "price": "299",
@@ -73,17 +77,17 @@
       },
       {
         "@type": "Offer",
-        "name": "Configuración inicial de la Recepcionista con IA 24/7",
+        "name": "Configuración de Google Listing",
         "price": "299",
         "priceCurrency": "USD",
-        "description": "Pago único de configuración inicial para el plan de Recepcionista con IA 24/7."
+        "description": "Pago único de configuración cuando Google Listing se contrata por separado."
       },
       {
         "@type": "Offer",
         "name": "Front Door",
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
-          "price": "900",
+          "price": "499",
           "priceCurrency": "USD",
           "billingDuration": "P1M"
         }
