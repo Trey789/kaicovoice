@@ -59,7 +59,7 @@ LLMS_SECTIONS = (
         ("/es/tulsa", "Atención telefónica en Tulsa, Oklahoma para negocios de oficios: dirigida por su fundador, entregada a distancia, con pasos de configuración y precios."),
     )),
     ("Español: servicios", (
-        ("/es/services/front-door", "Mantenimiento web, perfil de Google y atención telefónica. Calcula el costo del primer año con o sin sitio nuevo."),
+        ("/es/services/front-door", "Front Door: gestión del perfil de Google más un sitio de hasta 8 páginas hecho para Google y la búsqueda con IA, con reservas en línea y sistema de trabajos. $499 al mes más $1,500 por el sitio."),
         ("/es/services/phone", "Recepcionista con IA de Kaico Voice: $299 de configuración inicial y $299 al mes. Reserva citas disponibles en Google Calendar e intenta pasar urgencias a tu equipo. Confirma el uso y la capacidad por escrito. Llama al (918) 359-2644 para la demo en inglés."),
         ("/es/services/websites", "Creación de sitios web con opciones de contacto y solicitud de cotización."),
         ("/es/services/job-system", "Gestión de trabajos, cotizaciones, facturas y correos a clientes."),
