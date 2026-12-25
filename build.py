@@ -27,7 +27,7 @@ LLMS_SECTIONS = (
         ("/tulsa", "Answering service in Tulsa, Oklahoma for trade businesses: founder-operated, delivered remotely, with setup steps and pricing."),
     )),
     ("English: services", (
-        ("/services/front-door", "Contractor marketing packages with website care, Google Business Profile management and phone answering. Compare first-year costs with or without a new website using the quote calculator."),
+        ("/services/front-door", "Front Door: Google listing management plus a site of up to 8 pages built for Google and AI search, with online booking and a job system. $499 per month plus $1,500 for the site."),
         ("/services/phone", "Kaico Voice AI receptionist: $299 one-time setup and $299 per month. Books available Google Calendar appointments and attempts transfers to your team. Confirm usage and capacity in writing. Call (918) 359-2644 for the English demo."),
         ("/services/websites", "Website builds with contact and quote-request paths."),
         ("/services/job-system", "Jobs, quotes, invoices and customer email workflow."),

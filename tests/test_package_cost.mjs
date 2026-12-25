@@ -13,16 +13,16 @@ test('Only USD cents and ungrouped positive amounts are accepted, including a Sp
 
 test('An empty or malformed comparison must never be treated as free', () => {
   for (const entry of ['', 'oops', '-1', '1,000']) {
-    assert.deepEqual(compare('0', entry, '2000'), { kaico:1080000 });
-    assert.deepEqual(compare('1500', '500', entry), { kaico:1230000 });
+    assert.deepEqual(compare('0', entry, '2000'), { kaico:598800 });
+    assert.deepEqual(compare('1500', '500', entry), { kaico:748800 });
   }
   assert.throws(() => compare('333','100','0'), RangeError);
 });
 
 test('12 recurring months and just one website build, with no artificial setup charge', () => {
-  assert.deepEqual(compare('1500','750','2000'),{kaico:1230000,quote:1100000,difference:-130000});
-  assert.deepEqual(compare('3500','1200','0'),{kaico:1430000,quote:1440000,difference:10000});
-  assert.deepEqual(compare('0','899.99','0,12'),{kaico:1080000,quote:1080000,difference:0});
+  assert.deepEqual(compare('1500','750','2000'),{kaico:748800,quote:1100000,difference:351200});
+  assert.deepEqual(compare('3500','1200','0'),{kaico:948800,quote:1440000,difference:491200});
+  assert.deepEqual(compare('0','498.99','0,12'),{kaico:598800,quote:598800,difference:0});
   assert.equal(compare('0','0','0').quote, 0);
 });
 
