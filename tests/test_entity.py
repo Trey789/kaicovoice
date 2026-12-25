@@ -37,33 +37,31 @@ class EntityMarkup(unittest.TestCase):
                         for faq in (n for n in self.nodes[route] if n['@type'] == 'FAQPage'):
                             self.assertTrue(all(q['name'].startswith('¿') for q in faq['mainEntity']))
 
-    def test_phone_pricing_and_demo_are_explicit_in_both_languages(self):
-        for prefix, price, demo in [('', '$299 one-time setup and $299 per month', 'English demo'),
-                                    ('/es', '$299 de configuración inicial y $299 al mes', 'demo en inglés')]:
-            for path in ('/industries/plumbing', '/services/phone'):
-                route = prefix + path
+    def test_tier_pricing_is_explicit_on_trade_pages_in_both_languages(self):
+        for prefix, listing, door in [('', '$299 a month plus a $299 one-time setup', '$499 a month plus $1,500 for the site'),
+                                      ('/es', '$299 al mes más $299 de configuración por única vez', '$499 al mes más $1,500 por el sitio')]:
+            for trade in ('plumbing', 'hvac', 'electrical', 'roofing', 'restoration', 'truck-repair'):
+                route = prefix + '/industries/' + trade
                 with self.subTest(route=route):
                     body = self.pages[route].split('<main id="main">')[1]
                     hero = body.split('</header>')[0]
-                    self.assertTrue('Kaico Voice' in hero and price in hero)
-                    self.assertIn('Google Calendar', hero)
-                    self.assertIn(demo, body)
+                    self.assertTrue('Kaico Voice' in hero and listing in hero and door in hero)
                     faqs = [n for n in self.nodes[route] if n['@type'] == 'FAQPage']
                     self.assertEqual(len(faqs), 1)
                     self.assertEqual(len(faqs[0]['mainEntity']), body.count('<details>'))
-                    self.assertTrue(any(price in q['acceptedAnswer']['text'] for q in faqs[0]['mainEntity']))
-                    self.assertNotRegex(body, r'Pricing Proof Call|500 minutes|500 minutos|Microsoft 365')
-            for target in ('/pricing', '/services/phone', '/industries/plumbing'):
+                    self.assertTrue(any(door in q['acceptedAnswer']['text'] for q in faqs[0]['mainEntity']))
+                    self.assertNotRegex(body.split('</main>')[0], r'(?i)receptionist|recepcionista|\$900|\$450|359-2644')
+            for target in ('/pricing', '/industries/plumbing'):
                 line = next(line for line in self.llms.splitlines() if '(' + build.SITE + prefix + target + ')' in line)
-                self.assertEqual(line.count('$299'), 2, line)
+                self.assertIn('$499', line)
 
     def test_call_capacity_and_price_are_consistent(self):
         for route, html in self.pages.items():
             with self.subTest(route=route):
                 self.assertNotRegex(html, r'(?i)first ring|primer timbr(?:e|azo)|every call is picked up')
-        for prefix, question, fees in [
-                ('', 'What does Front Door cost in the first year?', 'usage fees'),
-                ('/es', '¿Cuánto cuesta Front Door el primer año?', 'cargos por uso')]:
+        for prefix, question in [
+                ('', 'What does Front Door cost in the first year?'),
+                ('/es', '¿Cuánto cuesta Front Door el primer año?')]:
             route = prefix + '/pricing'
             faq, = [n for n in self.nodes[route] if n['@type'] == 'FAQPage']
             self.assertEqual(len(faq['mainEntity']), 4)
@@ -74,10 +72,6 @@ class EntityMarkup(unittest.TestCase):
             self.assertIn('<summary>' + question + '</summary><p>' + answer + '</p>', self.pages[route])
             self.assertNotRegex(self.pages[route].split('<main id="main">')[1].split('</main>')[0],
                                 r'(?i)receptionist|recepcionista|\$900|\$450')
-            path = prefix + '/industries/plumbing'
-            summary = next(l for l in self.llms.splitlines() if '(' + build.SITE + path + ')' in l)
-            self.assertIn(fees, summary)
-            self.assertIn(fees, self.pages[path].split('<main id="main">')[1].split('</header>')[0])
 
     def test_about_pages_reference_the_company_and_display_verified_details(self):
         pages = {k for k, nodes in self.nodes.items() if any(n['@type'] == 'AboutPage' for n in nodes)}

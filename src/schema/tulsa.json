@@ -4,47 +4,49 @@
     {
       "@type": "Service",
       "@id": "https://www.kaicovoice.com/tulsa#service",
-      "serviceType": "Answering service",
-      "name": "Answering service in Tulsa for the trades",
-      "description": "A Tulsa answering service for HVAC, plumbing, electrical, roofing, restoration and heavy-duty truck repair shops. Calls picked up 24/7 and booked to the business's calendar. Callers are told they are talking to an AI.",
-      "provider": {"@id": "https://www.kaicovoice.com/#organization"},
+      "serviceType": "Google listing management and websites",
+      "name": "Tulsa websites and Google listings for the trades",
+      "description": "Google listing management and websites in Tulsa, Oklahoma, for local trade businesses, run by Kaico Voice.",
+      "provider": {
+        "@id": "https://www.kaicovoice.com/#organization"
+      },
       "areaServed": [
-        { "@type": "City", "name": "Tulsa" },
-        { "@type": "State", "name": "Oklahoma" }
-      ],
-      "url": "https://www.kaicovoice.com/tulsa",
-      "offers": [
         {
-          "@type": "Offer",
-          "name": "24/7 AI Receptionist",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": "299",
-            "priceCurrency": "USD",
-            "billingDuration": "P1M"
-          }
+          "@type": "City",
+          "name": "Tulsa"
         },
         {
-          "@type": "Offer",
-          "name": "Front Door",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": "900",
-            "priceCurrency": "USD",
-            "billingDuration": "P1M"
-          }
+          "@type": "State",
+          "name": "Oklahoma"
         }
-      ]
+      ],
+      "url": "https://www.kaicovoice.com/tulsa"
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Is there a Tulsa office I can visit?",
+          "name": "Is Kaico Voice a Tulsa company?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Kaico is founder-operated by Trey in Tulsa, Oklahoma, and the service is delivered remotely, so there is no storefront to drop by. The best way to see it is to hear it: call (918) 359-2644 and the agent answers. Or use the Start my project form and we review your request."
+            "text": "Yes. Kaico Voice is a service of Kaico LLC, run by its founder from Tulsa, Oklahoma. The work is delivered remotely, with on-site photo and video visits for some website projects in Tulsa County."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does it cost for a Tulsa business?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google Listing is $299 a month plus a $299 one-time setup. Front Door is $499 a month plus $1,500 for the site. Front Door + Growth is $1,750 a month plus ad spend and $1,500 for the site."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you promise a top spot on Google in Tulsa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Kaico does not promise a ranking, a review count or a number of leads. We commit to the work and the dates: a listing cleaned up within 7 business days of getting access, and a site draft within 21 days of getting your photos and details."
           }
         },
         {
@@ -52,39 +54,7 @@
           "name": "Do you work outside Tulsa?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. This Tulsa answering service is built and run remotely, so a trade business anywhere in Oklahoma gets the same setup, the same agent and the same calendar booking. Tulsa is home and where our first clients are."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Which trades do you answer for?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "HVAC, plumbing, electrical, roofing, water damage restoration and heavy-duty truck repair shops. Each one has its own page above with the calls it handles."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does setup work?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Three steps. We learn your business, meaning services, prices, hours and the questions customers ask, and write the script in your shop's words. We connect your Google Calendar so the agent checks real availability. Then we set up call forwarding so your existing number rings the agent, and you can still pick up when you want."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What does it cost?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "On its own, the 24/7 AI Receptionist is $299 to set up, then $299 a month. Inside Front Door, which adds site care, your Google Business Profile, a self-serve scheduler and the job system, it is from $900 a month, with a founding offer of $450 a month for 6 months for the first 3 paying clients. Everything is month to month with 30 days written notice. Full details are on the pricing page."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is it a real person?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Kaico Voice identifies itself as AI. It can book available appointments in Google Calendar and try your on-call number. A transfer depends on someone answering. Call (918) 359-2644 for the English demo."
+            "text": "Yes. Listings and websites are run remotely for businesses across Oklahoma and beyond."
           }
         }
       ]

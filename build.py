@@ -19,16 +19,16 @@ BANNED = [r"trey@kaicovoice\.com",  # mailbox lapsed 2026-08-08; the operator in
 STATIC = {"/robots.txt", "/sitemap.xml", "/llms.txt"}
 LLMS_SECTIONS = (
     ("English: overview", (
-        ("/", "Website, Google listing, phone and job-system services for trade businesses."),
+        ("/", "Google listing and website services for trade businesses, in three sizes from $299 per month."),
         ("/about", "Trey Jordan started the business in 2022 and runs Kaico Voice, Kaico LLC’s service for the trades, from Tulsa, Oklahoma. Find contact details and examples of the work."),
         ("/pricing", "One package in three sizes: Google Listing $299 per month plus $299 setup, Front Door $499 per month plus $1,500 for the site, Front Door + Growth $1,750 per month plus ad spend. Cancellation requires 30 days’ written notice."),
         ("/proof", "Examples of completed client work and how Kaico checks reported numbers."),
         ("/start", "Request a review of your website, listing, phone or job workflow."),
-        ("/tulsa", "Answering service in Tulsa, Oklahoma for trade businesses: founder-operated, delivered remotely, with setup steps and pricing."),
+        ("/tulsa", "Google listing management and websites in Tulsa, Oklahoma for trade businesses: founder-operated, delivered remotely, with pricing."),
     )),
     ("English: services", (
         ("/services/front-door", "Front Door: Google listing management plus a site of up to 8 pages built for Google and AI search, with online booking and a job system. $499 per month plus $1,500 for the site."),
-        ("/services/phone", "Kaico Voice AI receptionist: $299 one-time setup and $299 per month. Books available Google Calendar appointments and attempts transfers to your team. Confirm usage and capacity in writing. Call (918) 359-2644 for the English demo."),
+        ("/services/phone", "Reference page: Kaico Voice no longer sells phone answering to new clients. What an answering service does and what to test before buying one."),
         ("/services/websites", "Website builds with contact and quote-request paths."),
         ("/services/job-system", "Jobs, quotes, invoices and customer email workflow."),
         ("/services/google-business-profile", "Google Business Profile setup and ongoing care."),
@@ -51,16 +51,16 @@ LLMS_SECTIONS = (
         ("/tools/after-hours-coverage-checker", "Free checker: enter the hours your shop answers and see the unanswered hours, nights and weekend days each week."),
     )),
     ("Español: información general", (
-        ("/es", "Servicios de sitios web, perfil de Google, teléfono y sistema de trabajos para oficios."),
+        ("/es", "Servicios de perfil de Google y sitios web para oficios, en tres tamaños desde $299 al mes."),
         ("/es/about", "Trey Jordan inició el negocio en 2022 y dirige Kaico Voice, el servicio de Kaico LLC para empresas de oficios, desde Tulsa, Oklahoma. Contacto y ejemplos de proyectos."),
         ("/es/pricing", "Un paquete en tres tamaños: Google Listing $299 al mes más $299 de configuración, Front Door $499 al mes más $1,500 por el sitio, Front Door + Growth $1,750 al mes más la inversión en anuncios. Para cancelar, avisa por escrito con 30 días de anticipación."),
         ("/es/proof", "Ejemplos de trabajo realizado y cómo Kaico verifica las cifras publicadas."),
         ("/es/start", "Solicita una revisión de tu sitio, perfil, teléfono o proceso de trabajos."),
-        ("/es/tulsa", "Atención telefónica en Tulsa, Oklahoma para negocios de oficios: dirigida por su fundador, entregada a distancia, con pasos de configuración y precios."),
+        ("/es/tulsa", "Gestión de perfiles de Google y sitios web en Tulsa, Oklahoma para negocios de oficios: dirigida por su fundador, entregada a distancia, con precios."),
     )),
     ("Español: servicios", (
         ("/es/services/front-door", "Front Door: gestión del perfil de Google más un sitio de hasta 8 páginas hecho para Google y la búsqueda con IA, con reservas en línea y sistema de trabajos. $499 al mes más $1,500 por el sitio."),
-        ("/es/services/phone", "Recepcionista con IA de Kaico Voice: $299 de configuración inicial y $299 al mes. Reserva citas disponibles en Google Calendar e intenta pasar urgencias a tu equipo. Confirma el uso y la capacidad por escrito. Llama al (918) 359-2644 para la demo en inglés."),
+        ("/es/services/phone", "Página de referencia: Kaico Voice ya no vende atención telefónica a clientes nuevos. Qué hace un servicio de atención y qué probar antes de contratar uno."),
         ("/es/services/websites", "Creación de sitios web con opciones de contacto y solicitud de cotización."),
         ("/es/services/job-system", "Gestión de trabajos, cotizaciones, facturas y correos a clientes."),
         ("/es/services/google-business-profile", "Configuración y mantenimiento del Perfil de Negocio de Google."),

@@ -1,339 +1,53 @@
 <!-- meta
-title: Roofing Answering Service, AI Receptionist | Kaico Voice
-description: Roofing answering service that picks up when the hail does: storm calls answered 24/7, booked to your calendar, and shared with your team. Hear it live.
+title: Roofing Website and Google Listing | Kaico Voice
+description: Kaico Voice for roofers: Google Listing $299 a month, or Front Door at $499 a month plus $1,500 for a site with prices and booking.
 canonical: /industries/roofing
-schema: schema/industries-roofing.json
+faq_from_body: true
 -->
-<style>
-:root {
-    --bg: #0a0b0d;
-    --ink: #eef1f4;
-    --ink-soft: #9aa4af;
-    --line: #23282f;
-    --accent: #c8ff3d;
-    --accent-ink: #c8ff3d;
-    --paper: #161a20;
-    --surface: #111418;
-    --surface-2: #161a20;
-    --ink-on-signal: #0a0b0d;
-  }
-body {
-    margin: 0;
-    font-family: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
-    color: var(--ink);
-    background: var(--bg);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-.container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-/* nav */
-  nav {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(10, 11, 13, 0.72);
-    backdrop-filter: saturate(140%) blur(10px);
-    border-bottom: 1px solid var(--line);
-  }
-nav .row {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 16px 24px; max-width: 1120px; margin: 0 auto;
-  }
-.brand { font-weight: 800; font-size: 18px; letter-spacing: -0.01em; text-decoration: none; color: inherit; }
-.brand-mark { color: var(--accent); }
-.nav-actions { display: flex; align-items: center; gap: 12px; }
-.nav-call { font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; }
-.nav-call:hover { color: var(--accent-ink); }
-.btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 14px 22px; border-radius: 999px;
-    font-weight: 600; font-size: 15px; text-decoration: none;
-    cursor: pointer; border: 0;
-    transition: transform 0.08s ease, box-shadow 0.18s ease, background 0.18s;
-  }
-.btn-ghost:hover { border-color: var(--ink); }
-.btn-signal { background: var(--accent); color: var(--ink-on-signal); font-weight: 700; }
-h1, h2, h3 { font-family: 'Bricolage Grotesque', sans-serif; }
-h1 {
-    font-size: clamp(36px, 5.6vw, 60px);
-    line-height: 1.02; letter-spacing: -0.025em;
-    margin: 0 0 18px; font-weight: 800; text-wrap: balance;
-  }
-h1 em { font-style: normal; color: var(--accent); }
-h2 { font-size: clamp(28px, 4.4vw, 44px); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 14px; text-wrap: balance; }
-h2 em { font-style: normal; color: var(--accent); }
-section { padding: 80px 0; }
-.eyebrow {
-    display: inline-block;
-    color: var(--accent-ink); background: rgba(200,255,61,0.08);
-    border: 1px solid rgba(200,255,61,0.25);
-    padding: 6px 12px; border-radius: 999px;
-    font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
-    margin-bottom: 20px;
-  }
-.lead { color: var(--ink-soft); font-size: 18px; line-height: 1.6; max-width: 58ch; margin: 0 0 30px; }
-.lead strong { color: var(--ink); }
-p { color: var(--ink-soft); font-size: 15.5px; }
-.hero { padding: 72px 0 56px; }
-.hero-sub { margin: 16px 0 0; font-size: 14px; color: var(--ink-soft); }
-.hero-sub a:hover { text-decoration-color: var(--accent); }
-/* pain list */
-  .pain-list { display: grid; gap: 12px; max-width: 780px; margin: 28px 0 0; }
-.pain-item {
-    padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface);
-  }
-.pain-item h3 { margin-bottom: 6px; }
-.pain-item p { margin: 0; }
-/* how it works cards */
-  .grid-3 { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); margin-top: 34px; }
-.card p { margin: 0; font-size: 15px; }
-.card .num {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 34px; height: 34px; border-radius: 10px;
-    background: rgba(200,255,61,.12); color: var(--accent);
-    font-weight: 800; font-family: 'Bricolage Grotesque', sans-serif;
-    margin-bottom: 14px; font-size: 15px;
-  }
-/* call illustration */
-  .call-demo {
-    background: var(--paper); border: 1px solid var(--line); border-radius: 20px;
-    padding: 28px; max-width: 640px; margin: 30px 0 0;
-  }
-.call-label { font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--ink-soft); margin: 0 0 18px; }
-.bubble { padding: 12px 16px; border-radius: 14px; font-size: 14.5px; line-height: 1.5; margin: 0 0 10px; max-width: 92%; }
-.b-them { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
-.b-ai { background: rgba(200,255,61,.12); color: #eaffc0; border: 1px solid rgba(200,255,61,.22); margin-left: auto; }
-.bubble .who { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 4px; }
-.call-demo .bubble { opacity: 1; transform: none; }
-.call-fine { margin: 16px 0 0; font-size: 13px; color: var(--ink-soft); }
-/* proof */
-  .proof-card {
-    border: 1px solid rgba(200,255,61,0.25);
-    background: rgba(200,255,61,0.05);
-    border-radius: 16px; padding: 26px 28px; max-width: 780px; margin: 26px 0 0;
-  }
-.proof-card p { margin: 0 0 12px; color: var(--ink); font-size: 16px; }
-.proof-card p:last-child { margin-bottom: 0; }
-.proof-card .basis { color: var(--ink-soft); font-size: 14px; }
-a.inline { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
-a.inline:hover { text-decoration-color: var(--accent); }
-/* pricing */
-  .price-band {
-    background: var(--paper); border: 1px solid var(--line); border-radius: 22px;
-    padding: 40px; max-width: 780px; margin: 30px 0 0;
-  }
-.price-amt { font-family: 'Bricolage Grotesque', sans-serif; font-size: 46px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
-.price-amt em { font-style: normal; font-size: 15px; font-weight: 600; color: var(--ink-soft); margin-left: 8px; font-family: 'Hanken Grotesk', sans-serif; }
-.price-band p { margin: 16px 0 22px; }
-/* faq */
-  .faq { max-width: 780px; }
-details { border-bottom: 1px solid var(--line); padding: 20px 0; }
-summary { cursor: pointer; font-weight: 700; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; font-family: 'Bricolage Grotesque', sans-serif; color: var(--ink); }
-summary::after { content: "+"; font-size: 24px; color: var(--accent); line-height: 1; flex-shrink: 0; }
-details[open] summary::after { content: "\2212"; }
-details p { margin: 12px 0 0; color: var(--ink-soft); line-height: 1.6; }
-/* final cta */
-  .final-cta {
-    text-align: center;
-    border: 1px solid var(--line);
-    background: radial-gradient(120% 100% at 50% 0%, rgba(200,255,61,.10), transparent 55%), var(--surface);
-    border-radius: 24px; padding: 64px 32px;
-  }
-.final-cta h2 { max-width: 22ch; margin: 0 auto 14px; }
-.final-cta p { max-width: 54ch; margin: 0 auto 28px; font-size: 17px; }
-.final-fine { margin-top: 22px; font-size: 13px; color: var(--ink-soft); }
-.final-fine a { color: var(--ink-soft); }
-/* footer */
-  footer {
-    border-top: 1px solid var(--line);
-    padding: 32px 0 48px;
-    background: var(--paper);
-  }
-footer .row {
-    display: flex; justify-content: space-between; align-items: center;
-    flex-wrap: wrap; gap: 16px;
-    font-size: 14px; color: var(--ink-soft);
-  }
-footer a { color: var(--ink-soft); text-decoration: none; }
-footer .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px;}
-.skip-link { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--accent); color: var(--ink-on-signal); padding: 10px 18px; border-radius: 8px; font-weight: 700; text-decoration: none; }
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
-@media (max-width: 720px){.grid-3 { grid-template-columns: 1fr; } section { padding: 60px 0; } .price-band { padding: 30px 24px; }}
-@media (max-width: 640px){.pain-item { grid-template-columns: 1fr; }}
-</style>
 <main id="main">
-
-  <header class="hero">
-    <div class="container-narrow">
-      <span class="eyebrow">Industries | Roofing</span>
-      <h1>A roofing answering service that picks up <em>when the hail does.</em></h1>
-      <p class="lead">Kaico Voice’s AI receptionist for roofing companies takes storm damage reports, books available roof inspections in Google Calendar and tries your on-call number for urgent requests. The phone service costs $299 per month plus $299 setup.</p>
-      <div class="hero-cta">
-        <a class="btn btn-signal" href="tel:+19183592644">Call (918) 359-2644 and hear it live</a>
-        <a class="btn btn-ghost" href="https://cal.com/kaicovoice/demo" target="_blank" rel="noopener noreferrer">Book a demo</a>
-      </div>
-      <p class="hero-sub">That phone number is not a sales line. It is the AI receptionist itself, answering live.</p>
-    </div>
-  </header>
-  <section><div class="container-narrow">
-    <h2>What happens when storm calls overlap?</h2>
-    <p>Ask each provider to show what happens when two people call for the last open inspection slot and a third calls back about the same roof. Check for duplicate appointments, who handles a missed transfer and whether repeat calls count toward your bill.</p>
-    <p>A monthly total can hide a busy hour. Bring both your peak simultaneous call count and your monthly minutes. <a href="/guides/answering-service-cost#calculator">Compare regular and storm-month costs</a>, then confirm the call limit separately.</p>
-  </div></section>
-
-  <section>
-    <div class="container-narrow">
-      <h2>Storm demand does not trickle. <em>It floods.</em></h2>
-    <div class="unit-strip" aria-hidden="true"><div class="unit" data-scroll><b>1,300</b><span>searches a month for roofing answering service</span></div><div class="unit" data-scroll><b>2,900</b><span>searches a month for after hours answering service</span></div></div>
-      <p class="lead">Roofing is the only trade where a single night of weather can produce a month of phone calls, and most of them come in a window measured in days.</p>
-      <div class="pain-list">
-        <div class="pain-item">
-          <h3>Everyone's phone rings at once, and briefly</h3>
-          <p>After hail moves through, homeowners work down a list. They call, and if nobody picks up, they call the next roofer on that list. The company that answers first usually gets the inspection, and the inspection is where the job is won. Two weeks later the wave is over and the phones go quiet again. "Roofing answering service" is searched about 1,300 times a month in the United States (Semrush, October 2026).</p>
-        </div>
-        <div class="pain-item">
-          <h3>Your best people are on roofs, not at desks</h3>
-          <p>The exact moment the calls surge is the exact moment your crews and estimators are up on decking with nail guns running. Nobody should be reaching for a phone on a ridge line, and nobody can hear one over a compressor. So the calls ring out, and ringing out is the same as saying no.</p>
-        </div>
-        <div class="pain-item">
-          <h3>Leak calls do not wait for a callback</h3>
-          <p>A homeowner watching water come through a ceiling isn't leaving a voicemail and hoping. They are calling roofers until a voice says "we can help." If that voice is not yours, the job, the referral, and the insurance work that follows all go to whoever answered.</p>
-        </div>
-        <div class="pain-item">
-          <h3>You cannot staff for a spike</h3>
-          <p>Hiring a full-time receptionist to cover a two-week storm surge means paying a salary through every quiet month in between. Most roofing companies split the difference: the office manager drowns during the surge, and calls still get missed. The math has never worked, which is why it keeps not getting solved.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <h2>What it actually does on a <em>roofing</em> phone line</h2>
-      <p class="lead">Kaico Voice provides 24/7 phone coverage, including nights and weekends. Here is what that means when the caller is a homeowner with shingles in the yard.</p>
-      <div class="grid-3">
-        <div class="card">
-          <span class="num">1</span>
-          <h3>Books inspections onto your calendar</h3>
-          <p>It offers real slots and puts the appointment directly on your Google Calendar. The caller hangs up with a date, not a promise that someone will call back.</p>
-        </div>
-        <div class="card">
-          <span class="num">2</span>
-          <h3>Captures the details your estimator needs</h3>
-          <p>Address, what the caller saw, whether water is coming in, and where the damage is showing. Your estimator pulls up to the house already knowing what they are walking into.</p>
-        </div>
-        <div class="card">
-          <span class="num">3</span>
-          <h3>Flags calls that need a human</h3>
-          <p>If a call needs a human and none is free, the receptionist records the details for your team to return. Caller texts require separate consent and an approved messaging setup for your business.</p>
-        </div>
-        <div class="card">
-          <span class="num">4</span>
-          <h3>Screens the post-storm robocall wave</h3>
-          <p>Storms bring out lead resellers, robocallers, and spam right when your line matters most. It filters that noise out so junk calls never touch your team.</p>
-        </div>
-        <div class="card">
-          <span class="num">5</span>
-          <h3>Calls your on-call team for active leaks</h3>
-          <p>You set the rules for urgent calls. When a leak meets those rules, the receptionist tries your chosen number and follows your instructions if nobody answers.</p>
-        </div>
-        <div class="card">
-          <span class="num">6</span>
-          <h3>Transcribes every call</h3>
-          <p>Every conversation produces a transcript, and a text or email summary reaches you after each call. At the end of a storm day you can read every call that came in while you were on a roof, and nothing gets lost in a voicemail box.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container-narrow">
-      <h2>What it sounds like <em>after the storm</em></h2>
-      <p class="lead">A typical post-hail call, condensed. Judge the real thing by calling the number above.</p>
-      <div class="call-demo">
-        <p class="call-label">Illustration: a typical post-hail call. Fictional caller, not a recording.</p>
-        <div class="bubble b-them"><span class="who">Caller</span>"Hi, yeah, that hail last night came right over us in Broken Arrow. There's shingle pieces all over my yard and I think I've got a soft spot over the garage."</div>
-        <div class="bubble b-ai"><span class="who">Kaico receptionist</span>"Sorry to hear that, and you called the right place. Can I get your name and address so we can schedule an inspection? And is any water coming inside right now?"</div>
-        <div class="bubble b-them"><span class="who">Caller</span>"It's Dale. No water inside yet." (He gives the address.)</div>
-        <div class="bubble b-ai"><span class="who">Kaico receptionist</span>"Got it, Dale. We can have an estimator out Thursday morning at nine or Friday at one. Which works better? I'll get you on the schedule right now."</div>
-        <p class="call-fine">The booking lands on your Google Calendar, a text or email summary reaches you, and the estimator arrives Thursday knowing it is a hail call in Broken Arrow with suspected damage over the garage.</p>
-      </div>
-      <div class="call-demo">
-        <p class="call-label">Illustration: the night after the storm. Fictional caller, not a recording.</p>
-        <p>It is 10:40 on Saturday night, the second night after the hail. Renee calls your number: water is coming through the bedroom ceiling and she has a pot under it. The receptionist answers with your company name, tells her it is an AI, and asks what is going on.</p>
-        <p>It asks the questions you set: is water still coming in, where is it showing, is anyone hurt. Yes, the back bedroom, no. It takes her name, address and callback number. Because your rule for water entering the house is a transfer, it rings your cell with those details already captured, and a text or email summary follows. If she had said the water stopped an hour ago, it would have booked the first open inspection slot on your Google Calendar instead.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container-narrow">
-      <h2>An AI receptionist for roofers, <em>not a storm-season temp</em></h2>
-      <p>Hiring for the surge means paying through the quiet months. Kaico Voice is an AI receptionist for roofing companies: it is written around your services, your service area and your transfer rules, it books the inspection onto your Google Calendar while the homeowner is still on the line, it takes insurance questions as detailed messages instead of guessing, it transfers active leaks to your cell, and it sends you a text or email summary of every call. It tells every caller it is an AI. The $299 a month plan includes the transfer to your cell, and Front Door includes the same receptionist.</p>
-    </div>
-  </section>
-
-  <section>
-  <div class="container">
-    <h2>Proof, stated <em>honestly</em></h2>
-    <p class="lead">Every number we ever quote is reconciled against the owner's calendar first, which is why you will not see one here yet. <a href="/proof">How we verify, and the work so far.</a></p>
+<header class="hero"><div class="container">
+  <span class="pill"><i></i> For roofing companies · Built in Tulsa</span>
+  <h1>Websites and Google listings <span class="em">for roofers.</span></h1>
+  <p class="lead">Customers find you on Google, see a price and book. Kaico Voice runs the Google listing and the website for roofing companies, built for Google and AI search. You stay on the job.</p>
+  <p><strong>Kaico Voice pricing for roofers</strong><br>Google Listing is $299 a month plus a $299 one-time setup. Front Door is $499 a month plus $1,500 for the site. Month to month. Cancel with 30 days’ written notice.</p>
+  <div class="hero-cta"><a href="/pricing" class="btn btn-signal btn-lg">See pricing</a><a href="/#start" class="btn btn-ghost btn-lg btn-start">Start my project</a></div>
+</div></header>
+<section><div class="container">
+  <h2>What a customer checks <span class="em">before they call.</span></h2>
+  <div class="grid-3">
+    <div class="card"><h3>The listing.</h3><p>The right number, hours and service area on Google, Bing, Apple Maps and Yelp, with posts, photos and review replies every month. <a href="/services/google-business-profile">Google Listing</a>.</p></div>
+    <div class="card"><h3>The price.</h3><p>A price page for the five jobs customers ask about most. For roofing companies that is often a roof inspection, leak repair, shingle replacement, gutter repair and a full replacement estimate. You approve every number.</p></div>
+    <div class="card"><h3>The booking.</h3><p>A quote form and online booking tied to your real availability. Every request lands in one job board, with an alert on your phone. <a href="/services/job-system">Job system</a>.</p></div>
   </div>
-</section>
-
-  <section>
-  <div class="container">
-    <h2 style="text-align:center;">Where the phone <span class="em">fits</span>.</h2>
-    <p class="lead" style="text-align:center;margin:0 auto 24px;">The phone is $299 a month on its own as the <a href="/services/phone">24/7 AI Receptionist</a>, plus a one-time $299 setup, or inside <a href="/services/front-door">Front Door</a> from $900 a month with <a href="/services/websites">site care</a>, <a href="/services/google-business-profile">Google listing</a>, scheduler and <a href="/services/job-system">job system</a> (<a href="/pricing">pricing</a>). Every project is scoped with a free front-door audit before we quote.</p>
-    <p style="text-align:center;"><a href="/#start" class="btn btn-signal btn-start">Start my project</a></p>
+</div></section>
+<section><div class="container-narrow">
+  <h2>What Front Door builds <span class="em">for roofers.</span></h2>
+  <div class="inc-list" style="margin-top:28px;">
+    <div class="inc"><span class="ck" aria-hidden="true">✓</span> A site of up to 8 pages built for Google and AI search, with a page for each main service</div>
+    <div class="inc"><span class="ck" aria-hidden="true">✓</span> The price page, a quote form and online booking</div>
+    <div class="inc"><span class="ck" aria-hidden="true">✓</span> A seasonal page: a storm damage page that is live before hail season</div>
+    <div class="inc"><span class="ck" aria-hidden="true">✓</span> Structured data and an AI summary file, so search engines and AI assistants read your services and area correctly</div>
+    <div class="inc"><span class="ck" aria-hidden="true">✓</span> A monthly check of Google, Maps and AI search, with a one-page report</div>
   </div>
-</section>
-
-  <section>
-    <div class="container-narrow faq">
-      <h2>Roofer <em>questions</em></h2>
-      <details>
-        <summary>Is this an AI receptionist for roofers?</summary>
-        <p>Yes. Kaico Voice is an AI receptionist built for roofing companies. It answers 24/7 with your company name, captures the address and the damage the caller describes, books the inspection onto your Google Calendar, tries your on-call number for active leaks and sends you a text or email summary after each call. It tells callers it is an AI, and you can hear it yourself at (918) 359-2644.</p>
-      </details>
-      <details>
-        <summary>Can it keep up with call volume after a hail storm?</summary>
-        <p>It depends on peak demand. Tell us how many calls came in during your busiest hour after the last storm. Before launch, confirm simultaneous calls and any usage fees in writing, then test what happens when every line is busy.</p>
-      </details>
-      <details>
-        <summary>What happens when a caller has an active leak?</summary>
-        <p>You decide which leaks need an urgent transfer. The AI receptionist tries the on-call number you supply. Your team handles the response. Test the fallback for unanswered transfers before going live.</p>
-      </details>
-      <details>
-        <summary>Can it answer insurance and adjuster questions?</summary>
-        <p>No, and it does not pretend to. Questions about claims, deductibles, supplements, or adjuster meetings are taken down as detailed messages for a human on your team to return. The caller hears that a person will call them back, and you get the details in the transcript instead of a vague voicemail.</p>
-      </details>
-      <details>
-        <summary>Will homeowners know they are talking to an AI?</summary>
-        <p>The honest test is to hear it yourself. Call <a class="inline" href="tel:+19183592644">(918) 359-2644</a>. That line is the receptionist itself, live, answering the way it would answer your customers. Most callers just want the roof dealt with, and a fast, competent answer beats a voicemail box every time.</p>
-      </details>
-      <details>
-        <summary>How fast can we be live before the next storm?</summary>
-        <p>Your receptionist is answering calls within 7 business days once we have your hours, services and call-forwarding details. You also tell us your service area, what you inspect for free, and which calls should transfer to a person. If storm season is already here, 7 business days is still faster than hiring, training, and scheduling a receptionist.</p>
-      </details>
-      <details>
-        <summary>Is there a contract?</summary>
-        <p>Month to month, with 30 days written notice to cancel. The phone is $299 a month on its own, plus a one-time $299 setup, or inside Front Door, Kaico's monthly service, from $900 a month. Build deposits are non-refundable once work begins; unused prepaid months are refunded.</p>
-      </details>
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <div class="final-cta">
-        <h2>The next storm is already <em>on the radar</em></h2>
-        <p>Somewhere out west there is a cell that ends with your phone ringing off the hook. Decide now who answers it.</p>
-        <div class="hero-cta">
-          <a class="btn btn-signal" href="tel:+19183592644">Call (918) 359-2644, hear it live</a>
-          <a class="btn btn-ghost" href="https://cal.com/kaicovoice/demo" target="_blank" rel="noopener noreferrer">Book a demo</a>
-          <a href="/#start" class="btn btn-signal btn-lg btn-start">Start my project</a>
-        </div>
-        <p class="final-fine">Questions first? Email <a href="mailto:trey.kaico@gmail.com">trey.kaico@gmail.com</a>. Also serving <a href="/industries/hvac">HVAC companies</a>.</p>
-      </div>
-    </div>
-  </section>
-
+  <p style="margin-top:24px;">Work that needs an inspection or a custom estimate is shown as a quote request, never as a fixed price. Want ads on top? <a href="/services/front-door">Front Door + Growth</a> adds managed <a href="/services/google-ads">Google Ads</a> for $1,750 a month plus ad spend.</p>
+</div></section>
+<section><div class="container-narrow">
+  <span class="pill"><i></i> Verified delivery</span>
+  <h2>Inspect the work. <span class="em">Then decide.</span></h2>
+  <p>Kaico built and runs the Blue Sands Trucking website, with a delivered-price calculator and a self-serve scheduler. Inspect it at <a href="https://bluesandstrucking.com" target="_blank" rel="noopener noreferrer">bluesandstrucking.com</a> and read <a href="/proof">what the proof covers</a>. The owner is a family member of Kaico's founder.</p>
+  <p>That is a hauling company. We are not presenting it as results for roofing companies, and we do not promise a ranking, a review count or a number of leads.</p>
+</div></section>
+<section><div class="container-narrow"><h2>Questions from <span class="em">roofers.</span></h2>
+<details><summary>What does Kaico Voice cost for roofers?</summary><p>Google Listing is $299 a month plus a $299 one-time setup. Front Door is $499 a month plus $1,500 for the site, with no listing setup fee. Front Door + Growth is $1,750 a month plus ad spend and $1,500 for the site. Service runs month to month. Cancellation requires 30 days’ written notice.</p></details>
+<details><summary>What goes on the price page?</summary><p>The five jobs your customers ask about most, with the prices or starting prices you approve. For roofing companies that is often a roof inspection, leak repair, shingle replacement, gutter repair and a full replacement estimate. Work that needs an inspection is shown as a quote request.</p></details>
+<details><summary>How long does it take?</summary><p>A Google listing is cleaned up within 7 business days of getting access to a verified listing. A Front Door site draft is ready within 21 days of getting your photos and details.</p></details>
+<details><summary>Do you promise rankings or leads?</summary><p>No. Kaico does not promise a ranking, a review count, a number of leads or a mention in AI search. We commit to the work and the dates.</p></details>
+<details><summary>I already have a website. Do I need a new one?</summary><p>Maybe not. The free front-door audit says whether your site does its job. If it does, Google Listing alone may be the right size. If it does not, Front Door replaces it and you own the new one.</p></details>
+<details><summary>Who owns the site and the listing?</summary><p>You do, at all times: your domain, your Google Business Profile, your content and your customer data, including after you cancel.</p></details>
+</div></section>
+<section class="final-cta"><div class="container">
+  <h2>Get found. <span class="em">Get booked.</span></h2>
+  <p class="lead">Tell us your trade, your service area and what is going wrong. Every project starts with a free front-door audit before a quote.</p>
+  <div class="hero-cta"><a href="/pricing" class="btn btn-signal btn-lg">See pricing</a><a href="/#start" class="btn btn-ghost btn-lg btn-start">Start my project</a></div>
+</div></section>
 </main>
