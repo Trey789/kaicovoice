@@ -7,7 +7,7 @@
       "name": "What is the front-door audit?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The scoping step before every quote. We pull your website, Google listing and phone from public data and write one page: what leaks, what works, what we would fix first. It is free, it needs no call, and you keep it whether or not you buy anything."
+        "text": "The scoping step before every quote. We pull your website and Google listing from public data and write one page: what leaks, what works, what we would fix first. It is free, it needs no call, and you keep it whether or not you buy anything."
       }
     },
     {
@@ -15,7 +15,7 @@
       "name": "I already have a website. Do I need this?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Maybe not. The free audit says whether your site does its job. If it does, we say so and you owe nothing. If it does not, we build a new one, Standard at $1,500 or Premium at $3,500, and you own it. The phone can start on its own either way, at $299 a month."
+        "text": "Maybe not. The free audit says whether your site does its job. If it does, we say so and you owe nothing. If it does not, we build a new one from $1,500, and you own it. The Google listing can start on its own either way, at $299 a month."
       }
     },
     {
@@ -31,7 +31,7 @@
       "name": "How long until it is live?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We set the date at kickoff, once we have your content and your logins. We do not promise a timeline on a web page for work we have not scoped yet."
+        "text": "A Google listing is cleaned up within 7 business days of getting access. A Front Door site draft is ready within 21 days of getting your photos and details. Larger builds get a date at kickoff."
       }
     },
     {
@@ -39,15 +39,7 @@
       "name": "What happens if I cancel or stop paying?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Monthly service is month to month with 30 days written notice. If a payment fails and stays unpaid for 14 days, managed services pause: ads pause, the phone reverts to your own number, listing management stops. Your website stays up for at least 60 days. Pay the open balance and everything resumes."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is the phone an AI?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. It is an AI receptionist that answers, books to your calendar and sends your business a summary. Callers are told they are speaking with an AI. A client business can add optional booking texts only with its own approved messaging program and each caller's consent. Call (918) 359-2644 and hear it."
+        "text": "Monthly service is month to month with 30 days written notice. If a payment fails and stays unpaid for 14 days, managed services pause: ads pause and listing management stops. Your website stays up for at least 60 days. Pay the open balance and everything resumes."
       }
     },
     {
@@ -55,15 +47,15 @@
       "name": "Do you work outside Tulsa?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. We run websites, Google listings, phone answering and job systems remotely from Tulsa, Oklahoma. For some website projects in Tulsa County, Trey also visits your business to take photos and record video."
+        "text": "Yes. We run websites, Google listings and job systems remotely from Tulsa, Oklahoma. For some website projects in Tulsa County, Trey also visits your business to take photos and record video."
       }
     },
     {
       "@type": "Question",
-      "name": "Why $900 a month when an answering app is $149?",
+      "name": "Why $499 a month when a website builder is $30?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Because the phone is one part of it. Front Door is done for you: site care, Google listing management, 24/7 answering, a self-serve scheduler, the job system and a monthly report reconciled against your calendar. The $149 app is a tool you run. This is a front door someone runs for you."
+        "text": "Because the builder is a tool you run. Front Door is done for you: the Google listing kept right and active, a site built for Google and AI search, online booking, the job system and a monthly check with a one-page report. Kaico does not promise a ranking or a number of leads."
       }
     },
     {

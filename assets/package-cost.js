@@ -8,7 +8,7 @@ export function cents(text) {
 
 export function compare(build, monthly, once) {
   if (!['0', '1500', '3500'].includes(build)) throw new RangeError('Unknown website option');
-  const kaico = 900 * 12 * 100 + cents(build);
+  const kaico = 499 * 12 * 100 + cents(build);
   const recurring = cents(monthly);
   const upfront = cents(once);
   if (recurring === null || upfront === null) return { kaico };

@@ -19,16 +19,16 @@ BANNED = [r"trey@kaicovoice\.com",  # mailbox lapsed 2026-08-08; the operator in
 STATIC = {"/robots.txt", "/sitemap.xml", "/llms.txt"}
 LLMS_SECTIONS = (
     ("English: overview", (
-        ("/", "Website, Google listing, phone and job-system services for trade businesses."),
+        ("/", "Google listing and website services for trade businesses, in three sizes from $299 per month."),
         ("/about", "Trey Jordan started the business in 2022 and runs Kaico Voice, Kaico LLC’s service for the trades, from Tulsa, Oklahoma. Find contact details and examples of the work."),
-        ("/pricing", "Standalone Kaico Voice AI receptionist: $299 one-time setup and $299 per month. Confirm call limits and any usage fees in writing. Cancellation requires 30 days’ written notice."),
+        ("/pricing", "One package in three sizes: Google Listing $299 per month plus $299 setup, Front Door $499 per month plus $1,500 for the site, Front Door + Growth $1,750 per month plus ad spend. Cancellation requires 30 days’ written notice."),
         ("/proof", "Examples of completed client work and how Kaico checks reported numbers."),
         ("/start", "Request a review of your website, listing, phone or job workflow."),
-        ("/tulsa", "Answering service in Tulsa, Oklahoma for trade businesses: founder-operated, delivered remotely, with setup steps and pricing."),
+        ("/tulsa", "Google listing management and websites in Tulsa, Oklahoma for trade businesses: founder-operated, delivered remotely, with pricing."),
     )),
     ("English: services", (
-        ("/services/front-door", "Contractor marketing packages with website care, Google Business Profile management and phone answering. Compare first-year costs with or without a new website using the quote calculator."),
-        ("/services/phone", "Kaico Voice AI receptionist: $299 one-time setup and $299 per month. Books available Google Calendar appointments and attempts transfers to your team. Confirm usage and capacity in writing. Call (918) 359-2644 for the English demo."),
+        ("/services/front-door", "Front Door: Google listing management plus a site of up to 8 pages built for Google and AI search, with online booking and a job system. $499 per month plus $1,500 for the site."),
+        ("/services/phone", "Reference page: Kaico Voice no longer sells phone answering to new clients. What an answering service does and what to test before buying one."),
         ("/services/websites", "Website builds with contact and quote-request paths."),
         ("/services/job-system", "Jobs, quotes, invoices and customer email workflow."),
         ("/services/google-business-profile", "Google Business Profile setup and ongoing care."),
@@ -38,7 +38,7 @@ LLMS_SECTIONS = (
     ("English: guides", (
         ("/guides", "Hub for the three guides on answering service and AI receptionist cost, with links to the coverage checker and pricing."),
         ("/guides/answering-service-cost", "Compare per-minute and per-call live answering rates with Kaico Voice’s AI base fees. Free monthly and first-year cost calculator."),
-        ("/guides/ai-receptionist-cost", "What the $299 one-time setup and $299 monthly AI receptionist plan cover."),
+        ("/guides/ai-receptionist-cost", "What drives the price of an AI receptionist and what to confirm in writing before buying one."),
         ("/guides/ai-receptionist-vs-answering-service", "Compare live answering with an AI receptionist for HVAC and plumbing. Compare transfer fees per attempt or connection and download a five-call worksheet."),
     )),
     ("English: policies", (
@@ -51,16 +51,16 @@ LLMS_SECTIONS = (
         ("/tools/after-hours-coverage-checker", "Free checker: enter the hours your shop answers and see the unanswered hours, nights and weekend days each week."),
     )),
     ("Español: información general", (
-        ("/es", "Servicios de sitios web, perfil de Google, teléfono y sistema de trabajos para oficios."),
+        ("/es", "Servicios de perfil de Google y sitios web para oficios, en tres tamaños desde $299 al mes."),
         ("/es/about", "Trey Jordan inició el negocio en 2022 y dirige Kaico Voice, el servicio de Kaico LLC para empresas de oficios, desde Tulsa, Oklahoma. Contacto y ejemplos de proyectos."),
-        ("/es/pricing", "Recepcionista con IA de Kaico Voice por separado: $299 de configuración inicial y $299 al mes. Confirma por escrito los límites y posibles cargos por uso. Para cancelar, avisa por escrito con 30 días de anticipación."),
+        ("/es/pricing", "Un paquete en tres tamaños: Google Listing $299 al mes más $299 de configuración, Front Door $499 al mes más $1,500 por el sitio, Front Door + Growth $1,750 al mes más la inversión en anuncios. Para cancelar, avisa por escrito con 30 días de anticipación."),
         ("/es/proof", "Ejemplos de trabajo realizado y cómo Kaico verifica las cifras publicadas."),
         ("/es/start", "Solicita una revisión de tu sitio, perfil, teléfono o proceso de trabajos."),
-        ("/es/tulsa", "Atención telefónica en Tulsa, Oklahoma para negocios de oficios: dirigida por su fundador, entregada a distancia, con pasos de configuración y precios."),
+        ("/es/tulsa", "Gestión de perfiles de Google y sitios web en Tulsa, Oklahoma para negocios de oficios: dirigida por su fundador, entregada a distancia, con precios."),
     )),
     ("Español: servicios", (
-        ("/es/services/front-door", "Mantenimiento web, perfil de Google y atención telefónica. Calcula el costo del primer año con o sin sitio nuevo."),
-        ("/es/services/phone", "Recepcionista con IA de Kaico Voice: $299 de configuración inicial y $299 al mes. Reserva citas disponibles en Google Calendar e intenta pasar urgencias a tu equipo. Confirma el uso y la capacidad por escrito. Llama al (918) 359-2644 para la demo en inglés."),
+        ("/es/services/front-door", "Front Door: gestión del perfil de Google más un sitio de hasta 8 páginas hecho para Google y la búsqueda con IA, con reservas en línea y sistema de trabajos. $499 al mes más $1,500 por el sitio."),
+        ("/es/services/phone", "Página de referencia: Kaico Voice ya no vende atención telefónica a clientes nuevos. Qué hace un servicio de atención y qué probar antes de contratar uno."),
         ("/es/services/websites", "Creación de sitios web con opciones de contacto y solicitud de cotización."),
         ("/es/services/job-system", "Gestión de trabajos, cotizaciones, facturas y correos a clientes."),
         ("/es/services/google-business-profile", "Configuración y mantenimiento del Perfil de Negocio de Google."),
@@ -70,7 +70,7 @@ LLMS_SECTIONS = (
     ("Español: guías", (
         ("/es/guides", "Índice de las tres guías sobre el costo de un servicio de contestación y de una recepcionista con IA, con enlaces al verificador de cobertura y a los precios."),
         ("/es/guides/answering-service-cost", "Calculadora de costos mensuales y anuales de atención telefónica. Tarifas por minuto, por llamada y base de Kaico Voice."),
-        ("/es/guides/ai-receptionist-cost", "Qué incluyen los $299 de configuración inicial y los $299 mensuales de la recepcionista con IA."),
+        ("/es/guides/ai-receptionist-cost", "Qué determina el precio de una recepcionista con IA y qué confirmar por escrito antes de contratar una."),
         ("/es/guides/ai-receptionist-vs-answering-service", "Atención humana o recepcionista con IA para climatización y plomería. Compara cargos por intento o conexión y descarga cinco pruebas."),
     )),
     ("Español: políticas", (
@@ -301,7 +301,7 @@ def build(root=ROOT, write=True):
     sitemap.append("</urlset>")
     llms = ["# Kaico Voice",
             "> Kaico Voice is Kaico LLC’s service for trade businesses. Founder Trey Jordan runs it from Tulsa, Oklahoma. "
-            "Services include websites, Google Business Profile management, phone answering and job systems.", ""]
+            "Services include Google listing management, websites with prices and online booking, job systems and Google Ads.", ""]
     by_canonical = {p["canonical"]: p for p in indexable}
     for heading, entries in LLMS_SECTIONS:
         links = [f"- [{by_canonical[path]['meta']['title']}]({SITE}{path}): {summary}"

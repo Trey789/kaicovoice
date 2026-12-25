@@ -1,339 +1,53 @@
 <!-- meta
-title: Servicio de atención telefónica para techadores | Kaico Voice
-description: Atención telefónica para techadores: responde llamadas 24/7, agenda inspecciones y comparte detalles con tu equipo. Escúchala en vivo.
+title: Techado: sitio web y perfil de Google | Kaico Voice
+description: Kaico Voice para techadores: Google Listing $299 al mes, o Front Door por $499 al mes más $1,500 por un sitio con precios.
 canonical: /es/industries/roofing
-schema: schema/industries-roofing.json
+faq_from_body: true
 -->
-<style>
-:root {
-    --bg: #0a0b0d;
-    --ink: #eef1f4;
-    --ink-soft: #9aa4af;
-    --line: #23282f;
-    --accent: #c8ff3d;
-    --accent-ink: #c8ff3d;
-    --paper: #161a20;
-    --surface: #111418;
-    --surface-2: #161a20;
-    --ink-on-signal: #0a0b0d;
-  }
-body {
-    margin: 0;
-    font-family: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
-    color: var(--ink);
-    background: var(--bg);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-.container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-/* nav */
-  nav {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(10, 11, 13, 0.72);
-    backdrop-filter: saturate(140%) blur(10px);
-    border-bottom: 1px solid var(--line);
-  }
-nav .row {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 16px 24px; max-width: 1120px; margin: 0 auto;
-  }
-.brand { font-weight: 800; font-size: 18px; letter-spacing: -0.01em; text-decoration: none; color: inherit; }
-.brand-mark { color: var(--accent); }
-.nav-actions { display: flex; align-items: center; gap: 12px; }
-.nav-call { font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; }
-.nav-call:hover { color: var(--accent-ink); }
-.btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 14px 22px; border-radius: 999px;
-    font-weight: 600; font-size: 15px; text-decoration: none;
-    cursor: pointer; border: 0;
-    transition: transform 0.08s ease, box-shadow 0.18s ease, background 0.18s;
-  }
-.btn-ghost:hover { border-color: var(--ink); }
-.btn-signal { background: var(--accent); color: var(--ink-on-signal); font-weight: 700; }
-h1, h2, h3 { font-family: 'Bricolage Grotesque', sans-serif; }
-h1 {
-    font-size: clamp(36px, 5.6vw, 60px);
-    line-height: 1.02; letter-spacing: -0.025em;
-    margin: 0 0 18px; font-weight: 800; text-wrap: balance;
-  }
-h1 em { font-style: normal; color: var(--accent); }
-h2 { font-size: clamp(28px, 4.4vw, 44px); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 14px; text-wrap: balance; }
-h2 em { font-style: normal; color: var(--accent); }
-section { padding: 80px 0; }
-.eyebrow {
-    display: inline-block;
-    color: var(--accent-ink); background: rgba(200,255,61,0.08);
-    border: 1px solid rgba(200,255,61,0.25);
-    padding: 6px 12px; border-radius: 999px;
-    font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
-    margin-bottom: 20px;
-  }
-.lead { color: var(--ink-soft); font-size: 18px; line-height: 1.6; max-width: 58ch; margin: 0 0 30px; }
-.lead strong { color: var(--ink); }
-p { color: var(--ink-soft); font-size: 15.5px; }
-.hero { padding: 72px 0 56px; }
-.hero-sub { margin: 16px 0 0; font-size: 14px; color: var(--ink-soft); }
-.hero-sub a:hover { text-decoration-color: var(--accent); }
-/* pain list */
-  .pain-list { display: grid; gap: 12px; max-width: 780px; margin: 28px 0 0; }
-.pain-item {
-    padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface);
-  }
-.pain-item h3 { margin-bottom: 6px; }
-.pain-item p { margin: 0; }
-/* how it works cards */
-  .grid-3 { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); margin-top: 34px; }
-.card p { margin: 0; font-size: 15px; }
-.card .num {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 34px; height: 34px; border-radius: 10px;
-    background: rgba(200,255,61,.12); color: var(--accent);
-    font-weight: 800; font-family: 'Bricolage Grotesque', sans-serif;
-    margin-bottom: 14px; font-size: 15px;
-  }
-/* call illustration */
-  .call-demo {
-    background: var(--paper); border: 1px solid var(--line); border-radius: 20px;
-    padding: 28px; max-width: 640px; margin: 30px 0 0;
-  }
-.call-label { font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--ink-soft); margin: 0 0 18px; }
-.bubble { padding: 12px 16px; border-radius: 14px; font-size: 14.5px; line-height: 1.5; margin: 0 0 10px; max-width: 92%; }
-.b-them { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
-.b-ai { background: rgba(200,255,61,.12); color: #eaffc0; border: 1px solid rgba(200,255,61,.22); margin-left: auto; }
-.bubble .who { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 4px; }
-.call-demo .bubble { opacity: 1; transform: none; }
-.call-fine { margin: 16px 0 0; font-size: 13px; color: var(--ink-soft); }
-/* proof */
-  .proof-card {
-    border: 1px solid rgba(200,255,61,0.25);
-    background: rgba(200,255,61,0.05);
-    border-radius: 16px; padding: 26px 28px; max-width: 780px; margin: 26px 0 0;
-  }
-.proof-card p { margin: 0 0 12px; color: var(--ink); font-size: 16px; }
-.proof-card p:last-child { margin-bottom: 0; }
-.proof-card .basis { color: var(--ink-soft); font-size: 14px; }
-a.inline { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
-a.inline:hover { text-decoration-color: var(--accent); }
-/* pricing */
-  .price-band {
-    background: var(--paper); border: 1px solid var(--line); border-radius: 22px;
-    padding: 40px; max-width: 780px; margin: 30px 0 0;
-  }
-.price-amt { font-family: 'Bricolage Grotesque', sans-serif; font-size: 46px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
-.price-amt em { font-style: normal; font-size: 15px; font-weight: 600; color: var(--ink-soft); margin-left: 8px; font-family: 'Hanken Grotesk', sans-serif; }
-.price-band p { margin: 16px 0 22px; }
-/* faq */
-  .faq { max-width: 780px; }
-details { border-bottom: 1px solid var(--line); padding: 20px 0; }
-summary { cursor: pointer; font-weight: 700; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; font-family: 'Bricolage Grotesque', sans-serif; color: var(--ink); }
-summary::after { content: "+"; font-size: 24px; color: var(--accent); line-height: 1; flex-shrink: 0; }
-details[open] summary::after { content: "\2212"; }
-details p { margin: 12px 0 0; color: var(--ink-soft); line-height: 1.6; }
-/* final cta */
-  .final-cta {
-    text-align: center;
-    border: 1px solid var(--line);
-    background: radial-gradient(120% 100% at 50% 0%, rgba(200,255,61,.10), transparent 55%), var(--surface);
-    border-radius: 24px; padding: 64px 32px;
-  }
-.final-cta h2 { max-width: 22ch; margin: 0 auto 14px; }
-.final-cta p { max-width: 54ch; margin: 0 auto 28px; font-size: 17px; }
-.final-fine { margin-top: 22px; font-size: 13px; color: var(--ink-soft); }
-.final-fine a { color: var(--ink-soft); }
-/* footer */
-  footer {
-    border-top: 1px solid var(--line);
-    padding: 32px 0 48px;
-    background: var(--paper);
-  }
-footer .row {
-    display: flex; justify-content: space-between; align-items: center;
-    flex-wrap: wrap; gap: 16px;
-    font-size: 14px; color: var(--ink-soft);
-  }
-footer a { color: var(--ink-soft); text-decoration: none; }
-footer .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px;}
-.skip-link { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--accent); color: var(--ink-on-signal); padding: 10px 18px; border-radius: 8px; font-weight: 700; text-decoration: none; }
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
-@media (max-width: 720px){.grid-3 { grid-template-columns: 1fr; } section { padding: 60px 0; } .price-band { padding: 30px 24px; }}
-@media (max-width: 640px){.pain-item { grid-template-columns: 1fr; }}
-</style>
 <main id="main">
-
-  <header class="hero">
-    <div class="container-narrow">
-      <span class="eyebrow">Sectores | Techado</span>
-      <h1>Atención telefónica para techadores que responde <em>cuando llega el granizo.</em></h1>
-      <p class="lead">La recepcionista con IA de Kaico Voice para empresas de techado registra reportes de daños, agenda inspecciones disponibles en Google Calendar e intenta transferir urgencias al personal de guardia. El servicio cuesta $299 al mes más $299 de configuración.</p>
-      <div class="hero-cta">
-        <a class="btn btn-signal" href="tel:+19183592644">Llame al (918) 359-2644 y escúchelo en vivo</a>
-        <a class="btn btn-ghost" href="https://cal.com/kaicovoice/demo" target="_blank" rel="noopener noreferrer">Agende una demostración</a>
-      </div>
-      <p class="hero-sub">Ese número no es una línea de ventas. Contesta la propia recepcionista con IA, en vivo.</p>
-    </div>
-  </header>
-  <section><div class="container-narrow">
-    <h2>¿Qué pasa si llegan varias llamadas a la vez?</h2>
-    <p>Pida a cada proveedor una prueba con dos clientes que solicitan la última inspección disponible y un tercero que vuelve a llamar por el mismo techo. Revise las reservas duplicadas, quién recibe una transferencia sin respuesta y cómo se cobran las llamadas repetidas.</p>
-    <p>El total mensual puede ocultar un pico de demanda. Lleve la cantidad máxima de llamadas simultáneas y los minutos mensuales. <a href="/es/guides/answering-service-cost#calculator">Compare los costos de un mes normal y uno de tormentas</a> y confirme por separado el límite de llamadas.</p>
-  </div></section>
-
-  <section>
-    <div class="container-narrow">
-      <h2>La demanda tras una tormenta no llega poco a poco. <em>Llega de golpe.</em></h2>
-    <div class="unit-strip" aria-hidden="true"><div class="unit" data-scroll><b>1,300</b><span>búsquedas mensuales de roofing answering service</span></div><div class="unit" data-scroll><b>2,900</b><span>búsquedas mensuales de after hours answering service</span></div></div>
-      <p class="lead">El techado es el único oficio en que una sola noche de mal tiempo puede generar un mes de llamadas, y la mayoría llegan en cuestión de días.</p>
-      <div class="pain-list">
-        <div class="pain-item">
-          <h3>Todos los teléfonos suenan a la vez, por poco tiempo</h3>
-          <p>Después de una granizada, los propietarios van llamando a una lista. Si nadie contesta, llaman al siguiente techador. La empresa que responde primero suele conseguir la inspección, y allí se gana el trabajo. Dos semanas después pasa la ola y los teléfonos vuelven a estar tranquilos. «Roofing answering service» recibe unas 1,300 búsquedas al mes en Estados Unidos (Semrush, octubre de 2026).</p>
-        </div>
-        <div class="pain-item">
-          <h3>Sus mejores trabajadores están en los techos, no en escritorios</h3>
-          <p>Justo cuando aumentan las llamadas, sus cuadrillas y estimadores están sobre los techos trabajando con clavadoras. Nadie debería intentar contestar desde la cumbrera, y nadie puede oír el teléfono por encima de un compresor. Las llamadas quedan sin respuesta, y para el cliente eso equivale a un no.</p>
-        </div>
-        <div class="pain-item">
-          <h3>Las filtraciones no esperan a que devuelva una llamada</h3>
-          <p>Quien ve entrar agua por el techo no deja un mensaje de voz con la esperanza de que alguien responda. Llama a techadores hasta que alguien le dice «podemos ayudarle». Si esa voz no es la suya, el trabajo, el referido y el trámite con el seguro posterior irán a quien contestó.</p>
-        </div>
-        <div class="pain-item">
-          <h3>No puede contratar personal solo para un pico de llamadas</h3>
-          <p>Contratar a una recepcionista a tiempo completo para cubrir dos semanas de llamadas por tormentas implica pagar el sueldo durante todos los meses tranquilos. Muchas empresas dividen la carga: el gerente de oficina se satura durante la ola y aun así se pierden llamadas. Por eso el problema sigue sin resolverse.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <h2>Lo que hace en una línea telefónica <em>de techado</em> </h2>
-      <p class="lead">Kaico Voice ofrece atención telefónica las 24 horas, incluso de noche y los fines de semana. Esto es lo que significa cuando llama un propietario que encontró tejas en el jardín.</p>
-      <div class="grid-3">
-        <div class="card">
-          <span class="num">1</span>
-          <h3>Agenda inspecciones en su calendario</h3>
-          <p>Ofrece horarios realmente disponibles y coloca la cita directamente en su Google Calendar. Quien llama termina con una fecha, no con la promesa de que alguien le devolverá la llamada.</p>
-        </div>
-        <div class="card">
-          <span class="num">2</span>
-          <h3>Registra los detalles que necesita su estimador</h3>
-          <p>Dirección, lo que observó la persona, si está entrando agua y dónde aparece el daño. Su estimador llega a la casa sabiendo qué encontrará.</p>
-        </div>
-        <div class="card">
-          <span class="num">3</span>
-          <h3>Marca las llamadas que necesitan una persona</h3>
-          <p>Si una llamada necesita una persona y nadie está disponible, la recepcionista registra los datos para que su equipo responda. Los mensajes de texto al cliente requieren consentimiento por separado y una configuración de mensajería aprobada para su empresa.</p>
-        </div>
-        <div class="card">
-          <span class="num">4</span>
-          <h3>Filtra las llamadas automáticas después de la tormenta</h3>
-          <p>Las tormentas atraen revendedores de contactos, llamadas automáticas y spam justo cuando su línea más importa. Filtra ese ruido para que las llamadas basura no lleguen a su equipo.</p>
-        </div>
-        <div class="card">
-          <span class="num">5</span>
-          <h3>Llama a su equipo de guardia si hay una filtración</h3>
-          <p>Usted define las urgencias. Si la filtración cumple esos criterios, la recepcionista llama al número indicado y sigue sus instrucciones si nadie contesta.</p>
-        </div>
-        <div class="card">
-          <span class="num">6</span>
-          <h3>Transcribe cada llamada</h3>
-          <p>Cada conversación genera una transcripción, y después de cada llamada recibe un resumen por texto o correo. Al terminar un día de tormenta puede leer todas las llamadas que llegaron mientras estaba en un techo, sin perder nada en el buzón de voz.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container-narrow">
-      <h2>Cómo suena una llamada <em>después de la tormenta</em></h2>
-      <p class="lead">Un ejemplo breve de una llamada tras una granizada. Evalúe el servicio real llamando al número de arriba.</p>
-      <div class="call-demo">
-        <p class="call-label">Ilustración: una llamada típica después del granizo. Caso ficticio, no es una grabación.</p>
-        <div class="bubble b-them"><span class="who">Cliente</span>«Hola, el granizo de anoche pasó justo sobre nosotros en Broken Arrow. Hay pedazos de tejas por todo el jardín y creo que el techo sobre el garaje tiene una parte blanda».</div>
-        <div class="bubble b-ai"><span class="who">Recepcionista de Kaico</span>«Lamento escuchar eso; llamó al lugar indicado. ¿Me da su nombre y su dirección para programar una inspección? ¿Está entrando agua ahora mismo?»</div>
-        <div class="bubble b-them"><span class="who">Cliente</span>«Soy Dale. Todavía no entra agua». (Da la dirección.)</div>
-        <div class="bubble b-ai"><span class="who">Recepcionista de Kaico</span>«Entendido, Dale. Podemos enviar un estimador el jueves a las nueve de la mañana o el viernes a la una de la tarde. ¿Cuál le conviene más? Le agendo la cita ahora».</div>
-        <p class="call-fine">La cita queda en su Google Calendar, usted recibe un resumen por texto o correo, y el estimador llega el jueves sabiendo que se trata de daño por granizo en Broken Arrow, posiblemente sobre el garaje.</p>
-      </div>
-      <div class="call-demo">
-        <p class="call-label">Ilustración: la noche después de la tormenta. Caso ficticio, no es una grabación.</p>
-        <p>Son las 10:40 de un sábado por la noche, la segunda noche después del granizo. Renee llama a su número: está entrando agua por el techo de la habitación y tiene una olla debajo. La recepcionista contesta con el nombre de su empresa, le aclara que es una IA y le pregunta qué sucede.</p>
-        <p>Hace las preguntas que usted definió: si sigue entrando agua, dónde se ve y si alguien está herido. Sí, en la habitación de atrás, y no. Toma su nombre, dirección y número de devolución de llamada. Como su regla para el agua que entra en la casa es transferir, llama a su celular con esos datos ya registrados, y después le llega un resumen por texto o correo. Si ella hubiera dicho que el agua dejó de entrar hace una hora, habría agendado el primer horario de inspección disponible en su Google Calendar.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container-narrow">
-      <h2>Una recepcionista con IA para techadores, <em>no una empleada temporal de temporada</em></h2>
-      <p>Contratar para el pico de llamadas implica pagar durante los meses tranquilos. Kaico Voice es una recepcionista con IA para empresas de techado: está escrita en torno a sus servicios, su zona de cobertura y sus reglas de transferencia, agenda la inspección en su Google Calendar mientras el propietario sigue en la línea, registra las preguntas sobre seguros como mensajes detallados en vez de adivinar, transfiere las filtraciones activas a su celular y le envía un resumen por texto o correo de cada llamada. A cada persona que llama le aclara que es una IA. El plan de $299 al mes incluye la transferencia a su celular, y Front Door incluye la misma recepcionista.</p>
-    </div>
-  </section>
-
-  <section>
-  <div class="container">
-    <h2>La evidencia, <em>sin exageraciones</em></h2>
-    <p class="lead">Antes de publicar cualquier cifra, la contrastamos con el calendario del dueño. Por eso todavía no mostramos una aquí. <a href="/es/proof">Cómo verificamos los resultados y el trabajo hasta ahora.</a></p>
+<header class="hero"><div class="container">
+  <span class="pill"><i></i> Para negocios de techado · Hecho en Tulsa</span>
+  <h1>Sitios web y perfiles de Google <span class="em">para techadores.</span></h1>
+  <p class="lead">Tus clientes te encuentran en Google, ven un precio y reservan. Kaico Voice gestiona el perfil de Google y el sitio web de negocios de techado, hechos para Google y la búsqueda con IA. Tú sigues en el trabajo.</p>
+  <p><strong>Precios de Kaico Voice para techadores</strong><br>Google Listing cuesta $299 al mes más $299 de configuración por única vez. Front Door cuesta $499 al mes más $1,500 por el sitio. Servicio mes a mes. Para cancelar, avisa por escrito con 30 días de anticipación.</p>
+  <div class="hero-cta"><a href="/es/pricing" class="btn btn-signal btn-lg">Ver precios</a><a href="/es#start" class="btn btn-ghost btn-lg btn-start">Iniciar mi proyecto</a></div>
+</div></header>
+<section><div class="container">
+  <h2>Lo que un cliente revisa <span class="em">antes de llamar.</span></h2>
+  <div class="grid-3">
+    <div class="card"><h3>El perfil.</h3><p>El teléfono, el horario y la zona de servicio correctos en Google, Bing, Apple Maps y Yelp, con publicaciones, fotos y respuestas a reseñas cada mes. <a href="/es/services/google-business-profile">Google Listing</a>.</p></div>
+    <div class="card"><h3>El precio.</h3><p>Una página de precios para los cinco trabajos que más te piden. Para negocios de techado suelen ser inspección de techo, reparación de goteras, reemplazo de tejas, reparación de canaletas y estimación de reemplazo completo. Tú apruebas cada cifra.</p></div>
+    <div class="card"><h3>La reserva.</h3><p>Un formulario de cotización y reservas en línea según tu disponibilidad real. Cada solicitud llega a un solo tablero de trabajos, con aviso en tu teléfono. <a href="/es/services/job-system">Sistema de trabajos</a>.</p></div>
   </div>
-</section>
-
-  <section>
-  <div class="container">
-    <h2 style="text-align:center;">Cómo encaja <span class="em">el teléfono</span>.</h2>
-    <p class="lead" style="text-align:center;margin:0 auto 24px;">El teléfono cuesta $299 al mes por sí solo como <a href="/es/services/phone">Recepcionista con IA 24/7</a>, más una configuración inicial de $299 por única vez, o va incluido en <a href="/es/services/front-door">Front Door</a> desde $900 al mes junto con el <a href="/es/services/websites">mantenimiento del sitio</a>, el <a href="/es/services/google-business-profile">Perfil de Empresa en Google</a>, el sistema de citas y el <a href="/es/services/job-system">sistema de gestión de trabajos</a> (<a href="/es/pricing">precios</a>). Definimos el alcance de cada proyecto mediante una auditoría gratuita de sus canales de contacto antes de cotizar.</p>
-    <p style="text-align:center;"><a href="/es#start" class="btn btn-signal btn-start">Iniciar mi proyecto</a></p>
+</div></section>
+<section><div class="container-narrow">
+  <h2>Lo que Front Door construye <span class="em">para techadores.</span></h2>
+  <div class="inc-list" style="margin-top:28px;">
+    <div class="inc"><span class="ck" aria-hidden="true">✓</span> Un sitio de hasta 8 páginas hecho para Google y la búsqueda con IA, con una página por cada servicio principal</div>
+    <div class="inc"><span class="ck" aria-hidden="true">✓</span> La página de precios, un formulario de cotización y reservas en línea</div>
+    <div class="inc"><span class="ck" aria-hidden="true">✓</span> Una página de temporada: una página de daños por tormenta publicada antes de la temporada de granizo</div>
+    <div class="inc"><span class="ck" aria-hidden="true">✓</span> Datos estructurados y un archivo de resumen para IA, para que los buscadores y los asistentes de IA lean bien tus servicios y tu zona</div>
+    <div class="inc"><span class="ck" aria-hidden="true">✓</span> Una revisión mensual de Google, Maps y la búsqueda con IA, con un informe de una página</div>
   </div>
-</section>
-
-  <section>
-    <div class="container-narrow faq">
-      <h2>Techadores <em>preguntas</em></h2>
-      <details>
-        <summary>¿Es una recepcionista con IA para techadores?</summary>
-        <p>Sí. Kaico Voice es una recepcionista con IA creada para empresas de techado. Contesta 24/7 con el nombre de su empresa, registra la dirección y el daño que describe quien llama, agenda la inspección en su Google Calendar, intenta localizar al equipo de guardia si hay una filtración y le envía un resumen por texto o correo después de cada llamada. Aclara a quien llama que es una IA, y usted puede escucharla en el (918) 359-2644.</p>
-      </details>
-      <details>
-        <summary>¿Puede manejar muchas llamadas después de una granizada?</summary>
-        <p>Depende de la demanda. Indíquenos cuántas llamadas recibió en la hora de mayor actividad después de la última tormenta. Antes de activar el servicio, confirme por escrito cuántas llamadas simultáneas admite el plan y si hay cargos por uso. Pruebe qué ocurre cuando todas las líneas están ocupadas.</p>
-      </details>
-      <details>
-        <summary>¿Qué pasa cuando alguien tiene una filtración activa?</summary>
-        <p>Usted decide qué filtraciones requieren una transferencia urgente. La recepcionista con IA intenta comunicarse con el número de guardia que usted proporciona. Su equipo se encarga de responder. Antes de activar el servicio, pruebe qué ocurre si nadie contesta.</p>
-      </details>
-      <details>
-        <summary>¿Puede responder preguntas sobre seguros y ajustadores?</summary>
-        <p>No, y no finge hacerlo. Las preguntas sobre reclamos, deducibles, suplementos o reuniones con ajustadores se registran detalladamente para que una persona de su equipo responda. Quien llama sabe que recibirá una devolución de llamada y usted obtiene los detalles en la transcripción, en vez de un mensaje de voz impreciso.</p>
-      </details>
-      <details>
-        <summary>¿Sabrán los propietarios que hablan con una IA?</summary>
-        <p>La prueba más honesta es escucharla usted mismo. Llame al <a class="inline" href="tel:+19183592644">(918) 359-2644</a>. Esa línea la contesta la propia recepcionista en vivo, tal como atendería a sus clientes. La mayoría solo quiere resolver el problema del techo; una respuesta rápida y competente supera al buzón de voz.</p>
-      </details>
-      <details>
-        <summary>¿Cuánto tardamos en empezar antes de la próxima tormenta?</summary>
-        <p>Su recepcionista contesta llamadas en un plazo de 7 días hábiles desde que tenemos sus horarios, servicios y los datos del desvío de llamadas. Usted también nos indica su zona de cobertura, qué inspecciones ofrece sin costo y qué llamadas deben transferirse a una persona. Si ya comenzó la temporada de tormentas, un plazo de 7 días hábiles sigue siendo más rápido que contratar, capacitar y programar a una recepcionista.</p>
-      </details>
-      <details>
-        <summary>¿Hay contrato?</summary>
-        <p>Es mes a mes, con aviso por escrito de 30 días para cancelar. El teléfono cuesta $299 al mes por sí solo, más una configuración inicial de $299 por única vez, o va incluido en Front Door, el servicio mensual de Kaico, desde $900 al mes. Los depósitos de construcción no son reembolsables una vez iniciado el trabajo; se reembolsan los meses prepagados que no se hayan utilizado.</p>
-      </details>
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <div class="final-cta">
-        <h2>La próxima tormenta ya está <em>en el radar</em></h2>
-        <p>En algún lugar al oeste se forma una tormenta que hará sonar su teléfono sin parar. Decida ahora quién va a contestar.</p>
-        <div class="hero-cta">
-          <a class="btn btn-signal" href="tel:+19183592644">Llame al (918) 359-2644 y escúchelo en vivo</a>
-          <a class="btn btn-ghost" href="https://cal.com/kaicovoice/demo" target="_blank" rel="noopener noreferrer">Agende una demostración</a>
-          <a href="/es#start" class="btn btn-signal btn-lg btn-start">Iniciar mi proyecto</a>
-        </div>
-        <p class="final-fine">¿Tiene preguntas? Escriba a <a href="mailto:trey.kaico@gmail.com">trey.kaico@gmail.com</a>. También atendemos a <a href="/es/industries/hvac">empresas de calefacción y aire acondicionado</a>.</p>
-      </div>
-    </div>
-  </section>
-
+  <p style="margin-top:24px;">El trabajo que requiere una inspección o una estimación a la medida se muestra como solicitud de cotización, nunca como precio fijo. ¿Quieres anuncios además? <a href="/es/services/front-door">Front Door + Growth</a> agrega la gestión de <a href="/es/services/google-ads">Google Ads</a> por $1,750 al mes más la inversión en anuncios.</p>
+</div></section>
+<section><div class="container-narrow">
+  <span class="pill"><i></i> Trabajo verificado</span>
+  <h2>Revisa el trabajo. <span class="em">Luego decide.</span></h2>
+  <p>Kaico construyó y gestiona el sitio de Blue Sands Trucking, con una calculadora de precio de entrega y una agenda de reservas en línea. Revísalo en <a href="https://bluesandstrucking.com" target="_blank" rel="noopener noreferrer">bluesandstrucking.com</a> y lee <a href="/es/proof">qué cubre la evidencia</a>. El dueño es familiar del fundador de Kaico.</p>
+  <p>Es un negocio de acarreo. No lo presentamos como resultados para negocios de techado, y no prometemos una posición en Google, una cantidad de reseñas ni un número de clientes potenciales.</p>
+</div></section>
+<section><div class="container-narrow"><h2>Preguntas de <span class="em">techadores.</span></h2>
+<details><summary>¿Cuánto cuesta Kaico Voice para techadores?</summary><p>Google Listing cuesta $299 al mes más $299 de configuración por única vez. Front Door cuesta $499 al mes más $1,500 por el sitio, sin costo de configuración del perfil. Front Door + Growth cuesta $1,750 al mes más la inversión en anuncios y $1,500 por el sitio. El servicio es mes a mes. Para cancelar, avisa por escrito con 30 días de anticipación.</p></details>
+<details><summary>¿Qué va en la página de precios?</summary><p>Los cinco trabajos que más te piden tus clientes, con los precios o precios iniciales que tú apruebas. Para negocios de techado suelen ser inspección de techo, reparación de goteras, reemplazo de tejas, reparación de canaletas y estimación de reemplazo completo. El trabajo que requiere una inspección se muestra como solicitud de cotización.</p></details>
+<details><summary>¿Cuánto tarda?</summary><p>Un perfil de Google queda en orden dentro de 7 días hábiles desde que recibimos el acceso a un perfil verificado. El borrador de un sitio Front Door está listo dentro de 21 días desde que recibimos tus fotos y datos.</p></details>
+<details><summary>¿Prometen posiciones o clientes potenciales?</summary><p>No. Kaico no promete una posición en Google, una cantidad de reseñas, un número de clientes potenciales ni una mención en la búsqueda con IA. Nos comprometemos con el trabajo y las fechas.</p></details>
+<details><summary>Ya tengo un sitio web. ¿Necesito uno nuevo?</summary><p>Tal vez no. La evaluación gratuita indica si tu sitio cumple su función. Si cumple, Google Listing por sí solo puede ser el tamaño adecuado. Si no, Front Door lo reemplaza y el nuevo es tuyo.</p></details>
+<details><summary>¿De quién son el sitio y el perfil?</summary><p>Tuyos, en todo momento: tu dominio, tu Perfil de Negocio de Google, tu contenido y los datos de tus clientes, incluso después de cancelar.</p></details>
+</div></section>
+<section class="final-cta"><div class="container">
+  <h2>Que te encuentren. <span class="em">Que te reserven.</span></h2>
+  <p class="lead">Cuéntanos tu oficio, tu zona de servicio y qué está fallando. Cada proyecto empieza con una evaluación gratuita antes de la cotización.</p>
+  <div class="hero-cta"><a href="/es/pricing" class="btn btn-signal btn-lg">Ver precios</a><a href="/es#start" class="btn btn-ghost btn-lg btn-start">Iniciar mi proyecto</a></div>
+</div></section>
 </main>

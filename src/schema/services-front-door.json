@@ -4,9 +4,11 @@
     {
       "@type": "Service",
       "@id": "https://www.kaicovoice.com/services/front-door#service",
-      "serviceType": "Website care, Google Business Profile management and AI call answering for contractors",
+      "serviceType": "Google Business Profile management, website and online booking for local trades",
       "name": "Kaico Voice Front Door",
-      "provider": {"@id": "https://www.kaicovoice.com/#organization"},
+      "provider": {
+        "@id": "https://www.kaicovoice.com/#organization"
+      },
       "areaServed": {
         "@type": "Country",
         "name": "United States"
@@ -18,7 +20,7 @@
           "name": "Front Door",
           "priceSpecification": {
             "@type": "UnitPriceSpecification",
-            "price": "900",
+            "price": "499",
             "priceCurrency": "USD",
             "billingDuration": "P1M"
           }
@@ -67,7 +69,7 @@
           "name": "What does \"we run it\" mean day to day?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You do not log in to anything unless you want to. We keep the site current, post to the listing and answer reviews in your voice, keep the phone trained on your hours and services, and watch the scheduler. You get a booking alert, an email to approve when a customer needs a reply, and one report a month."
+            "text": "You do not log in to anything unless you want to. We keep the site current, post to the listing, answer reviews in your voice and watch the booking page. You get a booking alert, an email to approve when a customer needs a reply, and one report a month."
           }
         },
         {
@@ -75,7 +77,7 @@
           "name": "What is in the monthly report?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Calls answered, jobs booked, quotes sent and accepted, invoices paid, listing activity, and what changed on the site. Bookings are reconciled against your calendar before they go in, never taken from a raw system count."
+            "text": "How you show up on Google, on Maps and in AI search, listing activity, requests and bookings, and what changed on the site. Bookings are reconciled against your calendar before they go in, never taken from a raw system count."
           }
         },
         {
@@ -83,7 +85,7 @@
           "name": "What happens if I stop paying?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Month to month, with 30 days written notice to cancel. If an invoice fails we retry it and tell you. Unpaid 14 days after the due date, managed services pause: ads stop, the phone reverts to your own line and listing management stops. Your site stays up at least 60 days, and everything that is yours stays yours. Sections 3 to 5 of the client agreement."
+            "text": "Month to month, with 30 days written notice to cancel. If an invoice fails we retry it and tell you. Unpaid 14 days after the due date, managed services pause: ads stop and listing management stops. Your site stays up at least 60 days, and everything that is yours stays yours. Sections 3 to 5 of the client agreement."
           }
         }
       ]
