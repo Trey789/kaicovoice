@@ -21,7 +21,7 @@ LLMS_SECTIONS = (
     ("English: overview", (
         ("/", "Website, Google listing, phone and job-system services for trade businesses."),
         ("/about", "Trey Jordan started the business in 2022 and runs Kaico Voice, Kaico LLC’s service for the trades, from Tulsa, Oklahoma. Find contact details and examples of the work."),
-        ("/pricing", "Standalone Kaico Voice AI receptionist: $299 one-time setup and $299 per month. Confirm call limits and any usage fees in writing. Cancellation requires 30 days’ written notice."),
+        ("/pricing", "One package in three sizes: Google Listing $299 per month plus $299 setup, Front Door $499 per month plus $1,500 for the site, Front Door + Growth $1,750 per month plus ad spend. Cancellation requires 30 days’ written notice."),
         ("/proof", "Examples of completed client work and how Kaico checks reported numbers."),
         ("/start", "Request a review of your website, listing, phone or job workflow."),
         ("/tulsa", "Answering service in Tulsa, Oklahoma for trade businesses: founder-operated, delivered remotely, with setup steps and pricing."),
@@ -53,7 +53,7 @@ LLMS_SECTIONS = (
     ("Español: información general", (
         ("/es", "Servicios de sitios web, perfil de Google, teléfono y sistema de trabajos para oficios."),
         ("/es/about", "Trey Jordan inició el negocio en 2022 y dirige Kaico Voice, el servicio de Kaico LLC para empresas de oficios, desde Tulsa, Oklahoma. Contacto y ejemplos de proyectos."),
-        ("/es/pricing", "Recepcionista con IA de Kaico Voice por separado: $299 de configuración inicial y $299 al mes. Confirma por escrito los límites y posibles cargos por uso. Para cancelar, avisa por escrito con 30 días de anticipación."),
+        ("/es/pricing", "Un paquete en tres tamaños: Google Listing $299 al mes más $299 de configuración, Front Door $499 al mes más $1,500 por el sitio, Front Door + Growth $1,750 al mes más la inversión en anuncios. Para cancelar, avisa por escrito con 30 días de anticipación."),
         ("/es/proof", "Ejemplos de trabajo realizado y cómo Kaico verifica las cifras publicadas."),
         ("/es/start", "Solicita una revisión de tu sitio, perfil, teléfono o proceso de trabajos."),
         ("/es/tulsa", "Atención telefónica en Tulsa, Oklahoma para negocios de oficios: dirigida por su fundador, entregada a distancia, con pasos de configuración y precios."),

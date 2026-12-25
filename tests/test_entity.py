@@ -62,21 +62,22 @@ class EntityMarkup(unittest.TestCase):
             with self.subTest(route=route):
                 self.assertNotRegex(html, r'(?i)first ring|primer timbr(?:e|azo)|every call is picked up')
         for prefix, question, fees in [
-                ('', 'Does $299 a month include unlimited calls?', 'usage fees'),
-                ('/es', '¿El plan de $299 al mes incluye llamadas ilimitadas?', 'cargos por uso')]:
+                ('', 'What does Front Door cost in the first year?', 'usage fees'),
+                ('/es', '¿Cuánto cuesta Front Door el primer año?', 'cargos por uso')]:
             route = prefix + '/pricing'
             faq, = [n for n in self.nodes[route] if n['@type'] == 'FAQPage']
             self.assertEqual(len(faq['mainEntity']), 4)
             item, = [e for e in faq['mainEntity'] if e['name'] == question]
             answer = item['acceptedAnswer']['text']
-            self.assertIn(fees, answer)
-            self.assertEqual(answer.count('$299'), 2)
+            for price in ('$1,500', '$499', '$299'):
+                self.assertIn(price, answer)
             self.assertIn('<summary>' + question + '</summary><p>' + answer + '</p>', self.pages[route])
-            for path in (route, prefix + '/industries/plumbing'):
-                summary = next(l for l in self.llms.splitlines() if '(' + build.SITE + path + ')' in l)
-                self.assertIn(fees, summary)
-                self.assertIn(fees, self.pages[path].split('<main id="main">')[1].split('</header>')[0]
-                              if path.endswith('/plumbing') else self.pages[path].split('price-headline')[1])
+            self.assertNotRegex(self.pages[route].split('<main id="main">')[1].split('</main>')[0],
+                                r'(?i)receptionist|recepcionista|\$900|\$450')
+            path = prefix + '/industries/plumbing'
+            summary = next(l for l in self.llms.splitlines() if '(' + build.SITE + path + ')' in l)
+            self.assertIn(fees, summary)
+            self.assertIn(fees, self.pages[path].split('<main id="main">')[1].split('</header>')[0])
 
     def test_about_pages_reference_the_company_and_display_verified_details(self):
         pages = {k for k, nodes in self.nodes.items() if any(n['@type'] == 'AboutPage' for n in nodes)}
