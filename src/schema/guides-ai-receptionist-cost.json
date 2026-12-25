@@ -6,50 +6,18 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Is $299 the whole monthly price for the receptionist?",
+          "name": "Does Kaico Voice sell an answering service?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The published monthly phone price is $299. The receptionist is a $299 one-time setup, then $299 a month, billed month to month, with 30 days written notice to cancel. Front Door and Front Door + Growth are separate services with their own monthly prices on the pricing page."
+            "text": "Not to new clients. As of December 2026 Kaico Voice sells Google listing management and websites for the trades. This guide stays up as a reference."
           }
         },
         {
           "@type": "Question",
-          "name": "Does the price change with call volume?",
+          "name": "What should I confirm in writing before buying one?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The published phone price is $299 a month plus $299 setup. It is not a promise of unlimited capacity or a guaranteed answer time. Bring your expected monthly volume and busiest-hour demand to the demo so capacity, simultaneous calls and any usage terms can be confirmed in writing before you buy."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Who writes the script?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Kaico does. We learn your services, hours, prices and the questions your customers ask, and write every word the receptionist says. Nothing generic."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does it call people back?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. It answers inbound calls and does not place outbound calls."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do callers know it is an AI?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. It tells them, and it still gets them booked. Call (918) 359-2644 and hear how it handles that."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Which calendar does it book into?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Google Calendar. The appointment lands on your calendar with the caller's details, and you get a call summary as well."
+            "text": "The included call volume, simultaneous calls, usage or overage fees, setup charges, which calendar it books into, and whether callers are told they are speaking with an AI."
           }
         }
       ]
