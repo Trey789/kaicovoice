@@ -152,21 +152,47 @@ for (const lang of ['', 'es/']) {
     assert.equal(startWith(lang,'?need=business-consulting').item,'other');
   });
   test(`${lang || 'en/'} an empty choice is refused before anything is sent, then the same form goes through`,async()=>{
-    const code=readFileSync(new URL('../src/partials/footer'+(lang?'.es':'')+'.html',import.meta.url),'utf8').match(/\(function \(\) {\n  var form = document.getElementById\('leadForm'\);[\s\S]*?\n}\)\(\);/)[0];
-    const fields={name:'Fixture',business:'Fictional HVAC',trade:'HVAC',email:'fixture@example.com',phone:'',item:'',company_url:'',problem:'Old site'},posts=[];
-    const button={textContent:'Send',disabled:false,getAttribute(){return null;}},error={textContent:'',hidden:true,focused:false,focus(){this.focused=true;}};
-    let submit;
-    const form={addEventListener:(_,fn)=>submit=fn,querySelectorAll:()=>[],querySelector:s=>{
-      if(s.startsWith('button'))return button;
-      const name=s.match(/\[name="(\w+)"\]/)?.[1];return name in fields?{value:fields[name],checkValidity:()=>true}:null;}};
-    vm.runInNewContext(code,{Date,Math,JSON,sessionStorage:{getItem(){},setItem(){},removeItem(){}},document:{getElementById:id=>id==='leadForm'?form:error},
-      window:{location:{pathname:'/'+lang+'start'},addEventListener(){}},fetch:(_,options)=>{posts.push(JSON.parse(options.body));return Promise.resolve({ok:true});}});
-    submit({preventDefault(){}});
+    const {posts,button,error,change,press}=leadForm(lang);
+    await press();
     assert.equal(posts.length,0);assert.equal(error.hidden,false);assert.ok(error.textContent&&error.focused);assert.equal(button.disabled,false);
-    fields.item='growth';submit({preventDefault(){}});await new Promise(r=>setImmediate(r));
+    change({item:'growth'});await press();
     assert.equal(posts.length,1);assert.equal(posts[0].item,'growth');assert.equal(posts[0].page,'/'+lang+'start');
-    assert.match(posts[0].problem,/^From: .*Old site$/);assert.equal(error.hidden,true);
+    assert.match(posts[0].problem,/^From: .*Wants: growth\. .*Old site$/);assert.equal(error.hidden,true);
   });
+  test(`${lang || 'en/'} pressing again sends the same request, and a changed form is a new one`,async()=>{
+    const {posts,change,press}=leadForm(lang,n=>n>1);       // the first answer never arrives
+    change({item:'front-door'});await press();await press();
+    assert.equal(posts[1].submission_id,posts[0].submission_id);
+    change({item:'growth'});await press();                  // went through, then Back and another plan
+    change({problem:'And a booking page'});await press();
+    assert.deepEqual(posts.map(p=>p.item),['front-door','front-door','growth','growth']);
+    assert.equal(new Set(posts.map(p=>p.submission_id)).size,3);
+  });
+  test(`${lang || 'en/'} the pilot page's buttons arrive as something else, and a consultation stays one`,()=>{
+    assert.equal(startWith(lang,'?plan=other').item,'other');
+    assert.equal(startWith(lang,'?plan=front-door&need=business-consulting').item,'other');
+  });
+  test(`${lang || 'en/'} the form names the same prices as the pricing page`,()=>{
+    const html=readFileSync(new URL('../src/pages/'+lang+'pricing.html',import.meta.url),'utf8');
+    const prices=itemOptions(lang).flatMap(o=>o[1].match(/\$[\d,]+/g)||[]);
+    assert.equal(prices.length,4);for (const price of prices) assert.ok(html.includes(price),price);
+  });
+  test(`${lang || 'en/'} without scripts the form says so and keeps what was typed out of the address`,()=>{
+    const form=readFileSync(new URL('../src/partials/lead-form'+(lang?'.es':'')+'.html',import.meta.url),'utf8');
+    assert.match(form,/<form [^>]*method="post"/);assert.match(form,/<noscript>[^]*359-2644[^]*trey\.kaico@gmail\.com[^]*<\/noscript>/);
+  });
+}
+function leadForm(lang, arrives=()=>true) {
+  const code=readFileSync(new URL('../src/partials/footer'+(lang?'.es':'')+'.html',import.meta.url),'utf8').match(/\(function \(\) {\n  var form = document.getElementById\('leadForm'\);[\s\S]*?\n}\)\(\);/)[0];
+  const fields={name:'Fixture',business:'Fictional HVAC',trade:'HVAC',email:'fixture@example.com',phone:'',item:'',company_url:'',problem:'Old site'},posts=[],on={},stored=new Map();
+  const button={textContent:'Send',disabled:false,getAttribute(){return null;}},error={textContent:'',hidden:true,focused:false,focus(){this.focused=true;}};
+  const form={addEventListener:(name,fn)=>on[name]=fn,querySelectorAll:()=>[],querySelector:s=>{
+    if(s.startsWith('button'))return button;
+    const name=s.match(/\[name="(\w+)"\]/)?.[1];return name in fields?{value:fields[name],checkValidity:()=>true}:null;}};
+  vm.runInNewContext(code,{Date,Math,JSON,sessionStorage:{getItem:k=>stored.get(k)??null,setItem:(k,v)=>stored.set(k,v),removeItem:k=>stored.delete(k)},document:{getElementById:id=>id==='leadForm'?form:error},
+    window:{location:{pathname:'/'+lang+'start'},addEventListener(){}},fetch:(_,options)=>{posts.push(JSON.parse(options.body));return Promise.resolve({ok:arrives(posts.length)});}});
+  return {posts,button,error,change:values=>{Object.assign(fields,values);on.input();},
+    press:async()=>{on.submit({preventDefault(){}});await new Promise(r=>setImmediate(r));}};
 }
 test('visitor counting drops everything after the page path, so no invitation or contact field is sent',()=>{
   const head=readFileSync(new URL('../src/partials/head.html',import.meta.url),'utf8');

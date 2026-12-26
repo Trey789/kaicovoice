@@ -666,7 +666,7 @@ nav{view-transition-name:site-nav}
           <li>Configuración para buscadores y mantenimiento web</li>
         </ul>
         <p class="pilot-limit">Tú respondes y agendas las citas.</p>
-        <div class="pilot-action"><a class="btn-start" href="/es#start">Consultar sobre el sitio web</a></div>
+        <div class="pilot-action"><a class="btn-start" href="/es/start?plan=other">Consultar sobre el sitio web</a></div>
       </article>
       <article id="get-more-jobs" class="pilot-plan pilot-pick" tabindex="-1" aria-labelledby="get-more-jobs-name">
         <div class="pilot-icon"><svg aria-hidden="true" viewBox="0 0 36 36"><path d="M10 12H5L2 31l10-3 11 3 10-3-3-16h-4M12 28l1-8m10 11-1-10"/><path d="M26 10c0 5.6-8 13-8 13S10 15.6 10 10a8 8 0 1 1 16 0Z"/><circle cx="18" cy="10" r="2.8"/></svg><span>Recomendado</span></div>
@@ -698,7 +698,7 @@ nav{view-transition-name:site-nav}
           <li>Solicitudes de reseñas con tu permiso</li>
         </ul>
         <p class="pilot-limit">Antes de contratar, te damos por escrito el uso telefónico incluido y los cargos por excederlo.</p>
-        <div class="pilot-action"><a class="btn-start" href="/es#start">Consultar sobre llamadas</a></div>
+        <div class="pilot-action"><a class="btn-start" href="/es/start?plan=other">Consultar sobre llamadas</a></div>
       </article>
     </div>
     <p class="pilot-terms">Precios en USD por ubicación. Servicio mes a mes. Para cancelar, avisa por escrito con 30 días de anticipación. <a href="/es/client-agreement">Acuerdo con el cliente</a></p>
@@ -900,6 +900,8 @@ nav{view-transition-name:site-nav}
     }
     return submissionId;
   }
+  // The backend keeps the first post with an id and ignores the next, so a form that was changed is a new request.
+  form.addEventListener('input', function () { submissionId = null; try { sessionStorage.removeItem(storageKey); } catch (_) {} });
   function val(n) { var el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ''; }
   function fail(msg) { if (err) { err.textContent = msg; err.hidden = false; err.focus(); } btn.disabled = false; btn.textContent = btn.getAttribute('data-default-text') || 'Iniciar mi proyecto'; }
   function track(name) { if (typeof gtag === 'function') gtag('event', name); }
@@ -919,8 +921,8 @@ nav{view-transition-name:site-nav}
     var smsConsent = !!(sms && sms.checked);
     if (smsConsent && !phone) { return fail('Agrega tu número de teléfono para recibir mensajes, o desmarca la casilla de mensajes.'); }
     var needs = Array.prototype.map.call(form.querySelectorAll('input[name="needs"]:checked'), function (c) { return c.value; });
-    // needs ride inside `problem`; the page stays there too, for a backend that does not know the item and page fields yet
-    var problem = 'From: ' + window.location.pathname + '. Preferred language: Spanish. ' + (needs.length ? 'Needs: ' + needs.join(', ') + '. ' : '') + val('problem');
+    // needs ride inside `problem`; the page and the plan stand there too, for a backend that does not know the item and page fields yet
+    var problem = 'From: ' + window.location.pathname + '. Preferred language: Spanish. Wants: ' + item + '. ' + (needs.length ? 'Needs: ' + needs.join(', ') + '. ' : '') + val('problem');
     btn.disabled = true; btn.textContent = 'Enviando';
     fetch(API, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: name, business: business, trade: trade, phone: phone, email: email, problem: problem, item: item, page: window.location.pathname, source: 'web_form', attribution: window.kaicoAttribution ? window.kaicoAttribution() : {}, submission_id: requestId(), sms_consent: smsConsent, sms_consent_version: smsConsent ? sms.value : '', sms_consent_lang: 'es' }) })

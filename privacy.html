@@ -1016,6 +1016,8 @@ nav{view-transition-name:site-nav}
     }
     return submissionId;
   }
+  // The backend keeps the first post with an id and ignores the next, so a form that was changed is a new request.
+  form.addEventListener('input', function () { submissionId = null; try { sessionStorage.removeItem(storageKey); } catch (_) {} });
   function val(n) { var el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ''; }
   function fail(msg) { if (err) { err.textContent = msg; err.hidden = false; err.focus(); } btn.disabled = false; btn.textContent = btn.getAttribute('data-default-text') || 'Start my project'; }
   function track(name) { if (typeof gtag === 'function') gtag('event', name); }
@@ -1035,8 +1037,8 @@ nav{view-transition-name:site-nav}
     var smsConsent = !!(sms && sms.checked);
     if (smsConsent && !phone) { return fail('Add your phone number to get texts, or untick the text box.'); }
     var needs = Array.prototype.map.call(form.querySelectorAll('input[name="needs"]:checked'), function (c) { return c.value; });
-    // needs ride inside `problem`; the page stays there too, for a backend that does not know the item and page fields yet
-    var problem = 'From: ' + window.location.pathname + '. ' + (needs.length ? 'Needs: ' + needs.join(', ') + '. ' : '') + val('problem');
+    // needs ride inside `problem`; the page and the plan stand there too, for a backend that does not know the item and page fields yet
+    var problem = 'From: ' + window.location.pathname + '. Wants: ' + item + '. ' + (needs.length ? 'Needs: ' + needs.join(', ') + '. ' : '') + val('problem');
     btn.disabled = true; btn.textContent = 'Sending';
     fetch(API, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: name, business: business, trade: trade, phone: phone, email: email, problem: problem, item: item, page: window.location.pathname, source: 'web_form', attribution: window.kaicoAttribution ? window.kaicoAttribution() : {}, submission_id: requestId(), sms_consent: smsConsent, sms_consent_version: smsConsent ? sms.value : '', sms_consent_lang: 'en' }) })

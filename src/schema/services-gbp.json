@@ -18,7 +18,7 @@
           "name": "Front Door",
           "priceSpecification": {
             "@type": "UnitPriceSpecification",
-            "price": "900",
+            "price": "499",
             "priceCurrency": "USD",
             "billingDuration": "P1M"
           }

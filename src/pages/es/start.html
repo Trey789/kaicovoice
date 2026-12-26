@@ -41,9 +41,9 @@ if (request.get('need') === 'phone') {
 }
 
 // ?plan= from the pricing page: show the plan and pick it in the form.
-var plans = {'google-listing': 'Google Listing, $299 al mes', 'front-door': 'Front Door, $499 al mes', growth: 'Front Door + Growth, $1,750 al mes', website: 'Solo sitio web, $1,500'};
+var plans = {'google-listing': 'Google Listing, $299 al mes', 'front-door': 'Front Door, $499 al mes', growth: 'Front Door + Growth, $1,750 al mes', website: 'Solo sitio web, $1,500', other: 'Otra cosa'};
 var plan = request.get('plan');
-if (Object.prototype.hasOwnProperty.call(plans, plan)) {
+if (request.get('need') !== 'business-consulting' && Object.prototype.hasOwnProperty.call(plans, plan)) {
   document.getElementById('start-context').lastChild.textContent = ' ' + plans[plan];
   document.getElementById('start-intro').textContent = 'Aquí no se cobra nada. Primero revisamos gratis tu sitio y tu perfil de Google. Si necesitas menos que esto, o nada, te lo decimos.';
   var planChoice = document.getElementById('lf-item');

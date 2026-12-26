@@ -87,6 +87,13 @@ class BuildChecks(unittest.TestCase):
         self.assertIn(f"{build.SITE}/es/start", out["sitemap.xml"])
         self.assertNotIn(f"{build.SITE}/es/thanks", out["sitemap.xml"])
 
+    def test_the_committed_pages_are_a_fresh_build(self):
+        """The built pages are what visitors get. A change in src does nothing until build.py has run."""
+        _, out = build.build(build.ROOT, write=False)
+        stale = [route for route, html in out.items()
+                 if route.startswith("/") and build.read(build.ROOT / build.output_path(route)) != html]
+        self.assertEqual(stale, [], "run python3 build.py")
+
     def test_em_dash_fails(self):
         errs, _ = self.run_build({"pricing.html": page(body="<main><h1>Pricing</h1><p>a — b</p></main>")})
         self.assertTrue(any("banned" in e for e in errs), errs)

@@ -73,13 +73,27 @@ class EntityMarkup(unittest.TestCase):
             self.assertNotRegex(self.pages[route].split('<main id="main">')[1].split('</main>')[0],
                                 r'(?i)receptionist|recepcionista|\$900|\$450')
 
-    def test_no_changed_english_page_says_a_look_or_a_talk_always_comes_before_the_price(self):
+    def test_no_english_page_says_a_look_or_a_talk_always_comes_before_the_price(self):
         """A plan's price can be sent on its own, so the free look has to be something you ask for."""
-        routes = ['/', '/start', '/thanks', '/pricing', '/tools/after-hours-coverage-checker']
-        routes += ['/industries/' + t for t in ('plumbing', 'hvac', 'electrical', 'roofing', 'restoration', 'truck-repair')]
-        for route in routes:
-            with self.subTest(route=route):
-                self.assertNotRegex(self.pages[route], r'(?i)every (?:project|start|quote)\b|before we quote|before a quote|before preparing a quote|look at your site and Google listing first')
+        for route, html in self.pages.items():
+            if route != '/es' and not route.startswith('/es/'):
+                with self.subTest(route=route):
+                    self.assertNotRegex(html, r'(?i)every (?:project|start|quote)\b|before we quote|before (?:a|any) quote|before preparing a quote|first call\b|during scoping|look at your site and Google listing first')
+
+    def test_a_plan_has_one_price_in_every_page_s_structured_data(self):
+        prices = {}
+
+        def walk(value):
+            for child in value.values() if isinstance(value, dict) else value if isinstance(value, list) else ():
+                walk(child)
+            if isinstance(value, dict) and value.get('@type') == 'Offer':
+                price = value.get('price') or value.get('priceSpecification', {}).get('price')
+                if price:
+                    prices.setdefault(value['name'].split(' (')[0], set()).add(price)
+        walk(self.nodes)
+        self.assertEqual(prices['Front Door'], {'499'})
+        self.assertEqual({name: found for name, found in prices.items() if len(found) > 1}, {})
+        self.assertIn('$499', self.pages['/pricing'])
 
     def test_about_pages_reference_the_company_and_display_verified_details(self):
         pages = {k for k, nodes in self.nodes.items() if any(n['@type'] == 'AboutPage' for n in nodes)}
