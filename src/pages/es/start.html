@@ -21,6 +21,8 @@ if (new URLSearchParams(window.location.search).get('need') === 'business-consul
   document.getElementById('start-intro').textContent = 'Cuéntanos qué proceso de tu negocio quieres mejorar. Hablaremos de si podemos ayudarte y del alcance antes de cotizar una revisión enfocada.';
   var choice = document.querySelector('#leadForm input[name="needs"][value="Business consulting / process improvement"]');
   if (choice) choice.checked = true;
+  var itemChoice = document.getElementById('lf-item');
+  if (itemChoice) itemChoice.value = 'other';
   var submit = document.querySelector('#leadForm button[type="submit"]');
   if (submit) { submit.textContent = 'Solicitar una consulta'; submit.setAttribute('data-default-text', submit.textContent); }
   document.querySelectorAll('.lang-switch a').forEach(function (a) { a.search = '?need=business-consulting'; });
@@ -38,14 +40,14 @@ if (request.get('need') === 'phone') {
   document.querySelectorAll('.lang-switch a').forEach(function (a) { a.search = '?need=phone' + (phoneTrades[requestedTrade] ? '&trade=' + requestedTrade : ''); });
 }
 
-// ?plan= from the pricing page: show the plan and tick it. It rides in "needs", so the lead carries it with no new field.
-var plans = {'google-listing': ['Google Listing', 'Google Listing, $299 al mes'], 'front-door': ['Front Door', 'Front Door, $499 al mes'], growth: ['Front Door + Growth', 'Front Door + Growth, $1,750 al mes'], website: ['Website only', 'Solo sitio web, $1,500']};
+// ?plan= from the pricing page: show the plan and pick it in the form.
+var plans = {'google-listing': 'Google Listing, $299 al mes', 'front-door': 'Front Door, $499 al mes', growth: 'Front Door + Growth, $1,750 al mes', website: 'Solo sitio web, $1,500'};
 var plan = request.get('plan');
 if (Object.prototype.hasOwnProperty.call(plans, plan)) {
-  document.getElementById('start-context').lastChild.textContent = ' ' + plans[plan][1];
+  document.getElementById('start-context').lastChild.textContent = ' ' + plans[plan];
   document.getElementById('start-intro').textContent = 'Aquí no se cobra nada. Primero revisamos gratis tu sitio y tu perfil de Google. Si necesitas menos que esto, o nada, te lo decimos.';
-  var checks = document.querySelector('#leadForm .gs-checks');
-  if (checks) checks.insertAdjacentHTML('afterbegin', '<label><input type="checkbox" name="needs" value="Plan: ' + plans[plan][0] + '" checked /> ' + plans[plan][1] + '</label>');
+  var planChoice = document.getElementById('lf-item');
+  if (planChoice) planChoice.value = plan;
   document.querySelectorAll('.lang-switch a').forEach(function (a) { a.search = '?plan=' + plan; });
 }
 </script>

@@ -69,7 +69,7 @@ for (const lang of ['', '.es']) for (const demo of [false,true]) {
     const blank=()=>({value:'',checked:false,hidden:true,classList:{toggle(){}},focus(){},getAttribute(){return null;}});
     const fields=new Map(),element=s=>{if(!fields.has(s))fields.set(s,blank());return fields.get(s);};
     const form={querySelector:element,querySelectorAll:()=>[],addEventListener:(event,fn)=>submit=fn};
-    for(const [s,v] of Object.entries(demo?{'#cm-name':'Fixture','#cm-phone':'9185550123','#cm-trade':'HVAC'}:{'[name="name"]':'Fixture','[name="business"]':'Fictional HVAC','[name="trade"]':'HVAC','[name="phone"]':'9185550123'}))element(s).value=v;
+    for(const [s,v] of Object.entries(demo?{'#cm-name':'Fixture','#cm-phone':'9185550123','#cm-trade':'HVAC'}:{'[name="name"]':'Fixture','[name="business"]':'Fictional HVAC','[name="trade"]':'HVAC','[name="phone"]':'9185550123','[name="item"]':'front-door'}))element(s).value=v;
     element('#cm-consent').checked=true;
     const attribution={source:'newsletter',medium:'email',landing_page:'/industries/hvac'};
     const context=vm.createContext({Date,Math,JSON,sessionStorage:{getItem(){},setItem(){},removeItem(){}},
@@ -113,26 +113,58 @@ for (const unsafe of ['__proto__','constructor','unlisted']) test(`unknown trade
   assert.equal(trade.value,'');assert.equal(language.search,'?need=phone');
 });
 
-function startWithPlan(lang, search) {
+function itemOptions(lang) {
+  const form=readFileSync(new URL('../src/partials/lead-form'+(lang?'.es':'')+'.html',import.meta.url),'utf8');
+  const select=form.match(/<select class="gs-select" id="lf-item" name="item" required>([\s\S]*?)<\/select>/);
+  assert.ok(select,'the form has one required item select');
+  assert.match(form,/<label for="lf-item">/);
+  return [...select[1].matchAll(/<option value="([^"]*)">([^<]*)<\/option>/g)].map(m=>[m[1],m[2]]);
+}
+function startWith(lang, search) {
   const code=readFileSync(new URL('../src/pages/'+lang+'start.html',import.meta.url),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
-  const pill={lastChild:{textContent:''}},intro={textContent:''},switcher={search:''},checks={html:'',insertAdjacentHTML(_,h){this.html+=h;}};
-  vm.runInNewContext(code,{URLSearchParams,window:{location:{search}},document:{getElementById:id=>id==='start-context'?pill:intro,
-    querySelector:s=>s.includes('.gs-checks')?checks:null,querySelectorAll:()=>[switcher]}});
-  return {pill:pill.lastChild.textContent,intro:intro.textContent,checks:checks.html,search:switcher.search};
+  const pill={lastChild:{textContent:''}},intro={textContent:''},item={value:''},switcher={search:''};
+  vm.runInNewContext(code,{URLSearchParams,window:{location:{search}},document:{getElementById:id=>({'start-context':pill,'start-intro':intro,'lf-item':item})[id]||null,
+    querySelector:()=>null,querySelectorAll:()=>[switcher]}});
+  return {pill:pill.lastChild.textContent,intro:intro.textContent,item:item.value,search:switcher.search};
 }
 for (const lang of ['', 'es/']) {
-  test(`${lang || 'en/'} every plan button on the pricing page reaches the form with that plan ticked`,()=>{
+  test(`${lang || 'en/'} the form asks which plan, starts blank and offers every id the backend knows`,()=>{
+    const options=itemOptions(lang);
+    assert.deepEqual(options.map(o=>o[0]),['','google-listing','front-door','growth','website','look','other']);
+    assert.ok(options.every(o=>o[1].trim()));
+  });
+  test(`${lang || 'en/'} every plan button on the pricing page reaches the form with that plan picked`,()=>{
     const html=readFileSync(new URL('../src/pages/'+lang+'pricing.html',import.meta.url),'utf8');
     const plans=[...new Set([...html.matchAll(/start\?plan=([a-z-]+)"/g)].map(m=>m[1]))];
     assert.deepEqual(plans.sort(),['front-door','google-listing','growth','website']);
-    for (const [plan,name] of [['google-listing','Google Listing'],['front-door','Front Door'],['growth','Front Door + Growth'],['website','Website only']]) {
-      const page=startWithPlan(lang,'?plan='+plan);
-      assert.match(page.checks,new RegExp('name="needs" value="Plan: '+name.replace('+','\\+')+'" checked'));
-      assert.ok(page.pill.trim()&&page.intro);assert.equal(page.search,'?plan='+plan);
+    const labels=Object.fromEntries(itemOptions(lang));
+    for (const plan of plans) {
+      const page=startWith(lang,'?plan='+plan);
+      assert.equal(page.item,plan);assert.equal(page.pill.trim(),labels[plan]);
+      assert.ok(page.intro);assert.equal(page.search,'?plan='+plan);
     }
   });
   test(`${lang || 'en/'} an unknown plan changes nothing on the form`,()=>{
     for (const bad of ['','?plan=','?plan=__proto__','?plan=constructor','?plan=%3Cimg%20src%3Dx%3E'])
-      assert.deepEqual(startWithPlan(lang,bad),{pill:'',intro:'',checks:'',search:''});
+      assert.deepEqual(startWith(lang,bad),{pill:'',intro:'',item:'',search:''});
+  });
+  test(`${lang || 'en/'} a consulting enquiry arrives as something else`,()=>{
+    assert.equal(startWith(lang,'?need=business-consulting').item,'other');
+  });
+  test(`${lang || 'en/'} an empty choice is refused before anything is sent, then the same form goes through`,async()=>{
+    const code=readFileSync(new URL('../src/partials/footer'+(lang?'.es':'')+'.html',import.meta.url),'utf8').match(/\(function \(\) {\n  var form = document.getElementById\('leadForm'\);[\s\S]*?\n}\)\(\);/)[0];
+    const fields={name:'Fixture',business:'Fictional HVAC',trade:'HVAC',email:'fixture@example.com',phone:'',item:'',company_url:'',problem:'Old site'},posts=[];
+    const button={textContent:'Send',disabled:false,getAttribute(){return null;}},error={textContent:'',hidden:true,focused:false,focus(){this.focused=true;}};
+    let submit;
+    const form={addEventListener:(_,fn)=>submit=fn,querySelectorAll:()=>[],querySelector:s=>{
+      if(s.startsWith('button'))return button;
+      const name=s.match(/\[name="(\w+)"\]/)?.[1];return name in fields?{value:fields[name],checkValidity:()=>true}:null;}};
+    vm.runInNewContext(code,{Date,Math,JSON,sessionStorage:{getItem(){},setItem(){},removeItem(){}},document:{getElementById:id=>id==='leadForm'?form:error},
+      window:{location:{pathname:'/'+lang+'start'},addEventListener(){}},fetch:(_,options)=>{posts.push(JSON.parse(options.body));return Promise.resolve({ok:true});}});
+    submit({preventDefault(){}});
+    assert.equal(posts.length,0);assert.equal(error.hidden,false);assert.ok(error.textContent&&error.focused);assert.equal(button.disabled,false);
+    fields.item='growth';submit({preventDefault(){}});await new Promise(r=>setImmediate(r));
+    assert.equal(posts.length,1);assert.equal(posts[0].item,'growth');assert.equal(posts[0].page,'/'+lang+'start');
+    assert.match(posts[0].problem,/^From: .*Old site$/);assert.equal(error.hidden,true);
   });
 }

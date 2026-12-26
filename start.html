@@ -205,6 +205,7 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239aa4af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat; background-position: right 14px center;
   }
+  #lf-item { white-space: normal; text-overflow: ellipsis; } /* on a phone a long plan wraps instead of cutting its price short */
   .gs-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
   .gs-form .btn { width: 100%; justify-content: center; margin-top: 4px; }
   .gs-fine { font-size: 13px; color: var(--muted); text-align: center; margin: 6px 0 0; }
@@ -679,6 +680,18 @@ nav{view-transition-name:site-nav}
           <input class="gs-input" type="email" id="lf-email" name="email" autocomplete="email" placeholder="you@yourshop.com" />
         </div>
         <div class="gs-field">
+          <label for="lf-item">Which one are you asking about?</label>
+          <select class="gs-select" id="lf-item" name="item" required>
+            <option value="">Pick one</option>
+            <option value="google-listing">Google Listing, $299 a month</option>
+            <option value="front-door">Front Door, $499 a month</option>
+            <option value="growth">Front Door + Growth, $1,750 a month</option>
+            <option value="website">Website only, $1,500</option>
+            <option value="look">Not sure yet. Take a free look first</option>
+            <option value="other">Something else</option>
+          </select>
+        </div>
+        <div class="gs-field">
           <label>What do you need help with?</label>
           <div class="gs-checks">
             <label><input type="checkbox" name="needs" value="Website" /> Website</label>
@@ -715,6 +728,8 @@ if (new URLSearchParams(window.location.search).get('need') === 'business-consul
   document.getElementById('start-intro').textContent = 'Tell us which business process you want to improve. We will talk through fit and scope before quoting a focused review.';
   var choice = document.querySelector('#leadForm input[name="needs"][value="Business consulting / process improvement"]');
   if (choice) choice.checked = true;
+  var itemChoice = document.getElementById('lf-item');
+  if (itemChoice) itemChoice.value = 'other';
   var submit = document.querySelector('#leadForm button[type="submit"]');
   if (submit) { submit.textContent = 'Request a consultation'; submit.setAttribute('data-default-text', submit.textContent); }
   document.querySelectorAll('.lang-switch a').forEach(function (a) { a.search = '?need=business-consulting'; });
@@ -732,14 +747,14 @@ if (request.get('need') === 'phone') {
   document.querySelectorAll('.lang-switch a').forEach(function (a) { a.search = '?need=phone' + (phoneTrades[requestedTrade] ? '&trade=' + requestedTrade : ''); });
 }
 
-// ?plan= from the pricing page: show the plan and tick it. It rides in "needs", so the lead carries it with no new field.
-var plans = {'google-listing': ['Google Listing', 'Google Listing, $299 a month'], 'front-door': ['Front Door', 'Front Door, $499 a month'], growth: ['Front Door + Growth', 'Front Door + Growth, $1,750 a month'], website: ['Website only', 'Website only, $1,500']};
+// ?plan= from the pricing page: show the plan and pick it in the form.
+var plans = {'google-listing': 'Google Listing, $299 a month', 'front-door': 'Front Door, $499 a month', growth: 'Front Door + Growth, $1,750 a month', website: 'Website only, $1,500'};
 var plan = request.get('plan');
 if (Object.prototype.hasOwnProperty.call(plans, plan)) {
-  document.getElementById('start-context').lastChild.textContent = ' ' + plans[plan][1];
+  document.getElementById('start-context').lastChild.textContent = ' ' + plans[plan];
   document.getElementById('start-intro').textContent = 'Nothing is charged here. We look at your site and Google listing first, free. If you need less than this, or nothing at all, we say so.';
-  var checks = document.querySelector('#leadForm .gs-checks');
-  if (checks) checks.insertAdjacentHTML('afterbegin', '<label><input type="checkbox" name="needs" value="Plan: ' + plans[plan][0] + '" checked /> ' + plans[plan][1] + '</label>');
+  var planChoice = document.getElementById('lf-item');
+  if (planChoice) planChoice.value = plan;
   document.querySelectorAll('.lang-switch a').forEach(function (a) { a.search = '?plan=' + plan; });
 }
 </script>
@@ -921,15 +936,17 @@ if (Object.prototype.hasOwnProperty.call(plans, plan)) {
     if (!phone && !email) { return fail('Add a phone number or an email so we have a way to reach you.'); }
     if (phone && !(digits.length === 10 || (digits.length === 11 && digits.charAt(0) === '1'))) { return fail('Enter a 10-digit US phone number.'); }
     if (email && !form.querySelector('[name="email"]').checkValidity()) { return fail('Enter a valid email address.'); }
+    var item = val('item');
+    if (!item) { return fail('Pick which one you are asking about. If you are not sure, pick the free look.'); }
     var sms = form.querySelector('#lf-sms');
     var smsConsent = !!(sms && sms.checked);
     if (smsConsent && !phone) { return fail('Add your phone number to get texts, or untick the text box.'); }
     var needs = Array.prototype.map.call(form.querySelectorAll('input[name="needs"]:checked'), function (c) { return c.value; });
-    // ponytail: page and needs ride inside `problem` so POST /leads needs no new fields; real columns when volume justifies it
+    // needs ride inside `problem`; the page stays there too, for a backend that does not know the item and page fields yet
     var problem = 'From: ' + window.location.pathname + '. ' + (needs.length ? 'Needs: ' + needs.join(', ') + '. ' : '') + val('problem');
     btn.disabled = true; btn.textContent = 'Sending';
     fetch(API, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: name, business: business, trade: trade, phone: phone, email: email, problem: problem, source: 'web_form', attribution: window.kaicoAttribution ? window.kaicoAttribution() : {}, submission_id: requestId(), sms_consent: smsConsent, sms_consent_version: smsConsent ? sms.value : '', sms_consent_lang: 'en' }) })
+      body: JSON.stringify({ name: name, business: business, trade: trade, phone: phone, email: email, problem: problem, item: item, page: window.location.pathname, source: 'web_form', attribution: window.kaicoAttribution ? window.kaicoAttribution() : {}, submission_id: requestId(), sms_consent: smsConsent, sms_consent_version: smsConsent ? sms.value : '', sms_consent_lang: 'en' }) })
       .then(function (r) { if (!r.ok) { throw new Error('status ' + r.status); } try { sessionStorage.removeItem(storageKey); } catch (_) {} track('form_submit'); window.location.href = '/thanks'; })
       .catch(function () { track('form_error'); fail('That did not go through. Call (918) 359-2644 and the receptionist will take your details, or email trey.kaico@gmail.com.'); });
   });
