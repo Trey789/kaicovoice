@@ -687,28 +687,13 @@ nav{view-transition-name:site-nav}
 
 <section class="pr-sec" aria-label="The three sizes">
   <div class="container">
+    <div class="plan-pick" role="group" aria-label="Jump to a plan">
+      <a href="#front-door" aria-current="true">Front Door <b>$499</b></a>
+      <a href="#google-listing">Google Listing <b>$299</b></a>
+      <a href="#growth">Growth <b>$1,750</b></a>
+    </div>
     <div class="plans">
-      <article class="plan">
-        <div class="plan-top"><h2>Front Door + Growth</h2></div>
-        <p class="plan-who">For a shop that wants ads run on top.</p>
-        <div>
-          <p class="plan-price"><b>$1,750</b> a month</p>
-          <p class="plan-plus">plus $1,500 once for the site, plus ad spend paid to Google</p>
-        </div>
-        <p class="plan-year"><span>First year, all in</span><strong>$22,500 + ads</strong></p>
-        <ul>
-          <li>Everything in Front Door</li>
-          <li>Google Ads run for you, with a page for each job type</li>
-          <li>One new or improved page a month</li>
-          <li>Tracking for up to 30 searches</li>
-          <li>A 30-minute call every month</li>
-        </ul>
-        <div class="plan-go">
-          <a href="/start?plan=growth" class="btn btn-ghost btn-start">Start Growth</a>
-          <p class="plan-note">Four clients at a time, because one person runs the ads.</p>
-        </div>
-      </article>
-      <article class="plan plan-hot">
+      <article class="plan plan-hot" id="front-door">
         <div class="plan-top"><h2>Front Door</h2><span class="plan-flag">Start here</span></div>
         <p class="plan-who">Customers find you on Google, see a price and book. You stay on the job.</p>
         <div>
@@ -716,19 +701,22 @@ nav{view-transition-name:site-nav}
           <p class="plan-plus">plus $1,500 once for the site. No listing setup fee.</p>
         </div>
         <p class="plan-year"><span>First year, all in</span><strong>$7,488</strong></p>
-        <ul>
-          <li>Your listing kept right on Google, Bing, Apple Maps and Yelp, with posts, photos and review replies</li>
-          <li>A site of up to 8 pages with your prices on it, built for Google and AI search</li>
-          <li>A quote form and online booking</li>
-          <li>Every request on one job board, with an alert on your phone</li>
-          <li>A monthly check of Google, Maps and ChatGPT, with a one-page report</li>
-        </ul>
         <div class="plan-go">
           <a href="/start?plan=front-door" class="btn btn-start">Start Front Door</a>
           <p class="plan-note">Your site draft is ready within 21 days of getting your photos and details.</p>
         </div>
+        <details class="plan-list" open>
+          <summary>What's included</summary>
+          <ul>
+            <li>Your listing kept right on Google, Bing, Apple Maps and Yelp, with posts, photos and review replies</li>
+            <li>A site of up to 8 pages with your prices on it, built for Google and AI search</li>
+            <li>A quote form and online booking</li>
+            <li>Every request on one job board, with an alert on your phone</li>
+            <li>A monthly check of Google, Maps and ChatGPT, with a one-page report</li>
+          </ul>
+        </details>
       </article>
-      <article class="plan">
+      <article class="plan" id="google-listing">
         <div class="plan-top"><h2>Google Listing</h2></div>
         <p class="plan-who">For a shop that already has a website it likes.</p>
         <div>
@@ -736,17 +724,60 @@ nav{view-transition-name:site-nav}
           <p class="plan-plus">plus $299 once for setup</p>
         </div>
         <p class="plan-year"><span>First year, all in</span><strong>$3,887</strong></p>
-        <ul>
-          <li>The right number, hours and area on Google, Bing, Apple Maps and Yelp</li>
-          <li>Posts, photos and review replies every month</li>
-          <li>A printed QR card that asks for reviews</li>
-        </ul>
         <div class="plan-go">
           <a href="/start?plan=google-listing" class="btn btn-ghost btn-start">Start Google Listing</a>
           <p class="plan-note">Cleaned up within 7 business days of getting access.</p>
         </div>
+        <details class="plan-list" open>
+          <summary>What's included</summary>
+          <ul>
+            <li>The right number, hours and area on Google, Bing, Apple Maps and Yelp</li>
+            <li>Posts, photos and review replies every month</li>
+            <li>A printed QR card that asks for reviews</li>
+          </ul>
+        </details>
+      </article>
+      <article class="plan" id="growth">
+        <div class="plan-top"><h2>Front Door + Growth</h2></div>
+        <p class="plan-who">For a shop that wants ads run on top.</p>
+        <div>
+          <p class="plan-price"><b>$1,750</b> a month</p>
+          <p class="plan-plus">plus $1,500 once for the site, plus ad spend paid to Google</p>
+        </div>
+        <p class="plan-year"><span>First year, all in</span><strong>$22,500 + ads</strong></p>
+        <div class="plan-go">
+          <a href="/start?plan=growth" class="btn btn-ghost btn-start">Start Growth</a>
+          <p class="plan-note">Four clients at a time, because one person runs the ads.</p>
+        </div>
+        <details class="plan-list" open>
+          <summary>What's included</summary>
+          <ul>
+            <li>Everything in Front Door</li>
+            <li>Google Ads run for you, with a page for each job type</li>
+            <li>One new or improved page a month</li>
+            <li>Tracking for up to 30 searches</li>
+            <li>A 30-minute call every month</li>
+          </ul>
+        </details>
       </article>
     </div>
+    <script>
+    (function () { // phones: swipe row with the lists tucked away; computers keep the open grid. 940px matches pricing.css.
+      var row = document.querySelector('.plans'), lists = row.querySelectorAll('.plan-list'), picks = document.querySelectorAll('.plan-pick a');
+      var phone = window.matchMedia('(max-width: 940px)');
+      function at(i) { return row.children[i].offsetLeft - row.children[0].offsetLeft; }
+      function fit() { lists.forEach(function (d) { d.open = !phone.matches; }); }
+      function light() {
+        var now = 0;
+        picks.forEach(function (a, i) { if (Math.abs(at(i) - row.scrollLeft) < Math.abs(at(now) - row.scrollLeft)) now = i; });
+        if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 4) now = picks.length - 1;
+        picks.forEach(function (a, i) { a.setAttribute('aria-current', i === now); });
+      }
+      picks.forEach(function (a, i) { a.addEventListener('click', function (e) { e.preventDefault(); row.scrollTo({ left: at(i) }); }); });
+      row.addEventListener('scroll', light, { passive: true });
+      phone.onchange = fit; fit();
+    })();
+    </script>
   </div>
 </section>
 

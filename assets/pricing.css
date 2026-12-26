@@ -1,4 +1,4 @@
-/* /pricing and /es/pricing: three sizes side by side, Front Door solid lime. Shared tokens live in src/partials/head.html. */
+/* /pricing and /es/pricing: three sizes side by side on a computer, a swipe row on a phone, Front Door solid lime. Shared tokens live in src/partials/head.html. */
 html > body > nav { background: var(--bg); } /* the lime card scrolls under it */
 body #siteFibers { opacity: .25; } /* dimmer than other pages: this one is read, not browsed */
 .pr-hero { padding: 36px 0 32px; }
@@ -50,15 +50,38 @@ body #siteFibers { opacity: .25; } /* dimmer than other pages: this one is read,
 .pr-end .container { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
 .pr-end p { margin: 0; font-size: 20px; line-height: 1.45; flex: 1 1 420px; }
 
+.plan details { border: 0; padding: 0; }
+.plan-pick { display: none; }
+
+/* computers: Growth on the left, Front Door in the middle, the button under the list */
+@media (min-width: 941px) {
+  .plans { reading-flow: grid-rows; }
+  #growth { order: -1; }
+  .plan-go { order: 1; }
+  .plan summary { display: none; }
+}
+/* phones and tablets: a swipe row, Front Door first, the next card peeking in. The script in pricing.html closes the lists here. */
 @media (max-width: 940px) {
-  .plans { grid-template-columns: 1fr; }
-  .plan-hot { order: -1; }
+  body > .sticky-cta { background: var(--bg); } /* the lime card scrolls under it */
+  .plan-pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .plan-pick a { display: grid; place-content: center; justify-items: center; min-height: 58px; padding: 6px 2px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--muted); font-size: 14px; font-weight: 600; line-height: 1.25; text-align: center; text-decoration: none; }
+  .plan-pick b { font-family: 'Bricolage Grotesque'; font-size: 18px; color: var(--ink); }
+  .plan-pick [aria-current="true"] { border-color: var(--signal); box-shadow: inset 0 0 0 1px var(--signal); color: var(--ink); }
+  .plans { display: flex; align-items: flex-start; gap: 12px; margin: 0 -24px; padding: 0 24px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 24px; scrollbar-width: none; }
+  .plans::-webkit-scrollbar { display: none; }
+  .plan, .plan-hot { flex: 0 0 min(86%, max(340px, 50%)); gap: 14px; padding: 22px 20px; scroll-snap-align: start; scroll-margin-top: 130px; } /* 50% keeps the middle card reachable on tablets */
+  .plan-top, .plan-price, .plan-year { flex-wrap: wrap; }
   .plan-who { min-height: 0; }
+  .plan-hot .plan-price b { font-size: 52px; }
+  .plan-go { margin-top: 0; }
+  .plan summary { align-items: center; min-height: 44px; }
+  .plan-hot summary::after { color: var(--ink-on-signal); }
+  .plan ul { margin-top: 8px; }
   .pr-facts { grid-template-columns: 1fr; }
 }
+@media (max-width: 940px) and (prefers-reduced-motion: no-preference) { .plans { scroll-behavior: smooth; } }
 @media (max-width: 740px) {
   .pr-hero { padding: 24px 0 24px; }
-  .plan-hot { padding: 26px 22px; }
   .pr-sec .cmp { font-size: 14px; }
   .pr-sec .cmp th, .pr-sec .cmp td { padding: 12px 6px; }
   .pr-sec .cmp th:first-child { padding-left: 12px; }
