@@ -112,3 +112,27 @@ for (const unsafe of ['__proto__','constructor','unlisted']) test(`unknown trade
   vm.runInNewContext(code,{URLSearchParams,window:{location:{search:'?need=phone&trade='+unsafe}},document:{getElementById:()=>trade,querySelector:()=>phone,querySelectorAll:()=>[language]}});
   assert.equal(trade.value,'');assert.equal(language.search,'?need=phone');
 });
+
+function startWithPlan(lang, search) {
+  const code=readFileSync(new URL('../src/pages/'+lang+'start.html',import.meta.url),'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+  const pill={lastChild:{textContent:''}},intro={textContent:''},switcher={search:''},checks={html:'',insertAdjacentHTML(_,h){this.html+=h;}};
+  vm.runInNewContext(code,{URLSearchParams,window:{location:{search}},document:{getElementById:id=>id==='start-context'?pill:intro,
+    querySelector:s=>s.includes('.gs-checks')?checks:null,querySelectorAll:()=>[switcher]}});
+  return {pill:pill.lastChild.textContent,intro:intro.textContent,checks:checks.html,search:switcher.search};
+}
+for (const lang of ['', 'es/']) {
+  test(`${lang || 'en/'} every plan button on the pricing page reaches the form with that plan ticked`,()=>{
+    const html=readFileSync(new URL('../src/pages/'+lang+'pricing.html',import.meta.url),'utf8');
+    const plans=[...new Set([...html.matchAll(/start\?plan=([a-z-]+)"/g)].map(m=>m[1]))];
+    assert.deepEqual(plans.sort(),['front-door','google-listing','growth','website']);
+    for (const [plan,name] of [['google-listing','Google Listing'],['front-door','Front Door'],['growth','Front Door + Growth'],['website','Website only']]) {
+      const page=startWithPlan(lang,'?plan='+plan);
+      assert.match(page.checks,new RegExp('name="needs" value="Plan: '+name.replace('+','\\+')+'" checked'));
+      assert.ok(page.pill.trim()&&page.intro);assert.equal(page.search,'?plan='+plan);
+    }
+  });
+  test(`${lang || 'en/'} an unknown plan changes nothing on the form`,()=>{
+    for (const bad of ['','?plan=','?plan=__proto__','?plan=constructor','?plan=%3Cimg%20src%3Dx%3E'])
+      assert.deepEqual(startWithPlan(lang,bad),{pill:'',intro:'',checks:'',search:''});
+  });
+}
