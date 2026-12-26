@@ -37,4 +37,15 @@ if (request.get('need') === 'phone') {
   if (tradeChoice && phoneTrades[requestedTrade]) tradeChoice.value = phoneTrades[requestedTrade];
   document.querySelectorAll('.lang-switch a').forEach(function (a) { a.search = '?need=phone' + (phoneTrades[requestedTrade] ? '&trade=' + requestedTrade : ''); });
 }
+
+// ?plan= from the pricing page: show the plan and tick it. It rides in "needs", so the lead carries it with no new field.
+var plans = {'google-listing': ['Google Listing', 'Google Listing, $299 al mes'], 'front-door': ['Front Door', 'Front Door, $499 al mes'], growth: ['Front Door + Growth', 'Front Door + Growth, $1,750 al mes'], website: ['Website only', 'Solo sitio web, $1,500']};
+var plan = request.get('plan');
+if (Object.prototype.hasOwnProperty.call(plans, plan)) {
+  document.getElementById('start-context').lastChild.textContent = ' ' + plans[plan][1];
+  document.getElementById('start-intro').textContent = 'Aquí no se cobra nada. Primero revisamos gratis tu sitio y tu perfil de Google. Si necesitas menos que esto, o nada, te lo decimos.';
+  var checks = document.querySelector('#leadForm .gs-checks');
+  if (checks) checks.insertAdjacentHTML('afterbegin', '<label><input type="checkbox" name="needs" value="Plan: ' + plans[plan][0] + '" checked /> ' + plans[plan][1] + '</label>');
+  document.querySelectorAll('.lang-switch a').forEach(function (a) { a.search = '?plan=' + plan; });
+}
 </script>
