@@ -19,48 +19,13 @@ stylesheet: pricing
 
 <section class="pr-sec" aria-label="Los tres tamaños">
   <div class="container">
+    <div class="plan-pick" role="group" aria-label="Ir a un plan">
+      <a href="#google-listing" aria-current="true">Google Listing <b>$299</b></a>
+      <a href="#front-door">Front Door <b>$499</b></a>
+      <a href="#growth">Growth <b>$1,750</b></a>
+    </div>
     <div class="plans">
-      <article class="plan">
-        <div class="plan-top"><h2>Front Door + Growth</h2></div>
-        <p class="plan-who">Para un negocio que además quiere anuncios.</p>
-        <div>
-          <p class="plan-price"><b>$1,750</b> al mes</p>
-          <p class="plan-plus">más $1,500 una sola vez por el sitio, más la inversión en anuncios que se paga a Google</p>
-        </div>
-        <p class="plan-year"><span>Total primer año</span><strong>$22,500 + anuncios</strong></p>
-        <ul>
-          <li>Todo lo de Front Door</li>
-          <li>Google Ads gestionado por nosotros, con una página para cada tipo de trabajo</li>
-          <li>Una página nueva o mejorada cada mes</li>
-          <li>Seguimiento de hasta 30 búsquedas</li>
-          <li>Una llamada de 30 minutos cada mes</li>
-        </ul>
-        <div class="plan-go">
-          <a href="/es/start?plan=growth" class="btn btn-ghost btn-start">Empezar con Growth</a>
-          <p class="plan-note">Cuatro clientes a la vez, porque una sola persona gestiona los anuncios.</p>
-        </div>
-      </article>
-      <article class="plan plan-hot">
-        <div class="plan-top"><h2>Front Door</h2><span class="plan-flag">Empieza aquí</span></div>
-        <p class="plan-who">Tus clientes te encuentran en Google, ven un precio y reservan. Tú sigues en el trabajo.</p>
-        <div>
-          <p class="plan-price"><b>$499</b> al mes</p>
-          <p class="plan-plus">más $1,500 una sola vez por el sitio. Sin costo de configuración del perfil.</p>
-        </div>
-        <p class="plan-year"><span>Total primer año</span><strong>$7,488</strong></p>
-        <ul>
-          <li>Tu perfil correcto en Google, Bing, Apple Maps y Yelp, con publicaciones, fotos y respuestas a reseñas</li>
-          <li>Un sitio de hasta 8 páginas con tus precios, hecho para Google y la búsqueda con IA</li>
-          <li>Un formulario de cotización y reservas en línea</li>
-          <li>Cada solicitud en un solo tablero de trabajos, con aviso en tu teléfono</li>
-          <li>Una revisión mensual de Google, Maps y ChatGPT, con un informe de una página</li>
-        </ul>
-        <div class="plan-go">
-          <a href="/es/start?plan=front-door" class="btn btn-start">Empezar con Front Door</a>
-          <p class="plan-note">El borrador de tu sitio está listo dentro de 21 días desde que recibimos tus fotos y datos.</p>
-        </div>
-      </article>
-      <article class="plan">
+      <article class="plan" id="google-listing">
         <div class="plan-top"><h2>Google Listing</h2></div>
         <p class="plan-who">Para un negocio que ya tiene un sitio web que le gusta.</p>
         <div>
@@ -68,17 +33,83 @@ stylesheet: pricing
           <p class="plan-plus">más $299 una sola vez por la configuración</p>
         </div>
         <p class="plan-year"><span>Total primer año</span><strong>$3,887</strong></p>
-        <ul>
-          <li>El teléfono, el horario y la zona correctos en Google, Bing, Apple Maps y Yelp</li>
-          <li>Publicaciones, fotos y respuestas a reseñas cada mes</li>
-          <li>Una tarjeta impresa con código QR para pedir reseñas</li>
-        </ul>
         <div class="plan-go">
           <a href="/es/start?plan=google-listing" class="btn btn-ghost btn-start">Empezar con Google Listing</a>
           <p class="plan-note">En orden dentro de 7 días hábiles desde que recibimos el acceso.</p>
         </div>
+        <details class="plan-list" open>
+          <summary>Qué incluye</summary>
+          <ul>
+            <li>El teléfono, el horario y la zona correctos en Google, Bing, Apple Maps y Yelp</li>
+            <li>Publicaciones, fotos y respuestas a reseñas cada mes</li>
+            <li>Una tarjeta impresa con código QR para pedir reseñas</li>
+          </ul>
+        </details>
+      </article>
+      <article class="plan plan-hot" id="front-door">
+        <div class="plan-top"><h2>Front Door</h2><span class="plan-flag">Empieza aquí</span></div>
+        <p class="plan-who">Tus clientes te encuentran en Google, ven un precio y reservan. Tú sigues en el trabajo.</p>
+        <div>
+          <p class="plan-price"><b>$499</b> al mes</p>
+          <p class="plan-plus">más $1,500 una sola vez por el sitio. Sin costo de configuración del perfil.</p>
+        </div>
+        <p class="plan-year"><span>Total primer año</span><strong>$7,488</strong></p>
+        <div class="plan-go">
+          <a href="/es/start?plan=front-door" class="btn btn-start">Empezar con Front Door</a>
+          <p class="plan-note">El borrador de tu sitio está listo dentro de 21 días desde que recibimos tus fotos y datos.</p>
+        </div>
+        <details class="plan-list" open>
+          <summary>Qué incluye</summary>
+          <ul>
+            <li>Tu perfil correcto en Google, Bing, Apple Maps y Yelp, con publicaciones, fotos y respuestas a reseñas</li>
+            <li>Un sitio de hasta 8 páginas con tus precios, hecho para Google y la búsqueda con IA</li>
+            <li>Un formulario de cotización y reservas en línea</li>
+            <li>Cada solicitud en un solo tablero de trabajos, con aviso en tu teléfono</li>
+            <li>Una revisión mensual de Google, Maps y ChatGPT, con un informe de una página</li>
+          </ul>
+        </details>
+      </article>
+      <article class="plan" id="growth">
+        <div class="plan-top"><h2>Front Door + Growth</h2></div>
+        <p class="plan-who">Para un negocio que además quiere anuncios.</p>
+        <div>
+          <p class="plan-price"><b>$1,750</b> al mes</p>
+          <p class="plan-plus">más $1,500 una sola vez por el sitio, más la inversión en anuncios que se paga a Google</p>
+        </div>
+        <p class="plan-year"><span>Total primer año</span><strong>$22,500 + anuncios</strong></p>
+        <div class="plan-go">
+          <a href="/es/start?plan=growth" class="btn btn-ghost btn-start">Empezar con Growth</a>
+          <p class="plan-note">Cuatro clientes a la vez, porque una sola persona gestiona los anuncios.</p>
+        </div>
+        <details class="plan-list" open>
+          <summary>Qué incluye</summary>
+          <ul>
+            <li>Todo lo de Front Door</li>
+            <li>Google Ads gestionado por nosotros, con una página para cada tipo de trabajo</li>
+            <li>Una página nueva o mejorada cada mes</li>
+            <li>Seguimiento de hasta 30 búsquedas</li>
+            <li>Una llamada de 30 minutos cada mes</li>
+          </ul>
+        </details>
       </article>
     </div>
+    <script>
+    (function () { // phones: swipe row with the lists tucked away; computers keep the open grid. 940px matches pricing.css.
+      var row = document.querySelector('.plans'), lists = row.querySelectorAll('.plan-list'), picks = document.querySelectorAll('.plan-pick a');
+      var phone = window.matchMedia('(max-width: 940px)');
+      function at(i) { return row.children[i].offsetLeft - row.children[0].offsetLeft; }
+      function fit() { lists.forEach(function (d) { d.open = !phone.matches; }); }
+      function light() {
+        var now = 0;
+        picks.forEach(function (a, i) { if (Math.abs(at(i) - row.scrollLeft) < Math.abs(at(now) - row.scrollLeft)) now = i; });
+        if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 4) now = picks.length - 1;
+        picks.forEach(function (a, i) { a.setAttribute('aria-current', i === now); });
+      }
+      picks.forEach(function (a, i) { a.addEventListener('click', function (e) { e.preventDefault(); row.scrollTo({ left: at(i) }); }); });
+      row.addEventListener('scroll', light, { passive: true });
+      phone.onchange = fit; fit();
+    })();
+    </script>
   </div>
 </section>
 
@@ -88,17 +119,17 @@ stylesheet: pricing
     <p class="lead" style="margin:0 0 24px;">Los tres mantienen tu perfil correcto y activo cada mes. Estas son las diferencias.</p>
     <div class="cmp-wrap">
       <table class="cmp">
-        <caption class="vh">Qué cambia entre Front Door + Growth, Front Door y Google Listing</caption>
+        <caption class="vh">Qué cambia entre Google Listing, Front Door y Front Door + Growth</caption>
         <thead>
-          <tr><th scope="col">Qué cambia</th><th scope="col">Growth</th><th scope="col" class="hot">Front Door</th><th scope="col">Google Listing</th></tr>
+          <tr><th scope="col">Qué cambia</th><th scope="col">Google Listing</th><th scope="col" class="hot">Front Door</th><th scope="col">Growth</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Un sitio con tus precios, un formulario de cotización y reservas</th><td><span class="yes" aria-hidden="true">✓</span><span class="vh">Sí</span></td><td class="hot"><span class="yes" aria-hidden="true">✓</span><span class="vh">Sí</span></td><td class="no">No</td></tr>
-          <tr><th scope="row">Cada solicitud en un solo tablero, con aviso en tu teléfono</th><td><span class="yes" aria-hidden="true">✓</span><span class="vh">Sí</span></td><td class="hot"><span class="yes" aria-hidden="true">✓</span><span class="vh">Sí</span></td><td class="no">No</td></tr>
-          <tr><th scope="row">Revisión mensual de Google, Maps y ChatGPT</th><td><span class="yes" aria-hidden="true">✓</span><span class="vh">Sí</span></td><td class="hot"><span class="yes" aria-hidden="true">✓</span><span class="vh">Sí</span></td><td class="no">No</td></tr>
-          <tr><th scope="row">Google Ads gestionado por nosotros</th><td><span class="yes" aria-hidden="true">✓</span><span class="vh">Sí</span></td><td class="no hot">No</td><td class="no">No</td></tr>
-          <tr><th scope="row">Una página nueva o mejorada cada mes</th><td><span class="yes" aria-hidden="true">✓</span><span class="vh">Sí</span></td><td class="no hot">No</td><td class="no">No</td></tr>
-          <tr><th scope="row">Una llamada mensual</th><td><span class="yes" aria-hidden="true">✓</span><span class="vh">Sí</span></td><td class="no hot">No</td><td class="no">No</td></tr>
+          <tr><th scope="row">Un sitio con tus precios, un formulario de cotización y reservas</th><td class="no">No</td><td class="hot"><span class="yes" aria-hidden="true">✓</span><span class="vh">Sí</span></td><td><span class="yes" aria-hidden="true">✓</span><span class="vh">Sí</span></td></tr>
+          <tr><th scope="row">Cada solicitud en un solo tablero, con aviso en tu teléfono</th><td class="no">No</td><td class="hot"><span class="yes" aria-hidden="true">✓</span><span class="vh">Sí</span></td><td><span class="yes" aria-hidden="true">✓</span><span class="vh">Sí</span></td></tr>
+          <tr><th scope="row">Revisión mensual de Google, Maps y ChatGPT</th><td class="no">No</td><td class="hot"><span class="yes" aria-hidden="true">✓</span><span class="vh">Sí</span></td><td><span class="yes" aria-hidden="true">✓</span><span class="vh">Sí</span></td></tr>
+          <tr><th scope="row">Google Ads gestionado por nosotros</th><td class="no">No</td><td class="no hot">No</td><td><span class="yes" aria-hidden="true">✓</span><span class="vh">Sí</span></td></tr>
+          <tr><th scope="row">Una página nueva o mejorada cada mes</th><td class="no">No</td><td class="no hot">No</td><td><span class="yes" aria-hidden="true">✓</span><span class="vh">Sí</span></td></tr>
+          <tr><th scope="row">Una llamada mensual</th><td class="no">No</td><td class="no hot">No</td><td><span class="yes" aria-hidden="true">✓</span><span class="vh">Sí</span></td></tr>
         </tbody>
       </table>
     </div>
