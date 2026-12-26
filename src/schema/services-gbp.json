@@ -15,6 +15,16 @@
       "offers": [
         {
           "@type": "Offer",
+          "name": "Google Listing",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "299",
+            "priceCurrency": "USD",
+            "billingDuration": "P1M"
+          }
+        },
+        {
+          "@type": "Offer",
           "name": "Front Door",
           "priceSpecification": {
             "@type": "UnitPriceSpecification",
@@ -41,7 +51,7 @@
           "name": "Can you get me reviews?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We can help you invite customers to leave an honest review after a paid job. The same invitation goes to eligible customers whether they were happy or disappointed. You can follow up on concerns separately. We never buy or write reviews."
+            "text": "You ask, and we make it easy: a printed QR card that opens your Google review page. Offer it to every customer, happy or not. We reply to every review, and we never buy or write them."
           }
         },
         {

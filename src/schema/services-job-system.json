@@ -41,7 +41,7 @@
           "name": "Can my customers pay by card?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Invoices carry a card-payment link through your own Stripe account. The money goes to you directly, and the job marks itself paid when it clears."
+            "text": "Not through the job board. You make a PDF invoice, your customer pays you the way they do now, and you mark the job paid."
           }
         },
         {
@@ -49,7 +49,7 @@
           "name": "Does anything go out without me?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Every customer email is drafted for you and sent only when you tap Approve on your phone. Dismiss it and it never leaves."
+            "text": "No. The job board does not email or text your customers on its own. The one automatic email is the confirmation the booking tool sends when someone books online."
           }
         },
         {

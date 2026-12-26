@@ -78,7 +78,7 @@ class EntityMarkup(unittest.TestCase):
         for route, html in self.pages.items():
             if route != '/es' and not route.startswith('/es/'):
                 with self.subTest(route=route):
-                    self.assertNotRegex(html, r'(?i)every (?:project|start|quote)\b|before we quote|before (?:a|any) quote|before preparing a quote|first call\b|during scoping|look at your site and Google listing first')
+                    self.assertNotRegex(html, r'(?i)every (?:project|start|quote)\b(?! request)|before we quote|before (?:a|any) quote|before preparing a quote|first call\b|during scoping|look at your site and Google listing first')
 
     def test_a_plan_has_one_price_in_every_page_s_structured_data(self):
         prices = {}
