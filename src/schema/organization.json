@@ -48,10 +48,10 @@
     "itemListElement": [
       {
         "@type": "Offer",
-        "name": "Front-door audit (scoping)",
+        "name": "Front-door audit",
         "price": "0",
         "priceCurrency": "USD",
-        "description": "Free scoping audit of your website and Google listing, before any quote."
+        "description": "Free audit of your website and Google listing, when you ask for it."
       },
       {
         "@type": "Offer",

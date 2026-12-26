@@ -205,6 +205,7 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239aa4af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat; background-position: right 14px center;
   }
+  #lf-item { white-space: normal; text-overflow: ellipsis; } /* on a phone a long plan wraps instead of cutting its price short */
   .gs-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
   .gs-form .btn { width: 100%; justify-content: center; margin-top: 4px; }
   .gs-fine { font-size: 13px; color: var(--muted); text-align: center; margin: 6px 0 0; }
@@ -521,10 +522,10 @@ nav{view-transition-name:site-nav}
     "itemListElement": [
       {
         "@type": "Offer",
-        "name": "Front-door audit (scoping)",
+        "name": "Front-door audit",
         "price": "0",
         "priceCurrency": "USD",
-        "description": "Free scoping audit of your website and Google listing, before any quote."
+        "description": "Free audit of your website and Google listing, when you ask for it."
       },
       {
         "@type": "Offer",
@@ -625,7 +626,7 @@ nav{view-transition-name:site-nav}
           "name": "How much should I spend?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We recommend a number after the scoping audit, never before. It depends on your trade's click prices, your service area and what one booked job is worth to you. Anyone who quotes a spend before looking is guessing with your money."
+            "text": "We recommend a number after we have looked at your site and your listing, never before. It depends on your trade's click prices, your service area and what one booked job is worth to you. Anyone who quotes a spend before looking is guessing with your money."
           }
         },
         {
@@ -743,7 +744,7 @@ nav{view-transition-name:site-nav}
 <section>
   <div class="container">
     <h2>What it <span class="em">costs.</span></h2>
-    <p class="lead">Google Ads management comes inside <a href="/services/front-door">Front Door + Growth</a> at $1,750 a month, with everything else Front Door runs; the ad spend you pay Google directly. It is not sold on its own. We recommend a spend only after the scoping audit, never before, because the right number depends on your trade, your area and what one job is worth to you.</p>
+    <p class="lead">Google Ads management comes inside <a href="/services/front-door">Front Door + Growth</a> at $1,750 a month, with everything else Front Door runs; the ad spend you pay Google directly. It is not sold on its own. We recommend a spend only after we have looked at your site and your listing, never before, because the right number depends on your trade, your area and what one job is worth to you.</p>
     <p style="margin-top:20px;"><a href="/pricing" class="btn btn-ghost">See pricing</a></p>
   </div>
 </section>
@@ -766,7 +767,7 @@ nav{view-transition-name:site-nav}
   <div class="container-narrow">
     <h2>Frequently <span class="em">asked.</span></h2>
     <div style="margin-top:32px;">
-      <details><summary>How much should I spend?</summary><p>We recommend a number after the scoping audit, never before. It depends on your trade's click prices, your service area and what one booked job is worth to you. Anyone who quotes a spend before looking is guessing with your money.</p></details>
+      <details><summary>How much should I spend?</summary><p>We recommend a number after we have looked at your site and your listing, never before. It depends on your trade's click prices, your service area and what one booked job is worth to you. Anyone who quotes a spend before looking is guessing with your money.</p></details>
       <details><summary>Do I own the account?</summary><p>Yes. The ad account is yours, Google bills the media to you directly, and the campaign history stays with you if we ever part ways.</p></details>
       <details><summary>Google Ads or Local Services Ads?</summary><p>Growth runs regular Google search ads. Local Services Ads need Google's screening and sit above regular ads for some trades. They are not part of Growth; if they fit your trade, we quote the setup separately.</p></details>
       <details><summary>How do I know it works?</summary><p>Calls and bookings, reconciled against your calendar, in the monthly report. Not impressions, not clicks. If the ads are not producing booked jobs, we say so and change them or stop.</p></details>
@@ -950,6 +951,8 @@ nav{view-transition-name:site-nav}
     }
     return submissionId;
   }
+  // The backend keeps the first post with an id and ignores the next, so a form that was changed is a new request.
+  form.addEventListener('input', function () { submissionId = null; try { sessionStorage.removeItem(storageKey); } catch (_) {} });
   function val(n) { var el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ''; }
   function fail(msg) { if (err) { err.textContent = msg; err.hidden = false; err.focus(); } btn.disabled = false; btn.textContent = btn.getAttribute('data-default-text') || 'Start my project'; }
   function track(name) { if (typeof gtag === 'function') gtag('event', name); }
@@ -963,15 +966,17 @@ nav{view-transition-name:site-nav}
     if (!phone && !email) { return fail('Add a phone number or an email so we have a way to reach you.'); }
     if (phone && !(digits.length === 10 || (digits.length === 11 && digits.charAt(0) === '1'))) { return fail('Enter a 10-digit US phone number.'); }
     if (email && !form.querySelector('[name="email"]').checkValidity()) { return fail('Enter a valid email address.'); }
+    var item = val('item');
+    if (!item) { return fail('Pick which one you are asking about. If you are not sure, pick the free look.'); }
     var sms = form.querySelector('#lf-sms');
     var smsConsent = !!(sms && sms.checked);
     if (smsConsent && !phone) { return fail('Add your phone number to get texts, or untick the text box.'); }
     var needs = Array.prototype.map.call(form.querySelectorAll('input[name="needs"]:checked'), function (c) { return c.value; });
-    // ponytail: page and needs ride inside `problem` so POST /leads needs no new fields; real columns when volume justifies it
-    var problem = 'From: ' + window.location.pathname + '. ' + (needs.length ? 'Needs: ' + needs.join(', ') + '. ' : '') + val('problem');
+    // needs ride inside `problem`; the page and the plan stand there too, for a backend that does not know the item and page fields yet
+    var problem = 'From: ' + window.location.pathname + '. Wants: ' + item + '. ' + (needs.length ? 'Needs: ' + needs.join(', ') + '. ' : '') + val('problem');
     btn.disabled = true; btn.textContent = 'Sending';
     fetch(API, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: name, business: business, trade: trade, phone: phone, email: email, problem: problem, source: 'web_form', attribution: window.kaicoAttribution ? window.kaicoAttribution() : {}, submission_id: requestId(), sms_consent: smsConsent, sms_consent_version: smsConsent ? sms.value : '', sms_consent_lang: 'en' }) })
+      body: JSON.stringify({ name: name, business: business, trade: trade, phone: phone, email: email, problem: problem, item: item, page: window.location.pathname, source: 'web_form', attribution: window.kaicoAttribution ? window.kaicoAttribution() : {}, submission_id: requestId(), sms_consent: smsConsent, sms_consent_version: smsConsent ? sms.value : '', sms_consent_lang: 'en' }) })
       .then(function (r) { if (!r.ok) { throw new Error('status ' + r.status); } try { sessionStorage.removeItem(storageKey); } catch (_) {} track('form_submit'); window.location.href = '/thanks'; })
       .catch(function () { track('form_error'); fail('That did not go through. Call (918) 359-2644 and the receptionist will take your details, or email trey.kaico@gmail.com.'); });
   });

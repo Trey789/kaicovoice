@@ -56,7 +56,8 @@ class LocalGrowth(unittest.TestCase):
             self.assertEqual(len(rows), 3)
             self.assertEqual(html.count('class="btn btn-signal"'), 1)
             self.assertIn('href="https://cal.com/kaicovoice/demo"', articles[1])
-            intake = '/es#start' if route.startswith('/es/') else '/#start'
+            # The home page form asks which plan, and none of the plans is a pilot package.
+            intake = '/es/start?plan=other' if route.startswith('/es/') else '/start?plan=other'
             for i, ((name, setup, monthly), card, row) in enumerate(zip(expected, articles, rows)):
                 with self.subTest(route=route, name=name):
                     self.assertIn(f'>{name}</h2>', card)

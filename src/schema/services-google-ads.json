@@ -33,7 +33,7 @@
           "name": "How much should I spend?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We recommend a number after the scoping audit, never before. It depends on your trade's click prices, your service area and what one booked job is worth to you. Anyone who quotes a spend before looking is guessing with your money."
+            "text": "We recommend a number after we have looked at your site and your listing, never before. It depends on your trade's click prices, your service area and what one booked job is worth to you. Anyone who quotes a spend before looking is guessing with your money."
           }
         },
         {

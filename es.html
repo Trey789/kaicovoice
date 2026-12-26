@@ -205,6 +205,7 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239aa4af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat; background-position: right 14px center;
   }
+  #lf-item { white-space: normal; text-overflow: ellipsis; } /* on a phone a long plan wraps instead of cutting its price short */
   .gs-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
   .gs-form .btn { width: 100%; justify-content: center; margin-top: 4px; }
   .gs-fine { font-size: 13px; color: var(--muted); text-align: center; margin: 6px 0 0; }
@@ -764,7 +765,7 @@ nav{view-transition-name:site-nav}
     <h2 style="text-align:center;">Inicia tu <span class="em">proyecto.</span></h2>
     <p class="lead" style="text-align:center;margin:0 auto 8px;">Cuéntanos qué necesitas y qué no está funcionando. Revisaremos tu solicitud y daremos un primer vistazo a cómo te encuentran y contactan tus clientes. Si podemos ayudarte, hablaremos de tus objetivos antes de preparar una cotización.</p>
     <div class="card gs-card reveal">
-      <form class="gs-form" id="leadForm" novalidate>
+      <form class="gs-form" id="leadForm" method="post" novalidate>
         <div class="gs-row">
           <div class="gs-field">
             <label for="lf-name">Tu nombre</label>
@@ -802,6 +803,18 @@ nav{view-transition-name:site-nav}
           <input class="gs-input" type="email" id="lf-email" name="email" autocomplete="email" placeholder="tu@negocio.com" />
         </div>
         <div class="gs-field">
+          <label for="lf-item">¿Por cuál preguntas?</label>
+          <select class="gs-select" id="lf-item" name="item" required>
+            <option value="">Selecciona una opción</option>
+            <option value="google-listing">Google Listing, $299 al mes</option>
+            <option value="front-door">Front Door, $499 al mes</option>
+            <option value="growth">Front Door + Growth, $1,750 al mes</option>
+            <option value="website">Solo sitio web, $1,500</option>
+            <option value="look">Aún no sé. Primero una revisión gratis</option>
+            <option value="other">Otra cosa</option>
+          </select>
+        </div>
+        <div class="gs-field">
           <label>¿En qué necesitas ayuda?</label>
           <div class="gs-checks">
             <label><input type="checkbox" name="needs" value="Website" /> Sitio web</label>
@@ -824,6 +837,7 @@ nav{view-transition-name:site-nav}
         <div class="gs-field">
           <label class="gs-sms"><input type="checkbox" id="lf-sms" name="sms_consent" value="2026-10-18" /> Envíenme mensajes de texto sobre mi solicitud a este número. Pueden aplicarse tarifas de mensajes y datos. Responde STOP para darte de baja. <span class="opt">(opcional)</span></label>
         </div>
+        <noscript><p class="gs-error">Este formulario necesita JavaScript activado. Llama al <a href="tel:+19183592644">(918) 359-2644</a> o escribe a <a href="mailto:trey.kaico@gmail.com">trey.kaico@gmail.com</a>.</p></noscript>
         <p id="lf-error" class="gs-error" role="alert" tabindex="-1" hidden></p>
         <button type="submit" class="btn btn-signal btn-lg">Iniciar mi proyecto</button>
         <p class="gs-consent">Kaico Voice, un servicio de Kaico LLC, puede llamarte o enviarte correos electrónicos sobre tu solicitud. Enviar este formulario no te inscribe para recibir mensajes de texto, a menos que marques la casilla de mensajes. Consulta nuestra <a href="/es/privacy">política de privacidad</a> y nuestros <a href="/es/terms">términos</a>.</p>
@@ -1008,6 +1022,8 @@ nav{view-transition-name:site-nav}
     }
     return submissionId;
   }
+  // The backend keeps the first post with an id and ignores the next, so a form that was changed is a new request.
+  form.addEventListener('input', function () { submissionId = null; try { sessionStorage.removeItem(storageKey); } catch (_) {} });
   function val(n) { var el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ''; }
   function fail(msg) { if (err) { err.textContent = msg; err.hidden = false; err.focus(); } btn.disabled = false; btn.textContent = btn.getAttribute('data-default-text') || 'Iniciar mi proyecto'; }
   function track(name) { if (typeof gtag === 'function') gtag('event', name); }
@@ -1021,15 +1037,17 @@ nav{view-transition-name:site-nav}
     if (!phone && !email) { return fail('Agrega un teléfono o correo electrónico para que podamos contactarte.'); }
     if (phone && !(digits.length === 10 || (digits.length === 11 && digits.charAt(0) === '1'))) { return fail('Ingresa un número de teléfono de EE. UU. de 10 dígitos.'); }
     if (email && !form.querySelector('[name="email"]').checkValidity()) { return fail('Ingresa un correo electrónico válido.'); }
+    var item = val('item');
+    if (!item) { return fail('Selecciona por cuál preguntas. Si no sabes, elige la revisión gratis.'); }
     var sms = form.querySelector('#lf-sms');
     var smsConsent = !!(sms && sms.checked);
     if (smsConsent && !phone) { return fail('Agrega tu número de teléfono para recibir mensajes, o desmarca la casilla de mensajes.'); }
     var needs = Array.prototype.map.call(form.querySelectorAll('input[name="needs"]:checked'), function (c) { return c.value; });
-    // ponytail: page and needs ride inside `problem` so POST /leads needs no new fields; real columns when volume justifies it
-    var problem = 'From: ' + window.location.pathname + '. Preferred language: Spanish. ' + (needs.length ? 'Needs: ' + needs.join(', ') + '. ' : '') + val('problem');
+    // needs ride inside `problem`; the page and the plan stand there too, for a backend that does not know the item and page fields yet
+    var problem = 'From: ' + window.location.pathname + '. Preferred language: Spanish. Wants: ' + item + '. ' + (needs.length ? 'Needs: ' + needs.join(', ') + '. ' : '') + val('problem');
     btn.disabled = true; btn.textContent = 'Enviando';
     fetch(API, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: name, business: business, trade: trade, phone: phone, email: email, problem: problem, source: 'web_form', attribution: window.kaicoAttribution ? window.kaicoAttribution() : {}, submission_id: requestId(), sms_consent: smsConsent, sms_consent_version: smsConsent ? sms.value : '', sms_consent_lang: 'es' }) })
+      body: JSON.stringify({ name: name, business: business, trade: trade, phone: phone, email: email, problem: problem, item: item, page: window.location.pathname, source: 'web_form', attribution: window.kaicoAttribution ? window.kaicoAttribution() : {}, submission_id: requestId(), sms_consent: smsConsent, sms_consent_version: smsConsent ? sms.value : '', sms_consent_lang: 'es' }) })
       .then(function (r) { if (!r.ok) { throw new Error('status ' + r.status); } try { sessionStorage.removeItem(storageKey); } catch (_) {} track('form_submit'); window.location.href = '/es/thanks'; })
       .catch(function () { track('form_error'); fail('No se pudo enviar. Llama al (918) 359-2644 para dejar tus datos o escribe a trey.kaico@gmail.com.'); });
   });
