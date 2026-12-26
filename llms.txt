@@ -13,7 +13,7 @@
 - [Google Listing, Website and Online Booking | Kaico Voice](https://www.kaicovoice.com/services/front-door): Front Door: Google listing management plus a site of up to 8 pages built for Google and AI search, with online booking and a job system. $499 per month plus $1,500 for the site.
 - [After-Hours Answering Service for the Trades | Kaico Voice](https://www.kaicovoice.com/services/phone): Reference page: Kaico Voice no longer sells phone answering to new clients. What an answering service does and what to test before buying one.
 - [Contractor Website Design | Kaico Voice](https://www.kaicovoice.com/services/websites): Website builds with contact and quote-request paths.
-- [Job System for Trade Shops | Kaico Voice](https://www.kaicovoice.com/services/job-system): Jobs, quotes, invoices and customer email workflow.
+- [Job System for Trade Shops | Kaico Voice](https://www.kaicovoice.com/services/job-system): One jobs board for quote requests and bookings, with phone alerts, quotes and PDF invoices.
 - [Google Business Profile Optimization | Kaico Voice](https://www.kaicovoice.com/services/google-business-profile): Google Business Profile setup and ongoing care.
 - [Google Ads Management for Contractors | Kaico Voice](https://www.kaicovoice.com/services/google-ads): Managed search and call advertising; ad spend is separate.
 - [AI Automation and Business Consulting in Tulsa | Kaico Voice](https://www.kaicovoice.com/services/business-consulting): Business and AI automation consulting in Tulsa. A workflow map for one process, with implementation quoted separately.
@@ -45,7 +45,7 @@
 - [Perfil de Google, sitio web y reservas | Kaico Voice](https://www.kaicovoice.com/es/services/front-door): Front Door: gestión del perfil de Google más un sitio de hasta 8 páginas hecho para Google y la búsqueda con IA, con reservas en línea y sistema de trabajos. $499 al mes más $1,500 por el sitio.
 - [Teléfono fuera de horario para oficios | Kaico Voice](https://www.kaicovoice.com/es/services/phone): Página de referencia: Kaico Voice ya no vende atención telefónica a clientes nuevos. Qué hace un servicio de atención y qué probar antes de contratar uno.
 - [Diseño de sitios web para contratistas | Kaico Voice](https://www.kaicovoice.com/es/services/websites): Creación de sitios web con opciones de contacto y solicitud de cotización.
-- [Sistema de trabajos para negocios de oficios | Kaico Voice](https://www.kaicovoice.com/es/services/job-system): Gestión de trabajos, cotizaciones, facturas y correos a clientes.
+- [Sistema de trabajos para negocios de oficios | Kaico Voice](https://www.kaicovoice.com/es/services/job-system): Un tablero para solicitudes y reservas, con avisos en el teléfono, cotizaciones y facturas en PDF.
 - [Optimización del Perfil de Negocio de Google | Kaico Voice](https://www.kaicovoice.com/es/services/google-business-profile): Configuración y mantenimiento del Perfil de Negocio de Google.
 - [Administración de Google Ads para contratistas | Kaico Voice](https://www.kaicovoice.com/es/services/google-ads): Gestión de anuncios de búsqueda y llamadas; inversión publicitaria aparte.
 - [Consultoría de automatización en Tulsa | Kaico Voice](https://www.kaicovoice.com/es/services/business-consulting): Consultoría de automatización en Tulsa. Mapa de un proceso y plan de mejoras con implementación por separado.
