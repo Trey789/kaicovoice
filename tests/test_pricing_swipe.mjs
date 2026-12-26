@@ -19,11 +19,12 @@ function open(html, phone) {
 
 for (const lang of ['', 'es/']) {
   const html = page(lang), name = lang || 'en/';
-  test(`${name} Front Door comes first, and each price button matches its card`, () => {
+  test(`${name} prices go up from left to right, in the buttons, the cards and the table`, () => {
     const cards = [...html.matchAll(/<article class="plan[^"]*" id="([a-z-]+)">[\s\S]*?class="plan-price"><b>([^<]+)<[\s\S]*?<\/article>/g)].map(m => [m[1], m[2]]);
     const picks = [...html.matchAll(/<a href="#([a-z-]+)"[^>]*>[^<]+<b>([^<]+)<\/b><\/a>/g)].map(m => [m[1], m[2]]);
-    assert.deepEqual(cards, [['front-door', '$499'], ['google-listing', '$299'], ['growth', '$1,750']]);
+    assert.deepEqual(cards, [['google-listing', '$299'], ['front-door', '$499'], ['growth', '$1,750']]);
     assert.deepEqual(picks, cards);
+    assert.deepEqual([...html.matchAll(/<th scope="col"[^>]*>([^<]+)</g)].map(m => m[1]).slice(1), ['Google Listing', 'Front Door', 'Growth']);
   });
   test(`${name} every list is open in the page itself, so nothing is lost without scripts`, () => {
     assert.equal([...html.matchAll(/<details class="plan-list" open>/g)].length, 3);

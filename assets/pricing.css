@@ -53,14 +53,12 @@ body #siteFibers { opacity: .25; } /* dimmer than other pages: this one is read,
 .plan details { border: 0; padding: 0; }
 .plan-pick { display: none; }
 
-/* computers: Growth on the left, Front Door in the middle, the button under the list */
+/* computers: the button goes under the list */
 @media (min-width: 941px) {
-  .plans { reading-flow: grid-rows; }
-  #growth { order: -1; }
   .plan-go { order: 1; }
   .plan summary { display: none; }
 }
-/* phones and tablets: a swipe row, Front Door first, the next card peeking in. The script in pricing.html closes the lists here. */
+/* phones and tablets: a swipe row, the next card peeking in. The script in pricing.html closes the lists here. */
 @media (max-width: 940px) {
   body > .sticky-cta { background: var(--bg); } /* the lime card scrolls under it */
   .plan-pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }

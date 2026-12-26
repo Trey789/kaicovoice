@@ -688,11 +688,32 @@ nav{view-transition-name:site-nav}
 <section class="pr-sec" aria-label="The three sizes">
   <div class="container">
     <div class="plan-pick" role="group" aria-label="Jump to a plan">
-      <a href="#front-door" aria-current="true">Front Door <b>$499</b></a>
-      <a href="#google-listing">Google Listing <b>$299</b></a>
+      <a href="#google-listing" aria-current="true">Google Listing <b>$299</b></a>
+      <a href="#front-door">Front Door <b>$499</b></a>
       <a href="#growth">Growth <b>$1,750</b></a>
     </div>
     <div class="plans">
+      <article class="plan" id="google-listing">
+        <div class="plan-top"><h2>Google Listing</h2></div>
+        <p class="plan-who">For a shop that already has a website it likes.</p>
+        <div>
+          <p class="plan-price"><b>$299</b> a month</p>
+          <p class="plan-plus">plus $299 once for setup</p>
+        </div>
+        <p class="plan-year"><span>First year, all in</span><strong>$3,887</strong></p>
+        <div class="plan-go">
+          <a href="/start?plan=google-listing" class="btn btn-ghost btn-start">Start Google Listing</a>
+          <p class="plan-note">Cleaned up within 7 business days of getting access.</p>
+        </div>
+        <details class="plan-list" open>
+          <summary>What's included</summary>
+          <ul>
+            <li>The right number, hours and area on Google, Bing, Apple Maps and Yelp</li>
+            <li>Posts, photos and review replies every month</li>
+            <li>A printed QR card that asks for reviews</li>
+          </ul>
+        </details>
+      </article>
       <article class="plan plan-hot" id="front-door">
         <div class="plan-top"><h2>Front Door</h2><span class="plan-flag">Start here</span></div>
         <p class="plan-who">Customers find you on Google, see a price and book. You stay on the job.</p>
@@ -713,27 +734,6 @@ nav{view-transition-name:site-nav}
             <li>A quote form and online booking</li>
             <li>Every request on one job board, with an alert on your phone</li>
             <li>A monthly check of Google, Maps and ChatGPT, with a one-page report</li>
-          </ul>
-        </details>
-      </article>
-      <article class="plan" id="google-listing">
-        <div class="plan-top"><h2>Google Listing</h2></div>
-        <p class="plan-who">For a shop that already has a website it likes.</p>
-        <div>
-          <p class="plan-price"><b>$299</b> a month</p>
-          <p class="plan-plus">plus $299 once for setup</p>
-        </div>
-        <p class="plan-year"><span>First year, all in</span><strong>$3,887</strong></p>
-        <div class="plan-go">
-          <a href="/start?plan=google-listing" class="btn btn-ghost btn-start">Start Google Listing</a>
-          <p class="plan-note">Cleaned up within 7 business days of getting access.</p>
-        </div>
-        <details class="plan-list" open>
-          <summary>What's included</summary>
-          <ul>
-            <li>The right number, hours and area on Google, Bing, Apple Maps and Yelp</li>
-            <li>Posts, photos and review replies every month</li>
-            <li>A printed QR card that asks for reviews</li>
           </ul>
         </details>
       </article>
@@ -787,17 +787,17 @@ nav{view-transition-name:site-nav}
     <p class="lead" style="margin:0 0 24px;">All three keep your listing right and active every month. These are the differences.</p>
     <div class="cmp-wrap">
       <table class="cmp">
-        <caption class="vh">What changes between Front Door + Growth, Front Door and Google Listing</caption>
+        <caption class="vh">What changes between Google Listing, Front Door and Front Door + Growth</caption>
         <thead>
-          <tr><th scope="col">What changes</th><th scope="col">Growth</th><th scope="col" class="hot">Front Door</th><th scope="col">Google Listing</th></tr>
+          <tr><th scope="col">What changes</th><th scope="col">Google Listing</th><th scope="col" class="hot">Front Door</th><th scope="col">Growth</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">A site with your prices, a quote form and booking</th><td><span class="yes" aria-hidden="true">✓</span><span class="vh">Yes</span></td><td class="hot"><span class="yes" aria-hidden="true">✓</span><span class="vh">Yes</span></td><td class="no">No</td></tr>
-          <tr><th scope="row">Every request on one job board, with a phone alert</th><td><span class="yes" aria-hidden="true">✓</span><span class="vh">Yes</span></td><td class="hot"><span class="yes" aria-hidden="true">✓</span><span class="vh">Yes</span></td><td class="no">No</td></tr>
-          <tr><th scope="row">Monthly check of Google, Maps and ChatGPT</th><td><span class="yes" aria-hidden="true">✓</span><span class="vh">Yes</span></td><td class="hot"><span class="yes" aria-hidden="true">✓</span><span class="vh">Yes</span></td><td class="no">No</td></tr>
-          <tr><th scope="row">Google Ads run for you</th><td><span class="yes" aria-hidden="true">✓</span><span class="vh">Yes</span></td><td class="no hot">No</td><td class="no">No</td></tr>
-          <tr><th scope="row">A new or improved page every month</th><td><span class="yes" aria-hidden="true">✓</span><span class="vh">Yes</span></td><td class="no hot">No</td><td class="no">No</td></tr>
-          <tr><th scope="row">A monthly call</th><td><span class="yes" aria-hidden="true">✓</span><span class="vh">Yes</span></td><td class="no hot">No</td><td class="no">No</td></tr>
+          <tr><th scope="row">A site with your prices, a quote form and booking</th><td class="no">No</td><td class="hot"><span class="yes" aria-hidden="true">✓</span><span class="vh">Yes</span></td><td><span class="yes" aria-hidden="true">✓</span><span class="vh">Yes</span></td></tr>
+          <tr><th scope="row">Every request on one job board, with a phone alert</th><td class="no">No</td><td class="hot"><span class="yes" aria-hidden="true">✓</span><span class="vh">Yes</span></td><td><span class="yes" aria-hidden="true">✓</span><span class="vh">Yes</span></td></tr>
+          <tr><th scope="row">Monthly check of Google, Maps and ChatGPT</th><td class="no">No</td><td class="hot"><span class="yes" aria-hidden="true">✓</span><span class="vh">Yes</span></td><td><span class="yes" aria-hidden="true">✓</span><span class="vh">Yes</span></td></tr>
+          <tr><th scope="row">Google Ads run for you</th><td class="no">No</td><td class="no hot">No</td><td><span class="yes" aria-hidden="true">✓</span><span class="vh">Yes</span></td></tr>
+          <tr><th scope="row">A new or improved page every month</th><td class="no">No</td><td class="no hot">No</td><td><span class="yes" aria-hidden="true">✓</span><span class="vh">Yes</span></td></tr>
+          <tr><th scope="row">A monthly call</th><td class="no">No</td><td class="no hot">No</td><td><span class="yes" aria-hidden="true">✓</span><span class="vh">Yes</span></td></tr>
         </tbody>
       </table>
     </div>
