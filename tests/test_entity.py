@@ -73,6 +73,14 @@ class EntityMarkup(unittest.TestCase):
             self.assertNotRegex(self.pages[route].split('<main id="main">')[1].split('</main>')[0],
                                 r'(?i)receptionist|recepcionista|\$900|\$450')
 
+    def test_no_changed_english_page_says_a_look_or_a_talk_always_comes_before_the_price(self):
+        """A plan's price can be sent on its own, so the free look has to be something you ask for."""
+        routes = ['/', '/start', '/thanks', '/pricing', '/tools/after-hours-coverage-checker']
+        routes += ['/industries/' + t for t in ('plumbing', 'hvac', 'electrical', 'roofing', 'restoration', 'truck-repair')]
+        for route in routes:
+            with self.subTest(route=route):
+                self.assertNotRegex(self.pages[route], r'(?i)every (?:project|start|quote)\b|before we quote|before a quote|before preparing a quote|look at your site and Google listing first')
+
     def test_about_pages_reference_the_company_and_display_verified_details(self):
         pages = {k for k, nodes in self.nodes.items() if any(n['@type'] == 'AboutPage' for n in nodes)}
         self.assertEqual(pages, {'/about', '/es/about'})

@@ -9,7 +9,7 @@ canonical: /start
       <div style="max-width:660px;margin:0 auto;">
         <span class="pill" id="start-context"><i></i> Free front-door audit</span>
         <h1>Tell us what your business <span class="em">needs.</span></h1>
-        <p class="lead" id="start-intro">Share what is going wrong. We will review your request and take a first look at your online front door. If we are a fit, we will talk through your goals before preparing a quote.</p>
+        <p class="lead" id="start-intro">Share what is going wrong. We reply by email. If you want a free look at your site and Google listing before you decide, say so in the form.</p>
       </div>
       {{lead_form}}
     </div>
@@ -45,7 +45,7 @@ var plans = {'google-listing': 'Google Listing, $299 a month', 'front-door': 'Fr
 var plan = request.get('plan');
 if (Object.prototype.hasOwnProperty.call(plans, plan)) {
   document.getElementById('start-context').lastChild.textContent = ' ' + plans[plan];
-  document.getElementById('start-intro').textContent = 'Nothing is charged here. We look at your site and Google listing first, free. If you need less than this, or nothing at all, we say so.';
+  document.getElementById('start-intro').textContent = 'Nothing is charged here. We reply by email. If you want a free look at your site and Google listing before you decide, say so in the box below.';
   var planChoice = document.getElementById('lf-item');
   if (planChoice) planChoice.value = plan;
   document.querySelectorAll('.lang-switch a').forEach(function (a) { a.search = '?plan=' + plan; });
