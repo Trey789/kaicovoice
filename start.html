@@ -522,10 +522,10 @@ nav{view-transition-name:site-nav}
     "itemListElement": [
       {
         "@type": "Offer",
-        "name": "Front-door audit (scoping)",
+        "name": "Front-door audit",
         "price": "0",
         "priceCurrency": "USD",
-        "description": "Free scoping audit of your website and Google listing, before any quote."
+        "description": "Free audit of your website and Google listing, when you ask for it."
       },
       {
         "@type": "Offer",
@@ -642,7 +642,7 @@ nav{view-transition-name:site-nav}
       <div style="max-width:660px;margin:0 auto;">
         <span class="pill" id="start-context"><i></i> Free front-door audit</span>
         <h1>Tell us what your business <span class="em">needs.</span></h1>
-        <p class="lead" id="start-intro">Share what is going wrong. We reply by email. If you want a free look at your site and Google listing before you decide, say so in the form.</p>
+        <p class="lead" id="start-intro">Share what is going wrong. We reply by email. If you want a free look at your site and Google listing before you decide, pick "Not sure yet" on the form.</p>
       </div>
       <div class="card gs-card reveal">
       <form class="gs-form" id="leadForm" novalidate>
@@ -755,7 +755,7 @@ var plans = {'google-listing': 'Google Listing, $299 a month', 'front-door': 'Fr
 var plan = request.get('plan');
 if (Object.prototype.hasOwnProperty.call(plans, plan)) {
   document.getElementById('start-context').lastChild.textContent = ' ' + plans[plan];
-  document.getElementById('start-intro').textContent = 'Nothing is charged here. We reply by email. If you want a free look at your site and Google listing before you decide, say so in the box below.';
+  document.getElementById('start-intro').textContent = 'Nothing is charged here. We reply by email. If you want a free look at your site and Google listing before you decide, change your pick below to "Not sure yet".';
   var planChoice = document.getElementById('lf-item');
   if (planChoice) planChoice.value = plan;
   document.querySelectorAll('.lang-switch a').forEach(function (a) { a.search = '?plan=' + plan; });
