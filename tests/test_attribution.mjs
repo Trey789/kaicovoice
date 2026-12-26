@@ -136,3 +136,13 @@ for (const lang of ['', 'es/']) {
       assert.deepEqual(startWithPlan(lang,bad),{pill:'',intro:'',checks:'',search:''});
   });
 }
+test('visitor counting drops everything after the page path, so no invitation or contact field is sent',()=>{
+  const head=readFileSync(new URL('../src/partials/head.html',import.meta.url),'utf8');
+  const setup=head.match(/<script>(window\.va=[\s\S]*?)<\/script>\s*<script defer src="\/_vercel\/insights\/script\.js"><\/script>/)?.[1] ?? '';
+  const window={}; vm.runInNewContext(setup,{window});
+  const [name,clean]=window.vaq?.[0] ?? [];
+  assert.equal(name,'beforeSend');
+  assert.equal(clean({type:'pageview',url:'https://www.kaicovoice.com/start?plan=growth&invite=secret&email=private@example.test#leadForm'}).url,'https://www.kaicovoice.com/start');
+  assert.equal(clean({type:'pageview',url:'https://www.kaicovoice.com/pricing#growth'}).url,'https://www.kaicovoice.com/pricing');
+  for (const page of ['privacy.html','es/privacy.html']) assert.match(readFileSync(new URL('../src/pages/'+page,import.meta.url),'utf8'),/Vercel[^<]*cookies/,page);
+});
